@@ -11,3 +11,7 @@ expected.txt whitespace=-blank-at-eof,-trailing-space
 /5-soc/doc/bus-waves.png binary
 /handout/img/*.png binary
 /web/examples/**/uart.bin binary
+
+# Preserve patch context and recorded test output.
+/notes/t1-evidence/bootcamp.patch whitespace=-blank-at-eof,-trailing-space
+/notes/t1-evidence/*.log whitespace=-blank-at-eof,-trailing-space

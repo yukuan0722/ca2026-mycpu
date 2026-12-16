@@ -1,0 +1,245 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/1-single-cycle'
+  OK      chisel-bootcamp notebooks: 29 notebooks, no blank cell
+  OK      no Module 5 answer is a copy of the bootcamp's solutions (4 judged, 3 too short to judge)
+  TEST    /home/lin/ca2026/ca2026-mycpu/externals/chisel-bootcamp/riscv (13 specs)
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/externals/chisel-bootcamp/riscv/project
+[info] loading settings for project riscv from build.sbt...
+[info] set current project to riscv (in build file:/home/lin/ca2026/ca2026-mycpu/externals/chisel-bootcamp/riscv/)
+[info] AluSpec:
+[info] Alu
+[info] - should match the Scala model for every operation
+[info] DecoderSpec:
+[info] DecodeRows.table
+[info] - should give every RV32I instruction the row its opcode implies
+[info] Decoder
+[info] - should decode every RV32I instruction as its row says, and flag other words as illegal
+[info] ImmGenRegFileSpec:
+[info] ImmGen
+[info] - should extract the immediate of every format like Rv32i.decode
+[info] RegFile
+[info] - should read two registers, write one at the clock edge, and keep x0 at 0
+[info] MemorySpec:
+[info] Ram
+[info] - should return the word written through its load port, and change only the bytes a store selects
+[info] Delay
+[info] - should pass a request on after its latency, and take it with the answer
+[info] IsaSpec:
+[info] Instructions.all
+[info] - should list the 40 RV32I instructions once each
+[info] - should have 32-bit patterns whose opcode is a major opcode of Opcode
+[info] - should not contain two patterns that match the same instruction word
+[info] - should decode known encodings
+[info] Opcode.safe
+[info] - should recognise the major opcodes in hardware
+[info] IsaSimSpec:
+[info] IsaSim
+[info] - should run the committed programs
+[info] - should compute like RV32I
+[info] - should compare, subtract and shift negative numbers like RV32I
+[info] - should load and store bytes, halves and words, little-endian
+[info] - should jump and link, and report each retired instruction
+[info] - should halt on ebreak, illegal instructions, misalignment and bad addresses, changing nothing
+[info] - should not halt on a branch that is not taken, odd jalr offsets, or the top word of the RAM
+[info] - should wrap the pc at 2^32
+[info] - should keep only the bytes a load reads from a device
+[info] - should reject a RAM that is not whole words inside the 32-bit address space
+[info] RandomProgram
+[info] - should make programs that assemble, halt with ECALL, and repeat for a seed
+[info] AsmSpec:
+[info] Rv32i.encodings
+[info] - should have the 40 instructions of Instructions.all
+[info] Every RV32I instruction
+[info] - should round-trip through the assembler, the BitPats and the decoder
+[info] Rv32i.decode
+[info] - should reject words that are not RV32I
+[info] Rv32i.encode
+[info] - should reject fields out of range
+[info] Asm
+[info] - should assemble instructions like GNU as
+[info] - should assemble directives, sections and pseudo-instructions like GNU as
+[info] - should read riscv-tests' syntax like GNU as: ; separators, GNU operator precedence, .rept, .fill
+[info] - should shift and fill like GNU as
+[info] - should take a label before .rept and .endr
+[info] - should leave an empty .data out of the image, whatever its alignment
+[info] - should read octal numbers and pad after data in .text like GNU as
+[info] - should pad .text with nops
+[info] - should align .data and .bss to their largest .align
+[info] - should read octal and hex escapes like GNU as
+[info] - should take a .equ defined below as it took it in the first pass
+[info] - should assemble each program of programs/src into its committed programs/hex image
+[info] - should report what it cannot assemble, with the line
+[info] Rv32i.disassemble
+[info] - should give text that assembles back into the same word
+[info] SingleCycleSpec:
+[info] BranchUnit
+[info] - should decide branches like the golden model
+[info] LoadExtend
+[info] - should take bytes and half-words out of the word like the golden model
+[info] SingleCycleCore
+[info] - should retire directed programs, every halt, and the committed programs like the golden model
+[info] - should retire random programs like the golden model
+[info] ComplianceSpec:
+[info] The rv32ui tests
+[info] - should be there
+[info] - should pass on the golden model
+[info] - should pass on the single-cycle core, retiring like the golden model
+[info] RegressSpec:
+[info] The regression programs
+[info] - should be there
+[info] - should retire byte-lanes on the single-cycle core as on the golden model
+[info] PipelinedSpec:
+[info] PipelineFlush
+[info] - should flush the wrong path after a jump, and everything younger after a halt
+[info] PipelinedCore
+[info] - should retire padded programs like the golden model
+[info] - should let no younger instruction take effect after a jump or a halt
+[info] - should need the padding: without it, an instruction reads a register before it is written
+  65 instructions:   91 cycles (CPI 1.40), padded 5.6:  197
+ 150 instructions:  228 cycles (CPI 1.52), padded 5.6:  470
+[info] ForwardingSpec:
+[info] Forward
+[info] - should take the newest result for the register, and never one for x0
+[info] ForwardingCore
+[info] - should resolve every hazard without nops, like the golden model
+[info] - should run the committed, regression and random programs unpadded
+[info] - should pass the rv32ui tests
+[info] - should wait for a data memory that answers late
+[info] - should take fewer cycles than the nop-padded pipeline of 5.6
+[info] SocSpec:
+[info] UartTx
+[info] - should send each byte as a start bit, 8 data bits (LSB first) and a stop bit
+[info] SocSystem
+[info] - should print Hello, world through the UART
+[info] - should run programs through the bus as the golden model does
+[info] - should answer an address that no device holds with an error, and read the UART's status
+[info] Run completed in 4 minutes, 55 seconds.
+[info] Total number of tests run: 64
+[info] Suites: completed 13, aborted 0
+[info] Tests: succeeded 64, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] Total time: 297 s (0:04:57.0), completed Dec 15, 2026, 3:54:32 PM
+  OK      chisel-bootcamp Module 5 is complete
+cd /home/lin/ca2026/ca2026-mycpu && sbt -batch -Dmycpu.build=/home/lin/ca2026/ca2026-mycpu/build   \
+    singleCycle/test
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] RiscvTestsSpec:
+[info] The T1 core
+[info] T1CpuSpec:
+[info] The T1 core
+[info] - should request an aligned load or store on the data port, in the cycle it retires
+[info] - should put no request on the data port for an instruction that halts before its access
+[info] - should request nothing and retire nothing while reset is held, with a store at the reset vector
+[info] - should hold a request that is not answered, with the PC, and retire it once
+[info] DecodeMapSpec:
+[info] DataBus
+[info] - should pass every rv32ui test of the bootcamp
+[info]   + rv32ui: 40 of 40 passed 
+[info] T1DecodeSpec:
+[info] InstructionDecode
+[info] - should route a request to the one device whose window holds the address
+[info] - should give every RV32I instruction its flags, register fields and write-back source
+[info] - should answer an unmapped address at once with an error, and show the request to no device
+[info] - should pass on the immediate and the ALU controls of the bootcamp decoder
+[info] - should pass on a device that makes the core wait, and a device's own error
+[info] The T1 system
+[info] - should decode fence.i as a legal instruction that does nothing, whatever its other fields hold
+[info] - should reach the RAM, the UART and SimCtrl by address, as the golden model does
+[info] - should report words that are no RV32I_Zifencei instruction as not legal, with no flag set
+[info] FenceISpec:
+[info] The T1 core
+[info] - should halt with BadAddress on a load or store between the regions, changing nothing
+[info] T1FetchSpec:
+[info] InstructionFetch
+[info] - should run an instruction it stored, after fence.i
+[info] - should start at the reset PC and request the word there as a read
+[info] - should accept fence.i with any value in its unused fields
+[info] - should move to pc + 4 on a commit, and stay where it is without one
+[info] - should run code that rewrites itself in a loop
+[info] - should follow a redirect only when the instruction commits
+[info] HaltSpec:
+[info] The T1 core
+[info] - should report a fetch fault with the word 0, and pass on whether the memory answered
+[info] - should halt on ecall with cause Ecall
+[info] - should start from another reset PC when given one
+[info] - should refuse a reset PC that is not the address of an instruction
+[info] T1ExecuteSpec:
+[info] Execute
+[info] - should halt on ebreak with cause Ebreak
+[info] - should halt on a word that is no instruction with cause Illegal
+[info] - should compute every register-register and register-immediate result as the ISA model does
+[info] - should compute lui, auipc and the address of loads and stores
+[info] - should halt on a misaligned load or store with cause Misaligned, before it touches memory
+[info] - should halt on a jump or taken branch to a misaligned target with cause Misaligned, without linking
+[info] - should take each branch exactly when its condition holds, to pc + offset
+[info] - should always take jal and jalr, and clear bit 0 of a jalr target
+[info] - should halt with cause BadAddress on a fetch, load or store that no memory or device answers
+[info] - should report a misaligned target only for a transfer that happens, and then not redirect
+[info] The sra mutant
+[info] - should do nothing while reset is held, whatever the memory holds at the reset vector
+[info] ObsSpec:
+[info] The probes of T1
+[info] - should shift in zeros where sra shifts in the sign, and change nothing else
+[info] T1MemoryAccessSpec:
+[info] MemoryAccess
+[info] - should show add, lw and beq as the datapath has them
+[info] - should send a store with the strobes and data lanes of its size and offset
+[info] - should show stores of every size
+[info] - should send a load as a read, and extend the bytes it reads
+[info] - should show a UART write, from the store to the line
+[info] A T1 top without probes
+[info] - should refuse a misaligned access without sending a request
+[info] - should have no probe port
+[info] T1RamSpec:
+[info] The 4 MiB RAM
+[info] - should send nothing while disabled, wait for the answer, and report an error as a fault
+[info] WriteBack
+[info] - should write exactly the strobed bytes, for all 16 strobe patterns, across the memory
+[info] - should select the value by source and write only when a register changes
+[info] MutantSpec:
+[info] The sra mutant
+[info] - should keep every other word when one is written (no aliasing at 4 MiB)
+[info] - should answer an address outside its 4 MiB with an error and write nothing
+[info] T1UartSpec:
+[info] The T1 system
+[info] - should hold a store to TXDATA while the FIFO is full, and send every byte once
+[info] CoSimSpec:
+[info] The T1 core
+[info] - should fail the rv32ui tests of sra and srai, and no test without an arithmetic shift
+[info]   + the mutant fails lui, sra, srai 
+[info] The mutants with a test
+[info] - should be all of CPU.mutants
+[info] - should be the bugs that `make MUTANT=<name>` can inject
+[info] The unsigned-cmp mutant
+[info] - should run fibonacci and quicksort in assembly as the golden model does, at one cycle each
+[info] - should fail bge, blt, slt, slti, by the verdict and by co-simulation
+[info]   + the mutant fails bge, blt, slt, slti 
+[info] The lui-bit31 mutant
+[info] - should fail lui, by the verdict and by co-simulation
+[info]   + the mutant fails add, addi, and, andi, auipc, bgeu, bltu, ld_st, lh, lui, lw, or, ori, sb, sh, sll, slli, slt, slti, sltiu, sltu, sra, srai, srl, srli, st_ld, sub, sw, xor, xori 
+[info] The load-unsigned mutant
+[info] - should fail lb, lh, by the verdict and by co-simulation
+[info]   + the mutant fails lb, ld_st, lh, sb, sh, st_ld 
+[info] The store-word mutant
+[info] - should fail sb, sh, by the verdict and by co-simulation
+[info]   + the mutant fails ld_st, sb, sh, st_ld 
+[info] The reference core
+[info] - should pass the tests that execute an arithmetic right shift
+[info] - should run the C programs quicksort, sb and strings as the golden model does, and fibonacci's first part
+[info]   + quicksort: 31237 instructions 
+[info]   + sb: 22097 instructions 
+[info]   + strings: 33624 instructions 
+[info]   + fibonacci: the first 50000 instructions 
+[info] - should run the random programs of VER-05: 500 programs, as the golden model does
+[info]   + seeds 0 to 499 
+[info] Run completed in 12 minutes, 51 seconds.
+[info] Total number of tests run: 60
+[info] Suites: completed 14, aborted 0
+[info] Tests: succeeded 60, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] Total time: 774 s (0:12:54.0), completed Dec 15, 2026, 4:07:44 PM
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/1-single-cycle'

@@ -1,0 +1,137 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/1-single-cycle'
+cd /home/lin/ca2026/ca2026-mycpu && MUTANT=load-unsigned sbt -batch -Dmycpu.build=/home/lin/ca2026/ca2026-mycpu/build "singleCycle/testOnly mycpu.singlecycle.RiscvTestsSpec"
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] RiscvTestsSpec:
+[info] The T1 core
+[info] - should pass every rv32ui test of the bootcamp (mutant load-unsigned: must fail) *** FAILED ***
+[info]   List("lb: instruction 4 (cycle 5):
+[info]     core:  80000010  00010703  lb a4, 0(sp)             a4 <- 0x000000ff, mem[0x800002a0] -> 0xff (1 bytes)
+[info]     model: 80000010  00010703  lb a4, 0(sp)             a4 <- 0xffffffff, mem[0x800002a0] -> 0xff (1 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0x000000ff, model 0xffffffff
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000004  fff00793  addi a5, zero, -1        a5 <- 0xffffffff
+[info]       80000008  00000117  auipc sp, 0x0            sp <- 0x80000008
+[info]       8000000c  29810113  addi sp, sp, 664         sp <- 0x800002a0", "ld_st: instruction 5 (cycle 6):
+[info]     core:  80000014  00010703  lb a4, 0(sp)             a4 <- 0x000000dd, mem[0x80000e90] -> 0xdd (1 bytes)
+[info]     model: 80000014  00010703  lb a4, 0(sp)             a4 <- 0xffffffdd, mem[0x80000e90] -> 0xdd (1 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0x000000dd, model 0xffffffdd
+[info]     before it:
+[info]       80000004  00001117  auipc sp, 0x1            sp <- 0x80001004
+[info]       80000008  e8c10113  addi sp, sp, -372        sp <- 0x80000e90
+[info]       8000000c  fdd00093  addi ra, zero, -35       ra <- 0xffffffdd
+[info]       80000010  00110023  sb ra, 0(sp)             mem[0x80000e90] <- 0xdd (1 bytes)", "lh: instruction 11 (cycle 12):
+[info]     core:  8000002c  00211703  lh a4, 2(sp)             a4 <- 0x0000ff00, mem[0x800002d2] -> 0xff00 (2 bytes)
+[info]     model: 8000002c  00211703  lh a4, 2(sp)             a4 <- 0xffffff00, mem[0x800002d2] -> 0xff00 (2 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0x0000ff00, model 0xffffff00
+[info]     before it:
+[info]       8000001c  00300193  addi gp, zero, 3         gp <- 0x00000003
+[info]       80000020  f0000793  addi a5, zero, -256      a5 <- 0xffffff00
+[info]       80000024  00000117  auipc sp, 0x0            sp <- 0x80000024
+[info]       80000028  2ac10113  addi sp, sp, 684         sp <- 0x800002d0", "sb: instruction 7 (cycle 8):
+[info]     core:  8000001c  00010703  lb a4, 0(sp)             a4 <- 0x000000aa, mem[0x800004a0] -> 0xaa (1 bytes)
+[info]     model: 8000001c  00010703  lb a4, 0(sp)             a4 <- 0xffffffaa, mem[0x800004a0] -> 0xaa (1 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0x000000aa, model 0xffffffaa
+[info]     before it:
+[info]       8000000c  faa00093  addi ra, zero, -86       ra <- 0xffffffaa
+[info]       80000010  00000797  auipc a5, 0x0            a5 <- 0x80000010
+[info]       80000014  01478793  addi a5, a5, 20          a5 <- 0x80000024
+[info]       80000018  00110023  sb ra, 0(sp)             mem[0x800004a0] <- 0xaa (1 bytes)", "sh: instruction 19 (cycle 20):
+[info]     core:  80000050  00211703  lh a4, 2(sp)             a4 <- 0x0000aa00, mem[0x80000522] -> 0xaa00 (2 bytes)
+[info]     model: 80000050  00211703  lh a4, 2(sp)             a4 <- 0xffffaa00, mem[0x80000522] -> 0xaa00 (2 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0x0000aa00, model 0xffffaa00
+[info]     before it:
+[info]       80000040  a0008093  addi ra, ra, -1536       ra <- 0xffffaa00
+[info]       80000044  00000797  auipc a5, 0x0            a5 <- 0x80000044
+[info]       80000048  01478793  addi a5, a5, 20          a5 <- 0x80000058
+[info]       8000004c  00111123  sh ra, 2(sp)             mem[0x80000522] <- 0xaa00 (2 bytes)", "st_ld: instruction 5 (cycle 6):
+[info]     core:  80000014  00010703  lb a4, 0(sp)             a4 <- 0x000000dd, mem[0x80000710] -> 0xdd (1 bytes)
+[info]     model: 80000014  00010703  lb a4, 0(sp)             a4 <- 0xffffffdd, mem[0x80000710] -> 0xdd (1 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0x000000dd, model 0xffffffdd
+[info]     before it:
+[info]       80000004  00000117  auipc sp, 0x0            sp <- 0x80000004
+[info]       80000008  70c10113  addi sp, sp, 1804        sp <- 0x80000710
+[info]       8000000c  fdd00093  addi ra, zero, -35       ra <- 0xffffffdd
+[info]       80000010  00110023  sb ra, 0(sp)             mem[0x80000710] <- 0xdd (1 bytes)") was not empty
+[info]   lb: instruction 4 (cycle 5):
+[info]     core:  80000010  00010703  lb a4, 0(sp)             a4 <- 0x000000ff, mem[0x800002a0] -> 0xff (1 bytes)
+[info]     model: 80000010  00010703  lb a4, 0(sp)             a4 <- 0xffffffff, mem[0x800002a0] -> 0xff (1 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0x000000ff, model 0xffffffff
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000004  fff00793  addi a5, zero, -1        a5 <- 0xffffffff
+[info]       80000008  00000117  auipc sp, 0x0            sp <- 0x80000008
+[info]       8000000c  29810113  addi sp, sp, 664         sp <- 0x800002a0
+[info]   ld_st: instruction 5 (cycle 6):
+[info]     core:  80000014  00010703  lb a4, 0(sp)             a4 <- 0x000000dd, mem[0x80000e90] -> 0xdd (1 bytes)
+[info]     model: 80000014  00010703  lb a4, 0(sp)             a4 <- 0xffffffdd, mem[0x80000e90] -> 0xdd (1 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0x000000dd, model 0xffffffdd
+[info]     before it:
+[info]       80000004  00001117  auipc sp, 0x1            sp <- 0x80001004
+[info]       80000008  e8c10113  addi sp, sp, -372        sp <- 0x80000e90
+[info]       8000000c  fdd00093  addi ra, zero, -35       ra <- 0xffffffdd
+[info]       80000010  00110023  sb ra, 0(sp)             mem[0x80000e90] <- 0xdd (1 bytes)
+[info]   lh: instruction 11 (cycle 12):
+[info]     core:  8000002c  00211703  lh a4, 2(sp)             a4 <- 0x0000ff00, mem[0x800002d2] -> 0xff00 (2 bytes)
+[info]     model: 8000002c  00211703  lh a4, 2(sp)             a4 <- 0xffffff00, mem[0x800002d2] -> 0xff00 (2 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0x0000ff00, model 0xffffff00
+[info]     before it:
+[info]       8000001c  00300193  addi gp, zero, 3         gp <- 0x00000003
+[info]       80000020  f0000793  addi a5, zero, -256      a5 <- 0xffffff00
+[info]       80000024  00000117  auipc sp, 0x0            sp <- 0x80000024
+[info]       80000028  2ac10113  addi sp, sp, 684         sp <- 0x800002d0
+[info]   sb: instruction 7 (cycle 8):
+[info]     core:  8000001c  00010703  lb a4, 0(sp)             a4 <- 0x000000aa, mem[0x800004a0] -> 0xaa (1 bytes)
+[info]     model: 8000001c  00010703  lb a4, 0(sp)             a4 <- 0xffffffaa, mem[0x800004a0] -> 0xaa (1 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0x000000aa, model 0xffffffaa
+[info]     before it:
+[info]       8000000c  faa00093  addi ra, zero, -86       ra <- 0xffffffaa
+[info]       80000010  00000797  auipc a5, 0x0            a5 <- 0x80000010
+[info]       80000014  01478793  addi a5, a5, 20          a5 <- 0x80000024
+[info]       80000018  00110023  sb ra, 0(sp)             mem[0x800004a0] <- 0xaa (1 bytes)
+[info]   sh: instruction 19 (cycle 20):
+[info]     core:  80000050  00211703  lh a4, 2(sp)             a4 <- 0x0000aa00, mem[0x80000522] -> 0xaa00 (2 bytes)
+[info]     model: 80000050  00211703  lh a4, 2(sp)             a4 <- 0xffffaa00, mem[0x80000522] -> 0xaa00 (2 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0x0000aa00, model 0xffffaa00
+[info]     before it:
+[info]       80000040  a0008093  addi ra, ra, -1536       ra <- 0xffffaa00
+[info]       80000044  00000797  auipc a5, 0x0            a5 <- 0x80000044
+[info]       80000048  01478793  addi a5, a5, 20          a5 <- 0x80000058
+[info]       8000004c  00111123  sh ra, 2(sp)             mem[0x80000522] <- 0xaa00 (2 bytes)
+[info]   st_ld: instruction 5 (cycle 6):
+[info]     core:  80000014  00010703  lb a4, 0(sp)             a4 <- 0x000000dd, mem[0x80000710] -> 0xdd (1 bytes)
+[info]     model: 80000014  00010703  lb a4, 0(sp)             a4 <- 0xffffffdd, mem[0x80000710] -> 0xdd (1 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0x000000dd, model 0xffffffdd
+[info]     before it:
+[info]       80000004  00000117  auipc sp, 0x0            sp <- 0x80000004
+[info]       80000008  70c10113  addi sp, sp, 1804        sp <- 0x80000710
+[info]       8000000c  fdd00093  addi ra, zero, -35       ra <- 0xffffffdd
+[info]       80000010  00110023  sb ra, 0(sp)             mem[0x80000710] <- 0xdd (1 bytes) (RiscvTestsSpec.scala:29)
+[info]   + rv32ui: 34 of 40 passed 
+[info] Run completed in 32 seconds, 109 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.singlecycle.RiscvTestsSpec
+[error] (singleCycle / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 34 s, completed Dec 16, 2026, 4:36:10 PM
+make: *** [../sim/task.mk:252: test-riscv-tests] Error 1
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/1-single-cycle'

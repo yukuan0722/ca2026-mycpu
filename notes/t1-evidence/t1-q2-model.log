@@ -1,0 +1,8 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/1-single-cycle'
+  PREDICT T1.Q2: notes/t1-q2.md at bfc74a391a, pushed
+  TOPGEN   singleCycle/runMain mycpu.singlecycle.Emit /home/lin/ca2026/ca2026-mycpu/build/t1/gen uartDivider=16 ramBytes=131072
+  PREDICT T1.Q2: notes/t1-q2.md at bfc74a391a, pushed
+  VERILATE /home/lin/ca2026/ca2026-mycpu/build/t1/Vsim
+  CXXWARN  main.cpp elf.cpp obs.cpp uart.cpp vga.cpp phone.cpp
+  PREDICT T1.Q2: notes/t1-q2.md at bfc74a391a, pushed
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/1-single-cycle'

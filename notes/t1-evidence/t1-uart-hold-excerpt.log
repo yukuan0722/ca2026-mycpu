@@ -1,0 +1,27 @@
+cycle0=5 pc=80000014 inst=00542023 next=80000018 rd=0 val=00000000 mem=w:10000000:4:00000055 csr=- trap=- halt=0 mip=-
+cycle0=10 pc=80000014 inst=00542023 next=80000018 rd=0 val=00000000 mem=w:10000000:4:00000041 csr=- trap=- halt=0 mip=-
+cycle0=15 pc=80000014 inst=00542023 next=80000018 rd=0 val=00000000 mem=w:10000000:4:00000052 csr=- trap=- halt=0 mip=-
+cycle0=20 pc=80000014 inst=00542023 next=80000018 rd=0 val=00000000 mem=w:10000000:4:00000054 csr=- trap=- halt=0 mip=-
+cycle0=25 pc=80000014 inst=00542023 next=80000018 rd=0 val=00000000 mem=w:10000000:4:00000020 csr=- trap=- halt=0 mip=-
+cycle0=30 pc=80000014 inst=00542023 next=80000018 rd=0 val=00000000 mem=w:10000000:4:00000046 csr=- trap=- halt=0 mip=-
+cycle0=35 pc=80000014 inst=00542023 next=80000018 rd=0 val=00000000 mem=w:10000000:4:00000049 csr=- trap=- halt=0 mip=-
+cycle0=40 pc=80000014 inst=00542023 next=80000018 rd=0 val=00000000 mem=w:10000000:4:00000046 csr=- trap=- halt=0 mip=-
+cycle0=45 pc=80000014 inst=00542023 next=80000018 rd=0 val=00000000 mem=w:10000000:4:0000004f csr=- trap=- halt=0 mip=-
+idle: cycle0=50..167, count=118
+cycle0=168 pc=80000014 inst=00542023 next=80000018 rd=0 val=00000000 mem=w:10000000:4:00000020 csr=- trap=- halt=0 mip=-
+idle: cycle0=173..328, count=156
+cycle0=329 pc=80000014 inst=00542023 next=80000018 rd=0 val=00000000 mem=w:10000000:4:00000074 csr=- trap=- halt=0 mip=-
+idle: cycle0=334..489, count=156
+cycle0=490 pc=80000014 inst=00542023 next=80000018 rd=0 val=00000000 mem=w:10000000:4:00000065 csr=- trap=- halt=0 mip=-
+idle: cycle0=495..650, count=156
+cycle0=651 pc=80000014 inst=00542023 next=80000018 rd=0 val=00000000 mem=w:10000000:4:00000073 csr=- trap=- halt=0 mip=-
+idle: cycle0=656..811, count=156
+cycle0=812 pc=80000014 inst=00542023 next=80000018 rd=0 val=00000000 mem=w:10000000:4:00000074 csr=- trap=- halt=0 mip=-
+idle: cycle0=817..972, count=156
+cycle0=973 pc=80000014 inst=00542023 next=80000018 rd=0 val=00000000 mem=w:10000000:4:00000021 csr=- trap=- halt=0 mip=-
+idle: cycle0=978..1133, count=156
+cycle0=1134 pc=80000014 inst=00542023 next=80000018 rd=0 val=00000000 mem=w:10000000:4:0000000a csr=- trap=- halt=0 mip=-
+end cycles=1140 instret=86 exit=0
+UART stores: 16
+UART bytes: b'UART FIFO test!\n'
+Total idle cycles: 1054

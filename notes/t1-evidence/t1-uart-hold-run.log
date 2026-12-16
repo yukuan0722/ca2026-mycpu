@@ -1,0 +1,6 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/1-single-cycle'
+  PREDICT T1.Q2: notes/t1-q2.md at bfc74a391a, pushed
+/home/lin/ca2026/ca2026-mycpu/build/t1/Vsim +elf=../build/t1-uart-hold.elf +max-cycles=500000000 +stamp='id=Q36141210 email=linmusic2017@gmail.com head=f922139dfc83 nonce=eab40d11b38a pred=T1.Q2@bfc74a391a' +retire-log=../build/t1-uart-hold-retire.log
+UART FIFO test!
+cycles=1140 instret=86
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/1-single-cycle'
