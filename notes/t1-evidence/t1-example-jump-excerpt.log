@@ -1,0 +1,16 @@
+cycle0=28 pc=8000002c inst=2b5010ef next=80001ae0 rd=1 val=80000030 mem=- csr=- trap=- halt=0 mip=-
+cycle0=29 pc=80001ae0 inst=00008067 next=80000030 rd=0 val=00000000 mem=- csr=- trap=- halt=0 mip=-
+expected_link=80000030
+
+cycle0=32 pc=80000038 inst=00c000ef next=80000044 rd=1 val=8000003c mem=- csr=- trap=- halt=0 mip=-
+cycle0=33 pc=80000044 inst=fe010113 next=80000048 rd=2 val=803fffe0 mem=- csr=- trap=- halt=0 mip=-
+expected_link=8000003c
+
+cycle0=46 pc=80000078 inst=000780e7 next=8000204c rd=1 val=8000007c mem=- csr=- trap=- halt=0 mip=-
+cycle0=47 pc=8000204c inst=02800513 next=80002050 rd=10 val=00000028 mem=- csr=- trap=- halt=0 mip=-
+expected_link=8000007c
+
+cycle0=54 pc=8000008c inst=76d000ef next=80000ff8 rd=1 val=80000090 mem=- csr=- trap=- halt=0 mip=-
+cycle0=55 pc=80000ff8 inst=fc010113 next=80000ffc rd=2 val=803fffa0 mem=- csr=- trap=- halt=0 mip=-
+expected_link=80000090
+

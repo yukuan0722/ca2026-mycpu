@@ -1,0 +1,26 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/1-single-cycle'
+  PREDICT T1.Q2: notes/t1-q2.md at bfc74a391a, pushed
+/home/lin/ca2026/ca2026-mycpu/build/t1/Vsim +elf=../build/loops1700/sw/mycpu/rv32i/dhrystone.elf +max-cycles=500000000 +stamp='id=Q36141210 email=linmusic2017@gmail.com head=4de9faaab1e9+ nonce=00fc8fb8a69a pred=T1.Q2@bfc74a391a' 
+Dhrystone(1.1-mc), 1700 passes
+IntGlob                    5
+BoolGlob                   1
+Char1Glob                  65
+Char2Glob                  66
+Array1Glob[8]              7
+Array2Glob[8][7]           1710
+PtrGlb->Discr              0
+PtrGlb->EnumComp           2
+PtrGlb->IntComp            17
+PtrGlb->StringComp         DHRYSTONE PROGRAM, SOME STRING
+PtrGlbNext->Discr          0
+PtrGlbNext->EnumComp       1
+PtrGlbNext->IntComp        18
+PtrGlbNext->StringComp     DHRYSTONE PROGRAM, SOME STRING
+PtrComp same in both       1
+perf: cycles 831383
+perf: instret 831382
+perf: cycles/loop 489
+perf: DMIPS/MHz*1000 1163
+check: PASS
+cycles=864123 instret=864123
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/1-single-cycle'

@@ -1,0 +1,20 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/1-single-cycle'
+  RUN      fibonacci (+retire-log)
+  RUN      quicksort (+retire-log)
+  RUN      sb (+retire-log)
+  RUN      strings (+retire-log)
+  RUN      jit (+retire-log)
+  RUN      quiz-arith (+retire-log)
+  RUN      quiz-sine (+retire-log)
+  RUN      quiz-nn (+retire-log)
+  RUN      quiz-enc (+retire-log)
+[info] PASS fibonacci: 2554443 records in 2554443 cycles (0 without a record) agree with the golden model, exit 0
+[info] PASS quicksort: 31237 records in 31237 cycles (0 without a record) agree with the golden model, exit 0
+[info] PASS sb: 22097 records in 22097 cycles (0 without a record) agree with the golden model, exit 0
+[info] PASS strings: 33624 records in 33624 cycles (0 without a record) agree with the golden model, exit 0
+[info] PASS jit: 932 records in 932 cycles (0 without a record) agree with the golden model, exit 42
+[info] PASS quiz-arith: 7763789 records in 7763789 cycles (0 without a record) agree with the golden model, exit 0
+[info] PASS quiz-sine: 7072795 records in 7072795 cycles (0 without a record) agree with the golden model, exit 0
+[info] PASS quiz-nn: 6065937 records in 6065937 cycles (0 without a record) agree with the golden model, exit 0
+[info] PASS quiz-enc: 5868049 records in 5868049 cycles (0 without a record) agree with the golden model, exit 0
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/1-single-cycle'

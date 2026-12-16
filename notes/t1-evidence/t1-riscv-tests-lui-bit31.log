@@ -1,0 +1,545 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/1-single-cycle'
+cd /home/lin/ca2026/ca2026-mycpu && MUTANT=lui-bit31 sbt -batch -Dmycpu.build=/home/lin/ca2026/ca2026-mycpu/build "singleCycle/testOnly mycpu.singlecycle.RiscvTestsSpec"
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] RiscvTestsSpec:
+[info] The T1 core
+[info] - should pass every rv32ui test of the bootcamp (mutant lui-bit31: must fail) *** FAILED ***
+[info]   List("add: instruction 20 (cycle 21):
+[info]     core:  80000050  ffff8637  lui a2, 0xffff8          a2 <- 0x7fff8000
+[info]     model: 80000050  ffff8637  lui a2, 0xffff8          a2 <- 0xffff8000
+[info]     fields that differ:
+[info]       rdValue: core 0x7fff8000, model 0xffff8000
+[info]     before it:
+[info]       80000040  00a00393  addi t2, zero, 10        t2 <- 0x0000000a
+[info]       80000044  48771e63  bne a4, t2, 0x800004e0
+[info]       80000048  00500193  addi gp, zero, 5         gp <- 0x00000005
+[info]       8000004c  00000593  addi a1, zero, 0         a1 <- 0x00000000", "addi: instruction 21 (cycle 22):
+[info]     core:  80000054  800006b7  lui a3, 0x80000          a3 <- 0x00000000
+[info]     model: 80000054  800006b7  lui a3, 0x80000          a3 <- 0x80000000
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x80000000
+[info]     before it:
+[info]       80000044  80068713  addi a4, a3, -2048       a4 <- 0xfffff800
+[info]       80000048  80000393  addi t2, zero, -2048     t2 <- 0xfffff800
+[info]       8000004c  22771e63  bne a4, t2, 0x80000288
+[info]       80000050  00600193  addi gp, zero, 6         gp <- 0x00000006", "and: instruction 1 (cycle 2):
+[info]     core:  80000004  ff0105b7  lui a1, 0xff010          a1 <- 0x7f010000
+[info]     model: 80000004  ff0105b7  lui a1, 0xff010          a1 <- 0xff010000
+[info]     fields that differ:
+[info]       rdValue: core 0x7f010000, model 0xff010000
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002", "andi: instruction 1 (cycle 2):
+[info]     core:  80000004  ff0106b7  lui a3, 0xff010          a3 <- 0x7f010000
+[info]     model: 80000004  ff0106b7  lui a3, 0xff010          a3 <- 0xff010000
+[info]     fields that differ:
+[info]       rdValue: core 0x7f010000, model 0xff010000
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002", "auipc: instruction 14 (cycle 15):
+[info]     core:  80000038  ffffe3b7  lui t2, 0xffffe          t2 <- 0x7fffe000
+[info]     model: 80000038  ffffe3b7  lui t2, 0xffffe          t2 <- 0xffffe000
+[info]     fields that differ:
+[info]       rdValue: core 0x7fffe000, model 0xffffe000
+[info]     before it:
+[info]       80000028  ffffe517  auipc a0, 0xffffe        a0 <- 0x7fffe028
+[info]       8000002c  8fc50513  addi a0, a0, -1796       a0 <- 0x7fffd924
+[info]       80000030  004005ef  jal a1, 0x80000034       a1 <- 0x80000034
+[info]       80000034  40b50533  sub a0, a0, a1           a0 <- 0xffffd8f0", "bgeu: instruction 55 (cycle 56):
+[info]     core:  80000118  800000b7  lui ra, 0x80000          ra <- 0x00000000
+[info]     model: 80000118  800000b7  lui ra, 0x80000          ra <- 0x80000000
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x80000000
+[info]     before it:
+[info]       80000104  0020f463  bgeu ra, sp, 0x8000010c
+[info]       80000108  00301463  bne zero, gp, 0x80000110 pc <- 0x80000110
+[info]       80000110  fe20fee3  bgeu ra, sp, 0x8000010c
+[info]       80000114  00b00193  addi gp, zero, 11        gp <- 0x0000000b", "bltu: instruction 37 (cycle 38):
+[info]     core:  800000b8  800000b7  lui ra, 0x80000          ra <- 0x00000000
+[info]     model: 800000b8  800000b7  lui ra, 0x80000          ra <- 0x80000000
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x80000000
+[info]     before it:
+[info]       800000a4  0020e463  bltu ra, sp, 0x800000ac
+[info]       800000a8  00301463  bne zero, gp, 0x800000b0 pc <- 0x800000b0
+[info]       800000b0  fe20eee3  bltu ra, sp, 0x800000ac
+[info]       800000b4  00800193  addi gp, zero, 8         gp <- 0x00000008", "ld_st: instruction 327 (cycle 328):
+[info]     core:  8000051c  aabbd0b7  lui ra, 0xaabbd          ra <- 0x2abbd000
+[info]     model: 8000051c  aabbd0b7  lui ra, 0xaabbd          ra <- 0xaabbd000
+[info]     fields that differ:
+[info]       rdValue: core 0x2abbd000, model 0xaabbd000
+[info]     before it:
+[info]       8000050c  14771ee3  bne a4, t2, 0x80000e68
+[info]       80000510  01400193  addi gp, zero, 20        gp <- 0x00000014
+[info]       80000514  00001117  auipc sp, 0x1            sp <- 0x80001514
+[info]       80000518  97c10113  addi sp, sp, -1668       sp <- 0x80000e90", "lh: instruction 24 (cycle 25):
+[info]     core:  80000060  fffff7b7  lui a5, 0xfffff          a5 <- 0x7ffff000
+[info]     model: 80000060  fffff7b7  lui a5, 0xfffff          a5 <- 0xfffff000
+[info]     fields that differ:
+[info]       rdValue: core 0x7ffff000, model 0xfffff000
+[info]     before it:
+[info]       80000050  000013b7  lui t2, 0x1              t2 <- 0x00001000
+[info]       80000054  ff038393  addi t2, t2, -16         t2 <- 0x00000ff0
+[info]       80000058  24771263  bne a4, t2, 0x8000029c
+[info]       8000005c  00500193  addi gp, zero, 5         gp <- 0x00000005", "lui: instruction 5 (cycle 6):
+[info]     core:  80000014  fffff0b7  lui ra, 0xfffff          ra <- 0x7ffff000
+[info]     model: 80000014  fffff0b7  lui ra, 0xfffff          ra <- 0xfffff000
+[info]     fields that differ:
+[info]       rdValue: core 0x7ffff000, model 0xfffff000
+[info]     before it:
+[info]       80000004  000000b7  lui ra, 0x0              ra <- 0x00000000
+[info]       80000008  00000393  addi t2, zero, 0         t2 <- 0x00000000
+[info]       8000000c  04709a63  bne ra, t2, 0x80000060
+[info]       80000010  00300193  addi gp, zero, 3         gp <- 0x00000003", "lw: instruction 10 (cycle 11):
+[info]     core:  80000028  ff0107b7  lui a5, 0xff010          a5 <- 0x7f010000
+[info]     model: 80000028  ff0107b7  lui a5, 0xff010          a5 <- 0xff010000
+[info]     fields that differ:
+[info]       rdValue: core 0x7f010000, model 0xff010000
+[info]     before it:
+[info]       80000018  00ff03b7  lui t2, 0xff0            t2 <- 0x00ff0000
+[info]       8000001c  0ff38393  addi t2, t2, 255         t2 <- 0x00ff00ff
+[info]       80000020  2a771663  bne a4, t2, 0x800002cc
+[info]       80000024  00300193  addi gp, zero, 3         gp <- 0x00000003", "or: instruction 1 (cycle 2):
+[info]     core:  80000004  ff0105b7  lui a1, 0xff010          a1 <- 0x7f010000
+[info]     model: 80000004  ff0105b7  lui a1, 0xff010          a1 <- 0xff010000
+[info]     fields that differ:
+[info]       rdValue: core 0x7f010000, model 0xff010000
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002", "ori: instruction 1 (cycle 2):
+[info]     core:  80000004  ff0106b7  lui a3, 0xff010          a3 <- 0x7f010000
+[info]     model: 80000004  ff0106b7  lui a3, 0xff010          a3 <- 0xff010000
+[info]     fields that differ:
+[info]       rdValue: core 0x7f010000, model 0xff010000
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002", "sb: instruction 25 (cycle 26):
+[info]     core:  8000006c  fffff0b7  lui ra, 0xfffff          ra <- 0x7ffff000
+[info]     model: 8000006c  fffff0b7  lui ra, 0xfffff          ra <- 0xfffff000
+[info]     fields that differ:
+[info]       rdValue: core 0x7ffff000, model 0xfffff000
+[info]     before it:
+[info]       8000005c  40771c63  bne a4, t2, 0x80000474
+[info]       80000060  00400193  addi gp, zero, 4         gp <- 0x00000004
+[info]       80000064  00000117  auipc sp, 0x0            sp <- 0x80000064
+[info]       80000068  43c10113  addi sp, sp, 1084        sp <- 0x800004a0", "sh: instruction 14 (cycle 15):
+[info]     core:  8000003c  ffffb0b7  lui ra, 0xffffb          ra <- 0x7fffb000
+[info]     model: 8000003c  ffffb0b7  lui ra, 0xffffb          ra <- 0xffffb000
+[info]     fields that differ:
+[info]       rdValue: core 0x7fffb000, model 0xffffb000
+[info]     before it:
+[info]       8000002c  4c771663  bne a4, t2, 0x800004f8
+[info]       80000030  00300193  addi gp, zero, 3         gp <- 0x00000003
+[info]       80000034  00000117  auipc sp, 0x0            sp <- 0x80000034
+[info]       80000038  4ec10113  addi sp, sp, 1260        sp <- 0x80000520", "sll: instruction 28 (cycle 29):
+[info]     core:  80000070  800003b7  lui t2, 0x80000          t2 <- 0x00000000
+[info]     model: 80000070  800003b7  lui t2, 0x80000          t2 <- 0x80000000
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x80000000
+[info]     before it:
+[info]       80000060  00600193  addi gp, zero, 6         gp <- 0x00000006
+[info]       80000064  00100593  addi a1, zero, 1         a1 <- 0x00000001
+[info]       80000068  01f00613  addi a2, zero, 31        a2 <- 0x0000001f
+[info]       8000006c  00c59733  sll a4, a1, a2           a4 <- 0x80000000", "slli: instruction 23 (cycle 24):
+[info]     core:  8000005c  800003b7  lui t2, 0x80000          t2 <- 0x00000000
+[info]     model: 8000005c  800003b7  lui t2, 0x80000          t2 <- 0x80000000
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x80000000
+[info]     before it:
+[info]       8000004c  22771c63  bne a4, t2, 0x80000284
+[info]       80000050  00600193  addi gp, zero, 6         gp <- 0x00000006
+[info]       80000054  00100693  addi a3, zero, 1         a3 <- 0x00000001
+[info]       80000058  01f69713  slli a4, a3, 31          a4 <- 0x80000000", "slt: instruction 26 (cycle 27):
+[info]     core:  80000068  ffff8637  lui a2, 0xffff8          a2 <- 0x7fff8000
+[info]     model: 80000068  ffff8637  lui a2, 0xffff8          a2 <- 0xffff8000
+[info]     fields that differ:
+[info]       rdValue: core 0x7fff8000, model 0xffff8000
+[info]     before it:
+[info]       80000058  00000393  addi t2, zero, 0         t2 <- 0x00000000
+[info]       8000005c  46771663  bne a4, t2, 0x800004c8
+[info]       80000060  00600193  addi gp, zero, 6         gp <- 0x00000006
+[info]       80000064  00000593  addi a1, zero, 0         a1 <- 0x00000000", "slti: instruction 26 (cycle 27):
+[info]     core:  80000068  800006b7  lui a3, 0x80000          a3 <- 0x00000000
+[info]     model: 80000068  800006b7  lui a3, 0x80000          a3 <- 0x80000000
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x80000000
+[info]     before it:
+[info]       80000058  8006a713  slti a4, a3, -2048       a4 <- 0x00000000
+[info]       8000005c  00000393  addi t2, zero, 0         t2 <- 0x00000000
+[info]       80000060  20771a63  bne a4, t2, 0x80000274
+[info]       80000064  00700193  addi gp, zero, 7         gp <- 0x00000007", "sltiu: instruction 26 (cycle 27):
+[info]     core:  80000068  800006b7  lui a3, 0x80000          a3 <- 0x00000000
+[info]     model: 80000068  800006b7  lui a3, 0x80000          a3 <- 0x80000000
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x80000000
+[info]     before it:
+[info]       80000058  8006b713  sltiu a4, a3, -2048      a4 <- 0x00000001
+[info]       8000005c  00100393  addi t2, zero, 1         t2 <- 0x00000001
+[info]       80000060  20771a63  bne a4, t2, 0x80000274
+[info]       80000064  00700193  addi gp, zero, 7         gp <- 0x00000007", "sltu: instruction 26 (cycle 27):
+[info]     core:  80000068  ffff8637  lui a2, 0xffff8          a2 <- 0x7fff8000
+[info]     model: 80000068  ffff8637  lui a2, 0xffff8          a2 <- 0xffff8000
+[info]     fields that differ:
+[info]       rdValue: core 0x7fff8000, model 0xffff8000
+[info]     before it:
+[info]       80000058  00000393  addi t2, zero, 0         t2 <- 0x00000000
+[info]       8000005c  46771663  bne a4, t2, 0x800004c8
+[info]       80000060  00600193  addi gp, zero, 6         gp <- 0x00000006
+[info]       80000064  00000593  addi a1, zero, 0         a1 <- 0x00000000", "sra: instruction 1 (cycle 2):
+[info]     core:  80000004  800005b7  lui a1, 0x80000          a1 <- 0x00000000
+[info]     model: 80000004  800005b7  lui a1, 0x80000          a1 <- 0x80000000
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x80000000
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002", "srai: instruction 6 (cycle 7):
+[info]     core:  80000018  800006b7  lui a3, 0x80000          a3 <- 0x00000000
+[info]     model: 80000018  800006b7  lui a3, 0x80000          a3 <- 0x80000000
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x80000000
+[info]     before it:
+[info]       80000008  4006d713  srai a4, a3, 0           a4 <- 0x00000000
+[info]       8000000c  00000393  addi t2, zero, 0         t2 <- 0x00000000
+[info]       80000010  2a771463  bne a4, t2, 0x800002b8
+[info]       80000014  00300193  addi gp, zero, 3         gp <- 0x00000003", "srl: instruction 1 (cycle 2):
+[info]     core:  80000004  800005b7  lui a1, 0x80000          a1 <- 0x00000000
+[info]     model: 80000004  800005b7  lui a1, 0x80000          a1 <- 0x80000000
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x80000000
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002", "srli: instruction 1 (cycle 2):
+[info]     core:  80000004  800006b7  lui a3, 0x80000          a3 <- 0x00000000
+[info]     model: 80000004  800006b7  lui a3, 0x80000          a3 <- 0x80000000
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x80000000
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002", "st_ld: instruction 147 (cycle 148):
+[info]     core:  8000024c  aabbd0b7  lui ra, 0xaabbd          ra <- 0x2abbd000
+[info]     model: 8000024c  aabbd0b7  lui ra, 0xaabbd          ra <- 0xaabbd000
+[info]     fields that differ:
+[info]       rdValue: core 0x2abbd000, model 0xaabbd000
+[info]     before it:
+[info]       8000023c  4a771663  bne a4, t2, 0x800006e8
+[info]       80000240  01400193  addi gp, zero, 20        gp <- 0x00000014
+[info]       80000244  00000117  auipc sp, 0x0            sp <- 0x80000244
+[info]       80000248  4cc10113  addi sp, sp, 1228        sp <- 0x80000710", "sub: instruction 20 (cycle 21):
+[info]     core:  80000050  ffff8637  lui a2, 0xffff8          a2 <- 0x7fff8000
+[info]     model: 80000050  ffff8637  lui a2, 0xffff8          a2 <- 0xffff8000
+[info]     fields that differ:
+[info]       rdValue: core 0x7fff8000, model 0xffff8000
+[info]     before it:
+[info]       80000040  ffc00393  addi t2, zero, -4        t2 <- 0xfffffffc
+[info]       80000044  46771e63  bne a4, t2, 0x800004c0
+[info]       80000048  00500193  addi gp, zero, 5         gp <- 0x00000005
+[info]       8000004c  00000593  addi a1, zero, 0         a1 <- 0x00000000", "sw: instruction 16 (cycle 17):
+[info]     core:  80000044  aa00b0b7  lui ra, 0xaa00b          ra <- 0x2a00b000
+[info]     model: 80000044  aa00b0b7  lui ra, 0xaa00b          ra <- 0xaa00b000
+[info]     fields that differ:
+[info]       rdValue: core 0x2a00b000, model 0xaa00b000
+[info]     before it:
+[info]       80000034  4c771863  bne a4, t2, 0x80000504
+[info]       80000038  00300193  addi gp, zero, 3         gp <- 0x00000003
+[info]       8000003c  00000117  auipc sp, 0x0            sp <- 0x8000003c
+[info]       80000040  4f410113  addi sp, sp, 1268        sp <- 0x80000530", "xor: instruction 1 (cycle 2):
+[info]     core:  80000004  ff0105b7  lui a1, 0xff010          a1 <- 0x7f010000
+[info]     model: 80000004  ff0105b7  lui a1, 0xff010          a1 <- 0xff010000
+[info]     fields that differ:
+[info]       rdValue: core 0x7f010000, model 0xff010000
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002", "xori: instruction 4 (cycle 5):
+[info]     core:  80000010  ff00f3b7  lui t2, 0xff00f          t2 <- 0x7f00f000
+[info]     model: 80000010  ff00f3b7  lui t2, 0xff00f          t2 <- 0xff00f000
+[info]     fields that differ:
+[info]       rdValue: core 0x7f00f000, model 0xff00f000
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000004  00ff16b7  lui a3, 0xff1            a3 <- 0x00ff1000
+[info]       80000008  f0068693  addi a3, a3, -256        a3 <- 0x00ff0f00
+[info]       8000000c  f0f6c713  xori a4, a3, -241        a4 <- 0xff00f00f") was not empty
+[info]   add: instruction 20 (cycle 21):
+[info]     core:  80000050  ffff8637  lui a2, 0xffff8          a2 <- 0x7fff8000
+[info]     model: 80000050  ffff8637  lui a2, 0xffff8          a2 <- 0xffff8000
+[info]     fields that differ:
+[info]       rdValue: core 0x7fff8000, model 0xffff8000
+[info]     before it:
+[info]       80000040  00a00393  addi t2, zero, 10        t2 <- 0x0000000a
+[info]       80000044  48771e63  bne a4, t2, 0x800004e0
+[info]       80000048  00500193  addi gp, zero, 5         gp <- 0x00000005
+[info]       8000004c  00000593  addi a1, zero, 0         a1 <- 0x00000000
+[info]   addi: instruction 21 (cycle 22):
+[info]     core:  80000054  800006b7  lui a3, 0x80000          a3 <- 0x00000000
+[info]     model: 80000054  800006b7  lui a3, 0x80000          a3 <- 0x80000000
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x80000000
+[info]     before it:
+[info]       80000044  80068713  addi a4, a3, -2048       a4 <- 0xfffff800
+[info]       80000048  80000393  addi t2, zero, -2048     t2 <- 0xfffff800
+[info]       8000004c  22771e63  bne a4, t2, 0x80000288
+[info]       80000050  00600193  addi gp, zero, 6         gp <- 0x00000006
+[info]   and: instruction 1 (cycle 2):
+[info]     core:  80000004  ff0105b7  lui a1, 0xff010          a1 <- 0x7f010000
+[info]     model: 80000004  ff0105b7  lui a1, 0xff010          a1 <- 0xff010000
+[info]     fields that differ:
+[info]       rdValue: core 0x7f010000, model 0xff010000
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]   andi: instruction 1 (cycle 2):
+[info]     core:  80000004  ff0106b7  lui a3, 0xff010          a3 <- 0x7f010000
+[info]     model: 80000004  ff0106b7  lui a3, 0xff010          a3 <- 0xff010000
+[info]     fields that differ:
+[info]       rdValue: core 0x7f010000, model 0xff010000
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]   auipc: instruction 14 (cycle 15):
+[info]     core:  80000038  ffffe3b7  lui t2, 0xffffe          t2 <- 0x7fffe000
+[info]     model: 80000038  ffffe3b7  lui t2, 0xffffe          t2 <- 0xffffe000
+[info]     fields that differ:
+[info]       rdValue: core 0x7fffe000, model 0xffffe000
+[info]     before it:
+[info]       80000028  ffffe517  auipc a0, 0xffffe        a0 <- 0x7fffe028
+[info]       8000002c  8fc50513  addi a0, a0, -1796       a0 <- 0x7fffd924
+[info]       80000030  004005ef  jal a1, 0x80000034       a1 <- 0x80000034
+[info]       80000034  40b50533  sub a0, a0, a1           a0 <- 0xffffd8f0
+[info]   bgeu: instruction 55 (cycle 56):
+[info]     core:  80000118  800000b7  lui ra, 0x80000          ra <- 0x00000000
+[info]     model: 80000118  800000b7  lui ra, 0x80000          ra <- 0x80000000
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x80000000
+[info]     before it:
+[info]       80000104  0020f463  bgeu ra, sp, 0x8000010c
+[info]       80000108  00301463  bne zero, gp, 0x80000110 pc <- 0x80000110
+[info]       80000110  fe20fee3  bgeu ra, sp, 0x8000010c
+[info]       80000114  00b00193  addi gp, zero, 11        gp <- 0x0000000b
+[info]   bltu: instruction 37 (cycle 38):
+[info]     core:  800000b8  800000b7  lui ra, 0x80000          ra <- 0x00000000
+[info]     model: 800000b8  800000b7  lui ra, 0x80000          ra <- 0x80000000
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x80000000
+[info]     before it:
+[info]       800000a4  0020e463  bltu ra, sp, 0x800000ac
+[info]       800000a8  00301463  bne zero, gp, 0x800000b0 pc <- 0x800000b0
+[info]       800000b0  fe20eee3  bltu ra, sp, 0x800000ac
+[info]       800000b4  00800193  addi gp, zero, 8         gp <- 0x00000008
+[info]   ld_st: instruction 327 (cycle 328):
+[info]     core:  8000051c  aabbd0b7  lui ra, 0xaabbd          ra <- 0x2abbd000
+[info]     model: 8000051c  aabbd0b7  lui ra, 0xaabbd          ra <- 0xaabbd000
+[info]     fields that differ:
+[info]       rdValue: core 0x2abbd000, model 0xaabbd000
+[info]     before it:
+[info]       8000050c  14771ee3  bne a4, t2, 0x80000e68
+[info]       80000510  01400193  addi gp, zero, 20        gp <- 0x00000014
+[info]       80000514  00001117  auipc sp, 0x1            sp <- 0x80001514
+[info]       80000518  97c10113  addi sp, sp, -1668       sp <- 0x80000e90
+[info]   lh: instruction 24 (cycle 25):
+[info]     core:  80000060  fffff7b7  lui a5, 0xfffff          a5 <- 0x7ffff000
+[info]     model: 80000060  fffff7b7  lui a5, 0xfffff          a5 <- 0xfffff000
+[info]     fields that differ:
+[info]       rdValue: core 0x7ffff000, model 0xfffff000
+[info]     before it:
+[info]       80000050  000013b7  lui t2, 0x1              t2 <- 0x00001000
+[info]       80000054  ff038393  addi t2, t2, -16         t2 <- 0x00000ff0
+[info]       80000058  24771263  bne a4, t2, 0x8000029c
+[info]       8000005c  00500193  addi gp, zero, 5         gp <- 0x00000005
+[info]   lui: instruction 5 (cycle 6):
+[info]     core:  80000014  fffff0b7  lui ra, 0xfffff          ra <- 0x7ffff000
+[info]     model: 80000014  fffff0b7  lui ra, 0xfffff          ra <- 0xfffff000
+[info]     fields that differ:
+[info]       rdValue: core 0x7ffff000, model 0xfffff000
+[info]     before it:
+[info]       80000004  000000b7  lui ra, 0x0              ra <- 0x00000000
+[info]       80000008  00000393  addi t2, zero, 0         t2 <- 0x00000000
+[info]       8000000c  04709a63  bne ra, t2, 0x80000060
+[info]       80000010  00300193  addi gp, zero, 3         gp <- 0x00000003
+[info]   lw: instruction 10 (cycle 11):
+[info]     core:  80000028  ff0107b7  lui a5, 0xff010          a5 <- 0x7f010000
+[info]     model: 80000028  ff0107b7  lui a5, 0xff010          a5 <- 0xff010000
+[info]     fields that differ:
+[info]       rdValue: core 0x7f010000, model 0xff010000
+[info]     before it:
+[info]       80000018  00ff03b7  lui t2, 0xff0            t2 <- 0x00ff0000
+[info]       8000001c  0ff38393  addi t2, t2, 255         t2 <- 0x00ff00ff
+[info]       80000020  2a771663  bne a4, t2, 0x800002cc
+[info]       80000024  00300193  addi gp, zero, 3         gp <- 0x00000003
+[info]   or: instruction 1 (cycle 2):
+[info]     core:  80000004  ff0105b7  lui a1, 0xff010          a1 <- 0x7f010000
+[info]     model: 80000004  ff0105b7  lui a1, 0xff010          a1 <- 0xff010000
+[info]     fields that differ:
+[info]       rdValue: core 0x7f010000, model 0xff010000
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]   ori: instruction 1 (cycle 2):
+[info]     core:  80000004  ff0106b7  lui a3, 0xff010          a3 <- 0x7f010000
+[info]     model: 80000004  ff0106b7  lui a3, 0xff010          a3 <- 0xff010000
+[info]     fields that differ:
+[info]       rdValue: core 0x7f010000, model 0xff010000
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]   sb: instruction 25 (cycle 26):
+[info]     core:  8000006c  fffff0b7  lui ra, 0xfffff          ra <- 0x7ffff000
+[info]     model: 8000006c  fffff0b7  lui ra, 0xfffff          ra <- 0xfffff000
+[info]     fields that differ:
+[info]       rdValue: core 0x7ffff000, model 0xfffff000
+[info]     before it:
+[info]       8000005c  40771c63  bne a4, t2, 0x80000474
+[info]       80000060  00400193  addi gp, zero, 4         gp <- 0x00000004
+[info]       80000064  00000117  auipc sp, 0x0            sp <- 0x80000064
+[info]       80000068  43c10113  addi sp, sp, 1084        sp <- 0x800004a0
+[info]   sh: instruction 14 (cycle 15):
+[info]     core:  8000003c  ffffb0b7  lui ra, 0xffffb          ra <- 0x7fffb000
+[info]     model: 8000003c  ffffb0b7  lui ra, 0xffffb          ra <- 0xffffb000
+[info]     fields that differ:
+[info]       rdValue: core 0x7fffb000, model 0xffffb000
+[info]     before it:
+[info]       8000002c  4c771663  bne a4, t2, 0x800004f8
+[info]       80000030  00300193  addi gp, zero, 3         gp <- 0x00000003
+[info]       80000034  00000117  auipc sp, 0x0            sp <- 0x80000034
+[info]       80000038  4ec10113  addi sp, sp, 1260        sp <- 0x80000520
+[info]   sll: instruction 28 (cycle 29):
+[info]     core:  80000070  800003b7  lui t2, 0x80000          t2 <- 0x00000000
+[info]     model: 80000070  800003b7  lui t2, 0x80000          t2 <- 0x80000000
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x80000000
+[info]     before it:
+[info]       80000060  00600193  addi gp, zero, 6         gp <- 0x00000006
+[info]       80000064  00100593  addi a1, zero, 1         a1 <- 0x00000001
+[info]       80000068  01f00613  addi a2, zero, 31        a2 <- 0x0000001f
+[info]       8000006c  00c59733  sll a4, a1, a2           a4 <- 0x80000000
+[info]   slli: instruction 23 (cycle 24):
+[info]     core:  8000005c  800003b7  lui t2, 0x80000          t2 <- 0x00000000
+[info]     model: 8000005c  800003b7  lui t2, 0x80000          t2 <- 0x80000000
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x80000000
+[info]     before it:
+[info]       8000004c  22771c63  bne a4, t2, 0x80000284
+[info]       80000050  00600193  addi gp, zero, 6         gp <- 0x00000006
+[info]       80000054  00100693  addi a3, zero, 1         a3 <- 0x00000001
+[info]       80000058  01f69713  slli a4, a3, 31          a4 <- 0x80000000
+[info]   slt: instruction 26 (cycle 27):
+[info]     core:  80000068  ffff8637  lui a2, 0xffff8          a2 <- 0x7fff8000
+[info]     model: 80000068  ffff8637  lui a2, 0xffff8          a2 <- 0xffff8000
+[info]     fields that differ:
+[info]       rdValue: core 0x7fff8000, model 0xffff8000
+[info]     before it:
+[info]       80000058  00000393  addi t2, zero, 0         t2 <- 0x00000000
+[info]       8000005c  46771663  bne a4, t2, 0x800004c8
+[info]       80000060  00600193  addi gp, zero, 6         gp <- 0x00000006
+[info]       80000064  00000593  addi a1, zero, 0         a1 <- 0x00000000
+[info]   slti: instruction 26 (cycle 27):
+[info]     core:  80000068  800006b7  lui a3, 0x80000          a3 <- 0x00000000
+[info]     model: 80000068  800006b7  lui a3, 0x80000          a3 <- 0x80000000
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x80000000
+[info]     before it:
+[info]       80000058  8006a713  slti a4, a3, -2048       a4 <- 0x00000000
+[info]       8000005c  00000393  addi t2, zero, 0         t2 <- 0x00000000
+[info]       80000060  20771a63  bne a4, t2, 0x80000274
+[info]       80000064  00700193  addi gp, zero, 7         gp <- 0x00000007
+[info]   sltiu: instruction 26 (cycle 27):
+[info]     core:  80000068  800006b7  lui a3, 0x80000          a3 <- 0x00000000
+[info]     model: 80000068  800006b7  lui a3, 0x80000          a3 <- 0x80000000
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x80000000
+[info]     before it:
+[info]       80000058  8006b713  sltiu a4, a3, -2048      a4 <- 0x00000001
+[info]       8000005c  00100393  addi t2, zero, 1         t2 <- 0x00000001
+[info]       80000060  20771a63  bne a4, t2, 0x80000274
+[info]       80000064  00700193  addi gp, zero, 7         gp <- 0x00000007
+[info]   sltu: instruction 26 (cycle 27):
+[info]     core:  80000068  ffff8637  lui a2, 0xffff8          a2 <- 0x7fff8000
+[info]     model: 80000068  ffff8637  lui a2, 0xffff8          a2 <- 0xffff8000
+[info]     fields that differ:
+[info]       rdValue: core 0x7fff8000, model 0xffff8000
+[info]     before it:
+[info]       80000058  00000393  addi t2, zero, 0         t2 <- 0x00000000
+[info]       8000005c  46771663  bne a4, t2, 0x800004c8
+[info]       80000060  00600193  addi gp, zero, 6         gp <- 0x00000006
+[info]       80000064  00000593  addi a1, zero, 0         a1 <- 0x00000000
+[info]   sra: instruction 1 (cycle 2):
+[info]     core:  80000004  800005b7  lui a1, 0x80000          a1 <- 0x00000000
+[info]     model: 80000004  800005b7  lui a1, 0x80000          a1 <- 0x80000000
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x80000000
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]   srai: instruction 6 (cycle 7):
+[info]     core:  80000018  800006b7  lui a3, 0x80000          a3 <- 0x00000000
+[info]     model: 80000018  800006b7  lui a3, 0x80000          a3 <- 0x80000000
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x80000000
+[info]     before it:
+[info]       80000008  4006d713  srai a4, a3, 0           a4 <- 0x00000000
+[info]       8000000c  00000393  addi t2, zero, 0         t2 <- 0x00000000
+[info]       80000010  2a771463  bne a4, t2, 0x800002b8
+[info]       80000014  00300193  addi gp, zero, 3         gp <- 0x00000003
+[info]   srl: instruction 1 (cycle 2):
+[info]     core:  80000004  800005b7  lui a1, 0x80000          a1 <- 0x00000000
+[info]     model: 80000004  800005b7  lui a1, 0x80000          a1 <- 0x80000000
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x80000000
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]   srli: instruction 1 (cycle 2):
+[info]     core:  80000004  800006b7  lui a3, 0x80000          a3 <- 0x00000000
+[info]     model: 80000004  800006b7  lui a3, 0x80000          a3 <- 0x80000000
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x80000000
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]   st_ld: instruction 147 (cycle 148):
+[info]     core:  8000024c  aabbd0b7  lui ra, 0xaabbd          ra <- 0x2abbd000
+[info]     model: 8000024c  aabbd0b7  lui ra, 0xaabbd          ra <- 0xaabbd000
+[info]     fields that differ:
+[info]       rdValue: core 0x2abbd000, model 0xaabbd000
+[info]     before it:
+[info]       8000023c  4a771663  bne a4, t2, 0x800006e8
+[info]       80000240  01400193  addi gp, zero, 20        gp <- 0x00000014
+[info]       80000244  00000117  auipc sp, 0x0            sp <- 0x80000244
+[info]       80000248  4cc10113  addi sp, sp, 1228        sp <- 0x80000710
+[info]   sub: instruction 20 (cycle 21):
+[info]     core:  80000050  ffff8637  lui a2, 0xffff8          a2 <- 0x7fff8000
+[info]     model: 80000050  ffff8637  lui a2, 0xffff8          a2 <- 0xffff8000
+[info]     fields that differ:
+[info]       rdValue: core 0x7fff8000, model 0xffff8000
+[info]     before it:
+[info]       80000040  ffc00393  addi t2, zero, -4        t2 <- 0xfffffffc
+[info]       80000044  46771e63  bne a4, t2, 0x800004c0
+[info]       80000048  00500193  addi gp, zero, 5         gp <- 0x00000005
+[info]       8000004c  00000593  addi a1, zero, 0         a1 <- 0x00000000
+[info]   sw: instruction 16 (cycle 17):
+[info]     core:  80000044  aa00b0b7  lui ra, 0xaa00b          ra <- 0x2a00b000
+[info]     model: 80000044  aa00b0b7  lui ra, 0xaa00b          ra <- 0xaa00b000
+[info]     fields that differ:
+[info]       rdValue: core 0x2a00b000, model 0xaa00b000
+[info]     before it:
+[info]       80000034  4c771863  bne a4, t2, 0x80000504
+[info]       80000038  00300193  addi gp, zero, 3         gp <- 0x00000003
+[info]       8000003c  00000117  auipc sp, 0x0            sp <- 0x8000003c
+[info]       80000040  4f410113  addi sp, sp, 1268        sp <- 0x80000530
+[info]   xor: instruction 1 (cycle 2):
+[info]     core:  80000004  ff0105b7  lui a1, 0xff010          a1 <- 0x7f010000
+[info]     model: 80000004  ff0105b7  lui a1, 0xff010          a1 <- 0xff010000
+[info]     fields that differ:
+[info]       rdValue: core 0x7f010000, model 0xff010000
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]   xori: instruction 4 (cycle 5):
+[info]     core:  80000010  ff00f3b7  lui t2, 0xff00f          t2 <- 0x7f00f000
+[info]     model: 80000010  ff00f3b7  lui t2, 0xff00f          t2 <- 0xff00f000
+[info]     fields that differ:
+[info]       rdValue: core 0x7f00f000, model 0xff00f000
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000004  00ff16b7  lui a3, 0xff1            a3 <- 0x00ff1000
+[info]       80000008  f0068693  addi a3, a3, -256        a3 <- 0x00ff0f00
+[info]       8000000c  f0f6c713  xori a4, a3, -241        a4 <- 0xff00f00f (RiscvTestsSpec.scala:29)
+[info]   + rv32ui: 10 of 40 passed 
+[info] Run completed in 19 seconds, 373 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.singlecycle.RiscvTestsSpec
+[error] (singleCycle / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 22 s, completed Dec 16, 2026, 4:35:30 PM
+make: *** [../sim/task.mk:252: test-riscv-tests] Error 1
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/1-single-cycle'

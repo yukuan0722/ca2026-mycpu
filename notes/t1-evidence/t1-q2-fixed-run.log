@@ -1,0 +1,7 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/1-single-cycle'
+  PREDICT T1.Q2: notes/t1-q2.md at bfc74a391a, pushed
+/home/lin/ca2026/ca2026-mycpu/build/t1/Vsim +elf=../build/q2-smallram/sw/mycpu/rv32i/quicksort.elf +max-cycles=500000000 +stamp='id=Q36141210 email=linmusic2017@gmail.com head=bfc74a391a6f+ nonce=ea73524cc631 pred=T1.Q2@bfc74a391a' +retire-log=../build/t1-q2-fixed-retire.log
+n=200 min=-8376441 max=8366059
+sorted=1 checksum=0xbbb77bac
+cycles=31237 instret=31237
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/1-single-cycle'
