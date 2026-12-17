@@ -1,0 +1,34 @@
+{
+ "schema": 2,
+ "student": "Q36141210",
+ "email": "linmusic2017@gmail.com",
+ "head": "82c3fe6f4714e3b6871cb26ea4ad0f3678b76ca2",
+ "base": "1b3e7e068831409798fe9bd51d43b00a7da8ea3b",
+ "upstream": "cd96c47875a0547f0e6bc21712b5e66333d60d4a",
+ "files": [
+  "2-rv32im/src/main/scala/mycpu/rv32im/Decode.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Execute.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Multiplier.scala"
+ ],
+ "change_sha256": "b5a67225705b7f87ed36b15d716623fea5053da575a826a07c23f09aee726bdd",
+ "questions": [
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+   "line": 184,
+   "exercise": "2.3",
+   "quote": "      when(!commit_phase) { // 如果是試算階段",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "In the 66-cycle divider, this condition selects the first cycle of each iteration while the state is Iterate. When commit_phase is false, the divider saves fits and difference into trial_fits and trial_difference. It sets commit_phase to true at the clock edge so the next cycle can update the quotient, remainder and count.\n\nFor a request accepted in cycle 0, setup is cycle 1, the first trial is cycle 2, and the first update is cycle 3.\n\ncommitStep reads commit_phase and controls whether the iteration updates its registers. The 34-cycle version updates every iteration cycle and does not use this phase split."
+  },
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Multiplier.scala",
+   "line": 42,
+   "exercise": "2.2",
+   "quote": "    (io.op === MulOp.Mulhsu)",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This comparison checks whether the current operation is MULHSU. MULHSU treats operand a as signed and operand b as unsigned, so it must make aSigned true. bSigned remains false for this operation.\n\naExt reads aSigned to choose the extra bit before converting the 33-bit operand to SInt. For a negative a, it copies bit 31 to preserve the signed value. Operand b receives a zero extension.\n\nThis matters in the same cycle that the multiplication instruction executes. The multiplier is combinational, so the extended operands affect product and io.result without an extra clock cycle."
+  }
+ ],
+ "answered_at": "2026-12-17T21:09:37+0800"
+}
