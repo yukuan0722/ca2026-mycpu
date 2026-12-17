@@ -15,3 +15,9 @@ expected.txt whitespace=-blank-at-eof,-trailing-space
 # Preserve patch context and recorded test output.
 /notes/t1-evidence/bootcamp.patch whitespace=-blank-at-eof,-trailing-space
 /notes/t1-evidence/*.log whitespace=-blank-at-eof,-trailing-space
+
+# Preserve T2 evidence and documentation images.
+/notes/t2-evidence/*.log whitespace=-blank-at-eof,-trailing-space
+/notes/t2-evidence/bootcamp.patch whitespace=-blank-at-eof,-trailing-space
+/notes/t2-evidence/t2-q3-waveform.png binary
+/notes/t2-evidence/t2-q3-iterations.png binary

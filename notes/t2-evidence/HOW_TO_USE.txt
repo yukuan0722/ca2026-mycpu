@@ -1,0 +1,25 @@
+Extract this package directly into notes/t2-evidence/ in your existing repository.
+Keep the files together so the Markdown image links work on GitHub.
+
+From the repository root, run
+
+    python3 notes/t2-evidence/collect_t2_evidence.py
+    git status --short
+    git --no-pager diff --check
+
+The collector copies the existing small T2 logs, benchmark CSV, bootcamp patch
+and special-case traces from build/. It preserves the original source files.
+It adds four narrowly scoped .gitattributes rules so recorded output and patch
+context retain their original formatting and the two PNG images are declared
+as intentional documentation files. It does not run simulations or tests.
+
+T2_report_en.md is the consolidated English draft for your T2 HackMD page.
+Upload the two PNG images to HackMD and replace the relative image references
+with the links HackMD provides, or use public raw GitHub image links after push.
+
+The waveform input is included. To reproduce CSV validation, run
+
+    python3 notes/t2-evidence/analyze_t2_q3.py
+
+Matplotlib is optional for analysis and required only to regenerate the figures.
+The large complete retire logs and the 71 MB FST remain in build/.

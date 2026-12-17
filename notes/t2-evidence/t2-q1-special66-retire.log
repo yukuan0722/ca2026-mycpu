@@ -1,0 +1,15 @@
+pc=80000000 inst=00d00513 next=80000004 rd=10 val=0000000d mem=- csr=- trap=- halt=0 mip=-
+pc=80000004 inst=00000593 next=80000008 rd=11 val=00000000 mem=- csr=- trap=- halt=0 mip=-
+idle 1
+pc=80000008 inst=02b55633 next=8000000c rd=12 val=ffffffff mem=- csr=- trap=- halt=0 mip=-
+idle 1
+pc=8000000c inst=02b576b3 next=80000010 rd=13 val=0000000d mem=- csr=- trap=- halt=0 mip=-
+pc=80000010 inst=80000537 next=80000014 rd=10 val=80000000 mem=- csr=- trap=- halt=0 mip=-
+pc=80000014 inst=fff00593 next=80000018 rd=11 val=ffffffff mem=- csr=- trap=- halt=0 mip=-
+idle 1
+pc=80000018 inst=02b54633 next=8000001c rd=12 val=80000000 mem=- csr=- trap=- halt=0 mip=-
+idle 1
+pc=8000001c inst=02b566b3 next=80000020 rd=13 val=00000000 mem=- csr=- trap=- halt=0 mip=-
+pc=80000020 inst=100012b7 next=80000024 rd=5 val=10001000 mem=- csr=- trap=- halt=0 mip=-
+pc=80000024 inst=0002a023 next=80000028 rd=0 val=00000000 mem=w:10001000:4:00000000 csr=- trap=- halt=0 mip=-
+end cycles=14 instret=10 exit=0

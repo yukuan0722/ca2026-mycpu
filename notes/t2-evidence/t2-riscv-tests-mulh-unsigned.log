@@ -1,0 +1,43 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/2-rv32im'
+cd /home/lin/ca2026/ca2026-mycpu && MUTANT=mulh-unsigned sbt -batch -Dmycpu.build=/home/lin/ca2026/ca2026-mycpu/build "rv32im/testOnly mycpu.rv32im.RiscvTestsSpec"
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] RiscvTestsSpec:
+[info] The T2 core
+[info] - should pass every rv32ui test of the bootcamp and every rv32um test (mutant mulh-unsigned: must fail) *** FAILED ***
+[info]   List("rv32um-mulh: instruction 33 (cycle 34):
+[info]     core:  80000084  02c59733  mulh a4, a1, a2          a4 <- 0x7fffc000
+[info]     model: 80000084  02c59733  mulh a4, a1, a2          a4 <- 0x00004000
+[info]     fields that differ:
+[info]       rdValue: core 0x7fffc000, model 0x00004000
+[info]     before it:
+[info]       80000074  44771a63  bne a4, t2, 0x800004c8
+[info]       80000078  00700193  addi gp, zero, 7         gp <- 0x00000007
+[info]       8000007c  800005b7  lui a1, 0x80000          a1 <- 0x80000000
+[info]       80000080  ffff8637  lui a2, 0xffff8          a2 <- 0xffff8000") was not empty
+[info]   rv32um-mulh: instruction 33 (cycle 34):
+[info]     core:  80000084  02c59733  mulh a4, a1, a2          a4 <- 0x7fffc000
+[info]     model: 80000084  02c59733  mulh a4, a1, a2          a4 <- 0x00004000
+[info]     fields that differ:
+[info]       rdValue: core 0x7fffc000, model 0x00004000
+[info]     before it:
+[info]       80000074  44771a63  bne a4, t2, 0x800004c8
+[info]       80000078  00700193  addi gp, zero, 7         gp <- 0x00000007
+[info]       8000007c  800005b7  lui a1, 0x80000          a1 <- 0x80000000
+[info]       80000080  ffff8637  lui a2, 0xffff8          a2 <- 0xffff8000 (RiscvTestsSpec.scala:32)
+[info]   + rv32ui: 40 of 40 passed 
+[info]   + rv32um: 7 of 8 passed 
+[info] Run completed in 38 seconds, 270 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.rv32im.RiscvTestsSpec
+[error] (rv32im / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 40 s, completed Dec 17, 2026, 4:43:27 PM
+make: *** [../sim/task.mk:252: test-riscv-tests] Error 1
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/2-rv32im'

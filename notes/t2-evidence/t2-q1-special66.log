@@ -1,0 +1,4 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/2-rv32im'
+/home/lin/ca2026/ca2026-mycpu/build/t2-div66/Vsim +elf=../build/t2-q1-special.elf +max-cycles=500000000 +stamp='id=Q36141210 email=linmusic2017@gmail.com head=5cf6cc4d100a+ nonce=619e5dd65cc4' +retire-log=../build/t2-q1-special66-retire.log
+cycles=14 instret=10
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/2-rv32im'

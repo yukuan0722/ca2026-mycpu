@@ -1,0 +1,150 @@
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] T2ExecuteSpec:
+[info] Execute
+[info] T2CpuSpec:
+[info] The T2 core (DIV_LATENCY = 34)
+[info] - should hold the PC, the registers and the data port while the divider is busy, and retire each division once *** FAILED ***
+[info]   chisel3.simulator.FailedExpectationException: Failed Expectation
+[info] ------------------------------------------------------------------------------
+[info] Observed value: 'Bool(true)'
+[info] Expected value: 'Bool(false)'
+[info] div at index 3 (DIV_LATENCY = 34), cycle 0 of 34 (cycle 3 of the run): retire @[2-rv32im/src/test/scala/mycpu/rv32im/T2CpuSpec.scala:147:33]
+[info] ------------------------------------------------------------------------------
+[info]   ...
+[info] The T2 core (DIV_LATENCY = 66)
+[info] - should be T1's stage for every RV32I instruction: same ALU result and transfer, done at once
+[info] - should hold the PC, the registers and the data port while the divider is busy, and retire each division once *** FAILED ***
+[info]   chisel3.simulator.FailedExpectationException: Failed Expectation
+[info] ------------------------------------------------------------------------------
+[info] Observed value: 'Bool(true)'
+[info] Expected value: 'Bool(false)'
+[info] div at index 3 (DIV_LATENCY = 66), cycle 0 of 66 (cycle 3 of the run): retire @[2-rv32im/src/test/scala/mycpu/rv32im/T2CpuSpec.scala:147:33]
+[info] ------------------------------------------------------------------------------
+[info]   ...
+[info] The T2 core (both latencies)
+[info] - should give every product in the cycle of the instruction
+[info] - should stall the same way next to a data port that makes loads and stores wait *** FAILED ***
+[info]   chisel3.simulator.FailedExpectationException: Failed Expectation
+[info] ------------------------------------------------------------------------------
+[info] Observed value: 'Bool(true)'
+[info] Expected value: 'Bool(false)'
+[info] div at index 3 (DIV_LATENCY = 34), cycle 0 of 34 (cycle 6 of the run): retire @[2-rv32im/src/test/scala/mycpu/rv32im/T2CpuSpec.scala:147:33]
+[info] ------------------------------------------------------------------------------
+[info]   ...
+[info] - should hold a division for exactly 34 cycles (1 for the special cases), then give its result once *** FAILED ***
+[info]   chisel3.simulator.FailedExpectationException: Failed Expectation
+[info] ------------------------------------------------------------------------------
+[info] Observed value: 'Bool(true)'
+[info] Expected value: 'Bool(false)'
+[info] div 0x00000000, 0x00000000: done in cycle 0 of 1 @[2-rv32im/src/test/scala/mycpu/rv32im/T2ExecuteSpec.scala:123:29]
+[info] ------------------------------------------------------------------------------
+[info]   ...
+[info] - should start no division while reset is held or before the fetch is answered *** FAILED ***
+[info]   chisel3.simulator.FailedExpectationException: Failed Expectation
+[info] ------------------------------------------------------------------------------
+[info] Observed value: '1'
+[info] Expected value: '0'
+[info] Expectation failed: observed value 1 != 0 @[2-rv32im/src/test/scala/mycpu/rv32im/T2CpuSpec.scala:214:33]
+[info] ------------------------------------------------------------------------------
+[info]   ...
+[info] StallSpec:
+[info] The T2 system (DIV_LATENCY = 34)
+[info] - should hold a division for exactly 66 cycles (1 for the special cases), then give its result once *** FAILED ***
+[info]   chisel3.simulator.FailedExpectationException: Failed Expectation
+[info] ------------------------------------------------------------------------------
+[info] Observed value: 'Bool(true)'
+[info] Expected value: 'Bool(false)'
+[info] div 0x00000000, 0x00000000: done in cycle 0 of 1 @[2-rv32im/src/test/scala/mycpu/rv32im/T2ExecuteSpec.scala:123:29]
+[info] ------------------------------------------------------------------------------
+[info]   ...
+[info] - should start no division for a word that the core does not have yet *** FAILED ***
+[info]   chisel3.simulator.FailedExpectationException: Failed Expectation
+[info] ------------------------------------------------------------------------------
+[info] Observed value: 'Bool(true)'
+[info] Expected value: 'Bool(false)'
+[info] a division is not done before it started @[2-rv32im/src/test/scala/mycpu/rv32im/T2ExecuteSpec.scala:146:27]
+[info] ------------------------------------------------------------------------------
+[info]   ...
+[info] The divider's latencies
+[info] - should be 34 or 66 cycles, and 1 for the special cases
+[info] The mutants
+[info] - should retire each division exactly 34 cycles after it was issued, or 1 for the special cases *** FAILED ***
+[info]   DIV_LATENCY = 34: instruction 5 (cycle 6):
+[info]     core:  80000014  02c5c6b3  div a3, a1, a2           a3 <- 0x00000000
+[info]     model: 80000014  02c5c6b3  div a3, a1, a2           a3 <- 0x0000008e
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x0000008e
+[info]     before it:
+[info]       80000004  09848493  addi s1, s1, 152         s1 <- 0x80000098
+[info]       80000008  3e800593  addi a1, zero, 1000      a1 <- 0x000003e8
+[info]       8000000c  00700613  addi a2, zero, 7         a2 <- 0x00000007
+[info]       80000010  00b4a023  sw a1, 0(s1)             mem[0x80000098] <- 0x3e8 (4 bytes) (T2.scala:57)
+[info] - should show the devices nothing while it waits, and each store once *** FAILED ***
+[info]   DIV_LATENCY = 34: instruction 7 (cycle 8):
+[info]     core:  8000001c  02c5c6b3  div a3, a1, a2           a3 <- 0x00000000
+[info]     model: 8000001c  02c5c6b3  div a3, a1, a2           a3 <- 0x00003039
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x00003039
+[info]     before it:
+[info]       8000000c  00a00613  addi a2, zero, 10        a2 <- 0x0000000a
+[info]       80000010  04100913  addi s2, zero, 65        s2 <- 0x00000041
+[info]       80000014  04200993  addi s3, zero, 66        s3 <- 0x00000042
+[info]       80000018  01242223  sw s2, 4(s0)             mem[0x10001004] <- 0x41 (4 bytes) (T2.scala:57)
+[info] The T2 system (DIV_LATENCY = 66)
+[info] - should be T1's, the divider's and T2's own, each injected in its own unit *** FAILED ***
+[info]   chisel3.simulator.FailedExpectationException: Failed Expectation
+[info] ------------------------------------------------------------------------------
+[info] Observed value: '0'
+[info] Expected value: '1'
+[info] Expectation failed: observed value 0 != 1 @[2-rv32im/src/test/scala/mycpu/rv32im/T2ExecuteSpec.scala:183:23]
+[info] ------------------------------------------------------------------------------
+[info]   ...
+[info] - should retire each division exactly 66 cycles after it was issued, or 1 for the special cases *** FAILED ***
+[info]   DIV_LATENCY = 66: instruction 5 (cycle 6):
+[info]     core:  80000014  02c5c6b3  div a3, a1, a2           a3 <- 0x00000000
+[info]     model: 80000014  02c5c6b3  div a3, a1, a2           a3 <- 0x0000008e
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x0000008e
+[info]     before it:
+[info]       80000004  09848493  addi s1, s1, 152         s1 <- 0x80000098
+[info]       80000008  3e800593  addi a1, zero, 1000      a1 <- 0x000003e8
+[info]       8000000c  00700613  addi a2, zero, 7         a2 <- 0x00000007
+[info]       80000010  00b4a023  sw a1, 0(s1)             mem[0x80000098] <- 0x3e8 (4 bytes) (T2.scala:57)
+[info] - should show the devices nothing while it waits, and each store once *** FAILED ***
+[info]   DIV_LATENCY = 66: instruction 7 (cycle 8):
+[info]     core:  8000001c  02c5c6b3  div a3, a1, a2           a3 <- 0x00000000
+[info]     model: 8000001c  02c5c6b3  div a3, a1, a2           a3 <- 0x00003039
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x00003039
+[info]     before it:
+[info]       8000000c  00a00613  addi a2, zero, 10        a2 <- 0x0000000a
+[info]       80000010  04100913  addi s2, zero, 65        s2 <- 0x00000041
+[info]       80000014  04200993  addi s3, zero, 66        s3 <- 0x00000042
+[info]       80000018  01242223  sw s2, 4(s0)             mem[0x10001004] <- 0x41 (4 bytes) (T2.scala:57)
+[info] The T2 system
+[info] - should wait for the UART and for the divider in turn, and send every byte once *** FAILED ***
+[info]   instruction 6 (cycle 7):
+[info]     core:  80000018  02c5f2b3  remu t0, a1, a2          t0 <- 0x00000000
+[info]     model: 80000018  02c5f2b3  remu t0, a1, a2          t0 <- 0x00000005
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x00000005
+[info]     before it:
+[info]       80000008  00a00613  addi a2, zero, 10        a2 <- 0x0000000a
+[info]       8000000c  00000917  auipc s2, 0x0            s2 <- 0x8000000c
+[info]       80000010  05c90913  addi s2, s2, 92          s2 <- 0x80000068
+[info]       80000014  00090493  addi s1, s2, 0           s1 <- 0x80000068 (StallSpec.scala:211)
+[info] Run completed in 1 minute, 17 seconds.
+[info] Total number of tests run: 16
+[info] Suites: completed 3, aborted 0
+[info] Tests: succeeded 3, failed 13, canceled 0, ignored 0, pending 0
+[info] *** 13 TESTS FAILED ***
+[error] Failed tests:
+[error] 	mycpu.rv32im.StallSpec
+[error] 	mycpu.rv32im.T2CpuSpec
+[error] 	mycpu.rv32im.T2ExecuteSpec
+[error] (rv32im / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 79 s (0:01:19.0), completed Dec 17, 2026, 4:02:07 PM
