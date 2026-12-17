@@ -131,10 +131,10 @@ class Divider(val latency: Int = Divider.DIV_LATENCY, mutant: Option[String] = N
   // without a division, and `special_quotient` and `special_remainder` are the results it gives
   // (Unprivileged spec, "M" extension, division operations and the table of their special
   // cases; handout §T2.3).
-  val overflow          = ?
+  val overflow          = is_signed && (quotient === "h80000000".U(32.W)) && (divisor === "hffffffff".U(32.W))
   val is_special        = divide_by_zero || overflow
-  val special_quotient  = ?
-  val special_remainder = ?
+  val special_quotient  = Mux(divide_by_zero, "hffffffff".U(32.W), "h80000000".U(32.W))
+  val special_remainder = Mux(divide_by_zero, quotient, 0.U(32.W))
   val special_result    = Mux(wants_remainder, special_remainder, special_quotient)
 
   when(state === DivState.Setup) {
@@ -149,7 +149,18 @@ class Divider(val latency: Int = Divider.DIV_LATENCY, mutant: Option[String] = N
   // the operation returns (the quotient or the remainder) must be negated afterwards. Signed
   // division rounds toward zero, and dividend = divisor x quotient + remainder holds
   // (Unprivileged spec, "M" extension; bootcamp 2.4 and 2.7 for two's complement).
-  ?
+  when(state === DivState.Setup) {
+    val dividendNegative = (is_signed && quotient(31))
+    val divisorNegative  = (is_signed && divisor(31))
+
+    quotient := Mux(dividendNegative, 0.U(32.W) - quotient, quotient)
+
+    divisor := Mux(divisorNegative, 0.U(32.W) - divisor, divisor)
+
+    // 現在要的是餘數嗎？ 是：看被除數是否為負 否：看兩個數是否異號
+    negate_result := Mux(wants_remainder, dividendNegative, dividendNegative ^ divisorNegative)
+
+  }
 
   // The iterations. Invariant, before and after each one: `remainder` and the top bits of
   // `quotient` are what is left of the dividend, the low `count` bits of `quotient` are the
@@ -163,13 +174,47 @@ class Divider(val latency: Int = Divider.DIV_LATENCY, mutant: Option[String] = N
   // finds the next quotient bit and keeps the invariant above. `last_step` is high in the cycle
   // that completes the 32nd iteration (bootcamp 2.4 for widths, 2.7 for a datapath under a state
   // machine; handout §T2.3).
-  ?
+
+  when(state === DivState.Iterate) {
+    val trialRemainder = Cat(remainder, quotient(31)) // 新餘數 = 舊餘數 × 2 + 下一個 bit
+    val fits           = trialRemainder >= divisor
+    val difference     = (trialRemainder - divisor)(31, 0)
+
+    if (twoCycle) {         // 建立硬體時，只有兩週期版本才加入這段電路
+      when(!commit_phase) { // 如果是試算階段
+        trial_fits       := fits
+        trial_difference := difference
+        commit_phase     := true.B
+      }
+    }
+    val commitStep = if (twoCycle) commit_phase else true.B
+
+    when(commitStep) { // 更新階段
+      val takeSubtract   = if (twoCycle) trial_fits else fits
+      val nextDifference = if (twoCycle) trial_difference else difference
+
+      remainder := Mux(
+        takeSubtract,
+        nextDifference,
+        trialRemainder(31, 0)
+      )
+
+      quotient := Cat(quotient(30, 0), takeSubtract) // 把 quotient 左移一位，再將這一輪算出的商 bit 放到最低位。 本輪能減掉除數就是 1，不能就是 0
+
+      count     := count + 1.U
+      last_step := count === 31.U
+
+      if (twoCycle) {
+        commit_phase := false.B
+      }
+    }
+  }
 
   val unsigned_result = Mux(wants_remainder, remainder, quotient)
   // [CA26: Exercise 2.4] Special cases and signs
   // Contract: the result of the operation, from the unsigned result of the iterations and the
   // sign decided in the setup cycle.
-  val signed_result = ?
+  val signed_result = Mux(negate_result, 0.U(32.W) - unsigned_result, unsigned_result)
   val result        = if (mutant.contains("no-sign-fix")) unsigned_result else signed_result
   io.resp.bits := Mux(state === DivState.Setup, special_result, result)
 
@@ -180,7 +225,37 @@ class Divider(val latency: Int = Divider.DIV_LATENCY, mutant: Option[String] = N
   // one cycle and presents `result`. In a cycle with `kill` nothing is accepted, nothing is
   // answered, and the next state is `Idle` (bootcamp 2.6 for `Decoupled` and `Valid`, 2.7 for
   // state machines; handout §T2.4).
-  ?
+  io.req.ready := (state === DivState.Idle) && !io.kill
+  io.busy      := state =/= DivState.Idle
+
+  io.resp.valid := !io.kill && (((state === DivState.Setup) && is_special) || (state === DivState.Finish))
+
+  when(io.kill) {
+    state := DivState.Idle // 	等待新的除法請求
+  }.otherwise {
+    switch(state) {
+      is(DivState.Idle) {
+        when(io.req.fire) { // valid 和 ready 同時成立，這個週期接收請求
+          state := DivState.Setup
+        }
+      }
+      is(DivState.Setup) {
+        when(is_special) { // 處理特殊情況、準備運算元與符號
+          state := DivState.Idle
+        }.otherwise {
+          state := DivState.Iterate
+        }
+      }
+      is(DivState.Iterate) {
+        when(last_step) {
+          state := DivState.Finish
+        }
+      }
+      is(DivState.Finish) {
+        state := DivState.Idle
+      }
+    }
+  }
 }
 
 object Divider {
