@@ -1,0 +1,12 @@
+{
+  "division_number": 2,
+  "operation": "div",
+  "pc": "80000da4",
+  "dividend": 34,
+  "divisor": 1,
+  "idle_cycles": 34,
+  "request_cycle0": 8602,
+  "response_cycle0": 8636,
+  "trace_start": 8597
+}
+Retire record: pc=80000da4 inst=031dcdb3 next=80000da8 rd=27 val=00000022 mem=- csr=- trap=- halt=0 mip=-

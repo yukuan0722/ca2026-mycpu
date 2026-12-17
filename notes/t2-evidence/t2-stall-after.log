@@ -1,0 +1,46 @@
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] compiling 1 Scala source to /home/lin/ca2026/ca2026-mycpu/2-rv32im/target/scala-2.13/classes ...
+[info] done compiling
+[info] T2ExecuteSpec:
+[info] Execute
+[info] T2CpuSpec:
+[info] The T2 core (DIV_LATENCY = 34)
+[info] - should hold the PC, the registers and the data port while the divider is busy, and retire each division once
+[info]   + 23 instructions in 299 cycles 
+[info] The T2 core (DIV_LATENCY = 66)
+[info] - should be T1's stage for every RV32I instruction: same ALU result and transfer, done at once
+[info] - should hold the PC, the registers and the data port while the divider is busy, and retire each division once
+[info]   + 23 instructions in 555 cycles 
+[info] The T2 core (both latencies)
+[info] - should give every product in the cycle of the instruction
+[info] - should hold a division for exactly 34 cycles (1 for the special cases), then give its result once
+[info] - should stall the same way next to a data port that makes loads and stores wait
+[info] - should hold a division for exactly 66 cycles (1 for the special cases), then give its result once
+[info] - should start no division while reset is held or before the fetch is answered
+[info] StallSpec:
+[info] The T2 system (DIV_LATENCY = 34)
+[info] - should start no division for a word that the core does not have yet
+[info] The divider's latencies
+[info] - should be 34 or 66 cycles, and 1 for the special cases
+[info] The mutants
+[info] - should retire each division exactly 34 cycles after it was issued, or 1 for the special cases
+[info]   + 37 instructions in 519 cycles: 482 wait for the divider 
+[info] - should show the devices nothing while it waits, and each store once
+[info] The T2 system (DIV_LATENCY = 66)
+[info] - should be T1's, the divider's and T2's own, each injected in its own unit
+[info] - should retire each division exactly 66 cycles after it was issued, or 1 for the special cases
+[info]   + 37 instructions in 967 cycles: 930 wait for the divider 
+[info] - should show the devices nothing while it waits, and each store once
+[info] The T2 system
+[info] - should wait for the UART and for the divider in turn, and send every byte once
+[info]   + 174 instructions, 700 cycles for the divider, 336 for the UART 
+[info] Run completed in 1 minute, 30 seconds.
+[info] Total number of tests run: 16
+[info] Suites: completed 3, aborted 0
+[info] Tests: succeeded 16, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] Total time: 97 s (0:01:37.0), completed Dec 17, 2026, 4:11:02 PM

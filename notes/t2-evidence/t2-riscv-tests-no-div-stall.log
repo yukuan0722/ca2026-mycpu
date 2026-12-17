@@ -1,0 +1,92 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/2-rv32im'
+cd /home/lin/ca2026/ca2026-mycpu && MUTANT=no-div-stall sbt -batch -Dmycpu.build=/home/lin/ca2026/ca2026-mycpu/build "rv32im/testOnly mycpu.rv32im.RiscvTestsSpec"
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] RiscvTestsSpec:
+[info] The T2 core
+[info] - should pass every rv32ui test of the bootcamp and every rv32um test (mutant no-div-stall: must fail) *** FAILED ***
+[info]   List("rv32um-div: instruction 3 (cycle 4):
+[info]     core:  8000000c  02c5c733  div a4, a1, a2           a4 <- 0x00000000
+[info]     model: 8000000c  02c5c733  div a4, a1, a2           a4 <- 0x00000003
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x00000003
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000004  01400593  addi a1, zero, 20        a1 <- 0x00000014
+[info]       80000008  00600613  addi a2, zero, 6         a2 <- 0x00000006", "rv32um-divu: instruction 3 (cycle 4):
+[info]     core:  8000000c  02c5d733  divu a4, a1, a2          a4 <- 0x00000000
+[info]     model: 8000000c  02c5d733  divu a4, a1, a2          a4 <- 0x00000003
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x00000003
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000004  01400593  addi a1, zero, 20        a1 <- 0x00000014
+[info]       80000008  00600613  addi a2, zero, 6         a2 <- 0x00000006", "rv32um-rem: instruction 3 (cycle 4):
+[info]     core:  8000000c  02c5e733  rem a4, a1, a2           a4 <- 0x00000000
+[info]     model: 8000000c  02c5e733  rem a4, a1, a2           a4 <- 0x00000002
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x00000002
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000004  01400593  addi a1, zero, 20        a1 <- 0x00000014
+[info]       80000008  00600613  addi a2, zero, 6         a2 <- 0x00000006", "rv32um-remu: instruction 3 (cycle 4):
+[info]     core:  8000000c  02c5f733  remu a4, a1, a2          a4 <- 0x00000000
+[info]     model: 8000000c  02c5f733  remu a4, a1, a2          a4 <- 0x00000002
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x00000002
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000004  01400593  addi a1, zero, 20        a1 <- 0x00000014
+[info]       80000008  00600613  addi a2, zero, 6         a2 <- 0x00000006") was not empty
+[info]   rv32um-div: instruction 3 (cycle 4):
+[info]     core:  8000000c  02c5c733  div a4, a1, a2           a4 <- 0x00000000
+[info]     model: 8000000c  02c5c733  div a4, a1, a2           a4 <- 0x00000003
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x00000003
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000004  01400593  addi a1, zero, 20        a1 <- 0x00000014
+[info]       80000008  00600613  addi a2, zero, 6         a2 <- 0x00000006
+[info]   rv32um-divu: instruction 3 (cycle 4):
+[info]     core:  8000000c  02c5d733  divu a4, a1, a2          a4 <- 0x00000000
+[info]     model: 8000000c  02c5d733  divu a4, a1, a2          a4 <- 0x00000003
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x00000003
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000004  01400593  addi a1, zero, 20        a1 <- 0x00000014
+[info]       80000008  00600613  addi a2, zero, 6         a2 <- 0x00000006
+[info]   rv32um-rem: instruction 3 (cycle 4):
+[info]     core:  8000000c  02c5e733  rem a4, a1, a2           a4 <- 0x00000000
+[info]     model: 8000000c  02c5e733  rem a4, a1, a2           a4 <- 0x00000002
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x00000002
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000004  01400593  addi a1, zero, 20        a1 <- 0x00000014
+[info]       80000008  00600613  addi a2, zero, 6         a2 <- 0x00000006
+[info]   rv32um-remu: instruction 3 (cycle 4):
+[info]     core:  8000000c  02c5f733  remu a4, a1, a2          a4 <- 0x00000000
+[info]     model: 8000000c  02c5f733  remu a4, a1, a2          a4 <- 0x00000002
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x00000002
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000004  01400593  addi a1, zero, 20        a1 <- 0x00000014
+[info]       80000008  00600613  addi a2, zero, 6         a2 <- 0x00000006 (RiscvTestsSpec.scala:32)
+[info]   + rv32ui: 40 of 40 passed 
+[info]   + rv32um: 4 of 8 passed 
+[info] Run completed in 38 seconds, 18 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.rv32im.RiscvTestsSpec
+[error] (rv32im / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 40 s, completed Dec 17, 2026, 4:44:13 PM
+make: *** [../sim/task.mk:252: test-riscv-tests] Error 1
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/2-rv32im'

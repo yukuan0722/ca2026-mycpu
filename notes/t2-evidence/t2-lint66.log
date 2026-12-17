@@ -1,0 +1,4 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/2-rv32im'
+  LINT     /home/lin/ca2026/ca2026-mycpu/build/t2-div66/gen/SimTop.sv
+  LINT     /home/lin/ca2026/ca2026-mycpu/build/t2-div66/gen/SimTop.sv: no warnings
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/2-rv32im'

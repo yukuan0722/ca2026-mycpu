@@ -1,0 +1,39 @@
+Hardware division instructions: 46
+Software division calls: 94
+Matching pairs: 30
+
+divu: a=0x00000008, b=0x0000000a
+Hardware: pc=800012a0, response cycle0=900497
+Software: __udivsi3, entry cycle0=908061
+Function instructions including return: 12
+Including caller's call instruction: 13
+
+divu: a=0x00000008, b=0x0000000a
+Hardware: pc=800012a0, response cycle0=900497
+Software: __udivsi3, entry cycle0=909791
+Function instructions including return: 12
+Including caller's call instruction: 13
+
+divu: a=0x00000008, b=0x0000000a
+Hardware: pc=800012a0, response cycle0=901472
+Software: __udivsi3, entry cycle0=908061
+Function instructions including return: 12
+Including caller's call instruction: 13
+
+divu: a=0x00000008, b=0x0000000a
+Hardware: pc=800012a0, response cycle0=901472
+Software: __udivsi3, entry cycle0=909791
+Function instructions including return: 12
+Including caller's call instruction: 13
+
+divu: a=0x00000004, b=0x0000000a
+Hardware: pc=800012a0, response cycle0=902475
+Software: __udivsi3, entry cycle0=911062
+Function instructions including return: 12
+Including caller's call instruction: 13
+
+divu: a=0x00000001, b=0x0000000a
+Hardware: pc=800012a0, response cycle0=903566
+Software: __udivsi3, entry cycle0=892327
+Function instructions including return: 12
+Including caller's call instruction: 13

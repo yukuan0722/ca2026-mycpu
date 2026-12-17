@@ -1,0 +1,9 @@
+div: 1131
+divu: 48
+rem: 6541
+remu: 48
+Total division instructions: 7768
+Division counts by idle cycles: {34: 7768}
+Idle cycles before other instructions: 0
+Trailing idle cycles: 0
+Total division wait cycles: 264112

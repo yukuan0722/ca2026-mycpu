@@ -1,0 +1,178 @@
+diff --git a/riscv/src/main/scala/riscv/Alu.scala b/riscv/src/main/scala/riscv/Alu.scala
+index a0768e5..facbffc 100644
+--- a/riscv/src/main/scala/riscv/Alu.scala
++++ b/riscv/src/main/scala/riscv/Alu.scala
+@@ -13,6 +13,32 @@ class Alu(width: Int = 32) extends Module {
+     val b   = Input(UInt(width.W))
+     val out = Output(UInt(width.W))
+   })
++    val shi = io.b(log2Ceil(width>>1), 0)
++    val add = (io.a + io.b)
++    val sub = (io.a - io.b)
++    val sll = (io.a << shi)(width - 1, 0)
++    val slt = (io.a.asSInt < io.b.asSInt)
++    val sltu = (io.a < io.b)
++    val xor = (io.a ^ io.b)
++    val srl = (io.a >> shi)
++    val sra = (io.a.asSInt >> shi).asUInt
++    val or = (io.a | io.b)
++    val and = (io.a & io.b) 
+ 
+-  io.out := ??? // Exercise: compute `a op b` for every AluOp
+-}
++  //io.out := 甚麼 // Exercise: compute `a op b` for every AluOp
++
++  io.out := MuxLookup(io.op, 0.U)(
++    Seq(
++      AluOp.Add  -> add,
++      AluOp.Sub  -> sub,
++      AluOp.Sll  -> sll,
++      AluOp.Slt  -> slt,
++      AluOp.Sltu -> sltu,
++      AluOp.Xor  -> xor,
++      AluOp.Srl  -> srl,
++      AluOp.Sra  -> sra,
++      AluOp.Or   -> or,
++      AluOp.And  -> and
++    )
++  )
++}
+\ No newline at end of file
+diff --git a/riscv/src/main/scala/riscv/BranchUnit.scala b/riscv/src/main/scala/riscv/BranchUnit.scala
+index 63f9972..27d9de2 100644
+--- a/riscv/src/main/scala/riscv/BranchUnit.scala
++++ b/riscv/src/main/scala/riscv/BranchUnit.scala
+@@ -14,6 +14,15 @@ class BranchUnit extends Module {
+     val b      = Input(UInt(32.W))
+     val taken  = Output(Bool())
+   })
+-
+-  io.taken := ??? // Exercise: compare a and b as funct3 says
++    val zero = (io.a === io.b)
++  val two = (io.a.asSInt < io.b.asSInt)
++  val three = (io.a < io.b)
++  val condition = MuxLookup(io.funct3(2, 1), false.B)(
++    Seq(
++      0.U -> zero,
++      2.U -> two,
++      3.U -> three
++    )
++  )
++  io.taken := condition =/= io.funct3(0) // Exercise: compare a and b as funct3 says
+ }
+diff --git a/riscv/src/main/scala/riscv/DecodeRows.scala b/riscv/src/main/scala/riscv/DecodeRows.scala
+index ba5d732..1d9699d 100644
+--- a/riscv/src/main/scala/riscv/DecodeRows.scala
++++ b/riscv/src/main/scala/riscv/DecodeRows.scala
+@@ -28,7 +28,7 @@ object DecodeRows {
+     "BLT"   -> branch,
+     "BGE"   -> branch,
+     "BLTU"  -> branch,
+-    "BGEU"  -> ??? /* Exercise */,
++    "BGEU"  -> branch /* Exercise */,
+     "LB"    -> load,
+     "LH"    -> load,
+     "LW"    -> load,
+@@ -39,7 +39,7 @@ object DecodeRows {
+     "SW"    -> store,
+     "ADDI"  -> imm(Add),
+     "SLTI"  -> imm(Slt),
+-    "SLTIU" -> ??? /* Exercise */,
++    "SLTIU" -> imm(Sltu) /* Exercise */,
+     "XORI"  -> imm(Xor),
+     "ORI"   -> imm(Or),
+     "ANDI"  -> imm(And),
+@@ -54,7 +54,7 @@ object DecodeRows {
+     "SLTU"   -> reg(Sltu),
+     "XOR"    -> reg(Xor),
+     "SRL"    -> reg(Srl),
+-    "SRA"    -> ??? /* Exercise */,
++    "SRA"    -> reg(Sra) /* Exercise */,
+     "OR"     -> reg(Or),
+     "AND"    -> reg(And),
+     "FENCE"  -> Row(Kind.Fence), // a no-op here: nothing else matters
+diff --git a/riscv/src/main/scala/riscv/Forward.scala b/riscv/src/main/scala/riscv/Forward.scala
+index 70f5c12..4f7cc54 100644
+--- a/riscv/src/main/scala/riscv/Forward.scala
++++ b/riscv/src/main/scala/riscv/Forward.scala
+@@ -21,6 +21,21 @@ class Forward extends Module {
+     val memWb    = Input(Valid(new Result)) // the instruction two ahead
+     val value    = Output(UInt(32.W))
+   })
++    
++// 定義共用的比較邏輯
++def has(r: Valid[Result]): Bool = {
++  r.valid &&
++    (r.bits.rd =/= 0.U) &&
++    (r.bits.rd === io.rs)
++}
++
++// 分別取得比較結果
++val exMemHit = has(io.exMem)
++val memWbHit = has(io.memWb)
+ 
+-  io.value := ??? // Exercise
++// 使用比較結果選擇輸出
++io.value := MuxCase(io.regValue, Seq(
++  exMemHit -> io.exMem.bits.value,
++  memWbHit -> io.memWb.bits.value
++))// Exercise
+ }
+diff --git a/riscv/src/main/scala/riscv/LoadExtend.scala b/riscv/src/main/scala/riscv/LoadExtend.scala
+index b4cc65f..9650e43 100644
+--- a/riscv/src/main/scala/riscv/LoadExtend.scala
++++ b/riscv/src/main/scala/riscv/LoadExtend.scala
+@@ -16,6 +16,17 @@ class LoadExtend extends Module {
+     val rdata  = Input(UInt(32.W))
+     val value  = Output(UInt(32.W))
+   })
+-
+-  io.value := ??? // Exercise: shift the bytes down, then extend them as funct3 says
++// Exercise: shift the bytes down, then extend them as funct3 says
++  val shifted  = io.rdata >> (io.offset ## 0.U(3.W)) // offset * 8
++  val unsigned = io.funct3(2)
++  val byte     = shifted(7, 0)
++  val half     = shifted(15, 0)
++  val zero = Cat(Fill(24, byte(7) && !unsigned), byte)
++  val one = Cat(Fill(16, half(15) && !unsigned), half)
++  io.value := MuxLookup(io.funct3(1, 0), shifted)(
++    Seq(
++      0.U -> zero,
++      1.U -> one
++    )
++  )
+ }
+diff --git a/riscv/src/main/scala/riscv/PipelineFlush.scala b/riscv/src/main/scala/riscv/PipelineFlush.scala
+index 52549ec..53dcc33 100644
+--- a/riscv/src/main/scala/riscv/PipelineFlush.scala
++++ b/riscv/src/main/scala/riscv/PipelineFlush.scala
+@@ -19,7 +19,7 @@ class PipelineFlush extends Module {
+     val flushExMem = Output(Bool()) // the instruction in EX does not enter MEM
+   })
+ 
+-  io.flushIfId  := ??? // Exercise
+-  io.flushIdEx  := ??? // Exercise
+-  io.flushExMem := ??? // Exercise
++  io.flushIfId  := io.redirect || io.halt // 練習
++  io.flushIdEx  := io.redirect || io.halt // 練習
++  io.flushExMem := io.halt // 練習
+ }
+diff --git a/riscv/src/main/scala/riscv/UartTx.scala b/riscv/src/main/scala/riscv/UartTx.scala
+index ebf18c8..f40c47a 100644
+--- a/riscv/src/main/scala/riscv/UartTx.scala
++++ b/riscv/src/main/scala/riscv/UartTx.scala
+@@ -22,12 +22,12 @@ class UartTx(divider: Int) extends Module {
+   io.txd  := Mux(io.busy, frame(0), true.B)
+ 
+   when(!io.busy && io.send.valid) {
+-    frame := ??? // Exercise: the stop bit, the data, and the start bit (sent first)
++    frame := 1.U(1.W) ## io.send.bits ## 0.U(1.W) // Exercise: the stop bit, the data, and the start bit (sent first)
+     left  := 10.U
+     count := (divider - 1).U
+   }.elsewhen(io.busy) {
+     when(count === 0.U) {
+-      frame := ??? // Exercise: the next bit to bit 0
++      frame := frame >> 1 // Exercise: the next bit to bit 0
+       left  := left - 1.U
+       count := (divider - 1).U
+     }.otherwise(count := count - 1.U)

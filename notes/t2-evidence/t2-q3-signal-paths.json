@@ -1,0 +1,20 @@
+{
+  "clock": "TOP.clock",
+  "cycle": "TOP.SimTop.simctrl.cycle",
+  "pc": "TOP.SimTop.cpu.fetch.pc",
+  "state": "TOP.SimTop.cpu.execute.divider.state",
+  "count": "TOP.SimTop.cpu.execute.divider.count",
+  "quotient": "TOP.SimTop.cpu.execute.divider.quotient",
+  "divisor": "TOP.SimTop.cpu.execute.divider.divisor",
+  "remainder": "TOP.SimTop.cpu.execute.divider.remainder",
+  "req_valid": "TOP.io_obs_div_reqValid",
+  "req_ready": "TOP.io_obs_div_reqReady",
+  "busy": "TOP.io_obs_div_busy",
+  "resp_valid": "TOP.io_obs_div_respValid",
+  "done": "TOP.SimTop.cpu.execute.io_done",
+  "completes": "TOP.SimTop.cpu.completes",
+  "wen": "TOP.SimTop.cpu.regs.io_wen",
+  "rd": "TOP.SimTop.cpu.regs.io_rd",
+  "wdata": "TOP.SimTop.cpu.regs.io_wdata",
+  "dmem_valid": "TOP.SimTop.cpu.io_dmem_req_valid"
+}

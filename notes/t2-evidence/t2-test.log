@@ -1,0 +1,161 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/2-rv32im'
+cd /home/lin/ca2026/ca2026-mycpu && RV32EMU=/home/lin/ca2026/ca2026-mycpu/externals/rv32emu/build/rv32emu sbt -batch -Dmycpu.build=/home/lin/ca2026/ca2026-mycpu/build   \
+    rv32im/test
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] CoSimSpec:
+[info] RiscvTestsSpec:
+[info] The T2 core
+[info] The T2 core
+[info] - should run a program of multiplications and divisions as the golden model does
+[info]   + DIV_LATENCY 34: 1752 instructions in 10320 cycles (8568 for the divider) 
+[info]   + DIV_LATENCY 66: 1752 instructions in 18384 cycles (16632 for the divider) 
+[info] - should pass every rv32ui test of the bootcamp and every rv32um test
+[info]   + rv32ui: 40 of 40 passed 
+[info]   + rv32um: 8 of 8 passed 
+[info] LeafLintSpec:
+[info] Multiplier
+[info] - should pass verilator --lint-only -Wall without a warning
+[info] Divider
+[info] - should pass verilator --lint-only -Wall without a warning
+[info] Divider (two cycles per bit)
+[info] - should pass verilator --lint-only -Wall without a warning
+[info] Decode
+[info] - should pass verilator --lint-only -Wall without a warning
+[info] The lint
+[info] - should be able to fail: a module with an unused input is reported
+[info] StallSpec:
+[info] The T2 system (DIV_LATENCY = 34)
+[info] - should retire each division exactly 34 cycles after it was issued, or 1 for the special cases
+[info]   + 37 instructions in 519 cycles: 482 wait for the divider 
+[info] - should show the devices nothing while it waits, and each store once
+[info] The T2 system (DIV_LATENCY = 66)
+[info] - should retire each division exactly 66 cycles after it was issued, or 1 for the special cases
+[info]   + 37 instructions in 967 cycles: 930 wait for the divider 
+[info] - should show the devices nothing while it waits, and each store once
+[info] The T2 system
+[info] - should wait for the UART and for the divider in turn, and send every byte once
+[info]   + 174 instructions, 700 cycles for the divider, 336 for the UART 
+[info] T2HaltSpec:
+[info] The T2 core
+[info] - should halt for T1's causes, right after a division too
+[info] - should execute the M instructions, which T1 halts on as illegal
+[info] DivMutantSpec:
+[info] The no-sign-fix mutant (latency = 34)
+[info] - should fail the checker of DivSpec wherever a result needs the fix, and nowhere else
+[info]   + the mutant fails 145 of 900 divisions 
+[info] The reference divider (latency = 34)
+[info] - should pass the checker on the same divisions
+[info] The no-sign-fix mutant (latency = 66)
+[info] - should fail the checker of DivSpec wherever a result needs the fix, and nowhere else
+[info]   + the mutant fails 145 of 900 divisions 
+[info] The reference divider (latency = 66)
+[info] - should pass the checker on the same divisions
+[info] T2CpuSpec:
+[info] The T2 core (DIV_LATENCY = 34)
+[info] - should hold the PC, the registers and the data port while the divider is busy, and retire each division once
+[info]   + 23 instructions in 299 cycles 
+[info] The T2 core (DIV_LATENCY = 66)
+[info] - should hold the PC, the registers and the data port while the divider is busy, and retire each division once
+[info]   + 23 instructions in 555 cycles 
+[info] The T2 core (both latencies)
+[info] - should stall the same way next to a data port that makes loads and stores wait
+[info] - should start no division while reset is held or before the fetch is answered
+[info] IssMSpec:
+[info] IssM.mulDiv
+[info] - should give the results of the specification for every M instruction
+[info] IssM
+[info] - should add M and its semantics to a configuration, and nothing else
+[info] Iss with M
+[info] - should pass every rv32um test, and halt on its first M instruction without M
+[info] - should end random programs with M instructions as they are built to
+[info] - should end with the same registers as rv32emu v1.3 on a C program and an assembly program with M
+[info] MulSpec:
+[info] Multiplier
+[info] - should give the right half of the product for the corner set squared, for all four operations
+[info] - should give the results worked out by hand
+[info] - should agree with the model on 10000 random operand pairs, for all four operations
+[info] - should hold one multiplier for the four operations, as exercise 2.2 asks
+[info] MutantSpec:
+[info] The sra mutant
+[info] - should fail rv32ui-lui, rv32ui-sra, rv32ui-srai and no other test
+[info]   + the mutant fails rv32ui-lui, rv32ui-sra, rv32ui-srai 
+[info] The no-sign-fix mutant
+[info] - should run the C programs built with M as the golden model does, and the first part of muldiv
+[info]   + quicksort: 25606 instructions in 26150 cycles (544 for the divider) 
+[info]   + sb: 10037 instructions in 14661 cycles (4624 for the divider) 
+[info]   + strings: 8570 instructions in 13602 cycles (5032 for the divider) 
+[info]   + muldiv: the first 54336 instructions (100000 cycles, 1378 divisions) 
+[info] - should fail rv32um-div, rv32um-rem and no other test
+[info]   + the mutant fails rv32um-div, rv32um-rem 
+[info] The mulh-unsigned mutant
+[info] - should fail rv32um-mulh and no other test
+[info]   + the mutant fails rv32um-mulh 
+[info] The no-div-stall mutant
+[info] - should run a C program built without M at one cycle per instruction (T2-05)
+[info] - should fail rv32um-div, rv32um-divu, rv32um-rem, rv32um-remu and no other test
+[info]   + the mutant fails rv32um-div, rv32um-divu, rv32um-rem, rv32um-remu 
+[info] The reference core
+[info] - should pass the tests that the mutants fail
+[info] T2ExecuteSpec:
+[info] Execute
+[info] - should be T1's stage for every RV32I instruction: same ALU result and transfer, done at once
+[info] - should give every product in the cycle of the instruction
+[info] - should hold a division for exactly 34 cycles (1 for the special cases), then give its result once
+[info] - should hold a division for exactly 66 cycles (1 for the special cases), then give its result once
+[info] - should start no division for a word that the core does not have yet
+[info] The divider's latencies
+[info] - should be 34 or 66 cycles, and 1 for the special cases
+[info] The mutants
+[info] - should be T1's, the divider's and T2's own, each injected in its own unit
+[info] T2ObsSpec:
+[info] The probes of T2
+[info] - should show add, lw and beq as the datapath has them
+[info] - should show a division, its stall and the store of its result
+[info] - should show a UART write, from the store to the line
+[info] MModelSpec:
+[info] MModel
+[info] - should give the results worked out by hand, for all eight instructions
+[info] - should know the special cases of the division: 22 in the corner set squared
+[info] The random operand pairs
+[info] - should hold long and short quotients, small divisors and every combination of signs
+[info]   + quotients: 372 longer than 16 bits, 7112 of at most 1 bit 
+[info]   + 374 pairs of a dividend of 2^24 or more and a divisor below 2^16; signs: HashMap((false,true) -> 2386, (true,false) -> 2330, (false,false) -> 3240, (true,true) -> 2044) 
+[info] DivSpec:
+[info] Divider(latency = 34)
+[info] - should give the specified results for the corner set squared, with latency 1 for the special cases
+[info] - should give the results worked out by hand
+[info] - should agree with the model on 10000 random operand pairs, with latency exactly 34
+[info] - should show ready, busy and the response in the cycles the handshake defines
+[info] - should go idle without a response when killed in any cycle 1 to 34, and serve the next request
+[info] - should accept no request in a cycle with kill, and serve it once kill is gone
+[info] - should drop a special-case request that is killed in its setup cycle
+[info] - should follow the contract in every cycle of 6000 with random requests and kills
+[info]   + 206 requests: 147 answered, 58 killed 
+[info] Divider(latency = 66)
+[info] - should give the specified results for the corner set squared, with latency 1 for the special cases
+[info] - should give the results worked out by hand
+[info] - should agree with the model on 10000 random operand pairs, with latency exactly 66
+[info] - should show ready, busy and the response in the cycles the handshake defines
+[info] - should go idle without a response when killed in any cycle 1 to 66, and serve the next request
+[info] - should accept no request in a cycle with kill, and serve it once kill is gone
+[info] - should drop a special-case request that is killed in its setup cycle
+[info] - should follow the contract in every cycle of 6000 with random requests and kills
+[info]   + 103 requests: 79 answered, 23 killed 
+[info] Divider
+2-rv32im/src/test/scala/mycpu/rv32im/DivProbe.scala:64:7: error: detected combinational cycle in a FIRRTL module, sample path: KillFrom.{_divider_io_kill_T <- ... <- divider.io_resp_valid <- divider.io_resp_valid <- divider.io_kill <- divider.io_kill <- _divider_io_kill_T_1 <- ... <- _divider_io_kill_T}
+
+[info] - should form a combinational loop with a kill that depends on resp.valid, and none with busy
+[info] - should refuse a latency that is not one of the two options, and an unknown mutant
+[info] - should run the random programs of VER-05: 500 programs with M instructions, as the golden model does
+[info]   + seeds 0 to 499: 140737 instructions, 207769 cycles for the divider 
+[info] Run completed in 13 minutes, 0 seconds.
+[info] Total number of tests run: 70
+[info] Suites: completed 14, aborted 0
+[info] Tests: succeeded 70, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] Total time: 782 s (0:13:02.0), completed Dec 17, 2026, 4:24:56 PM
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/2-rv32im'

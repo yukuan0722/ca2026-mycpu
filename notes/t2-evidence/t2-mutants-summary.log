@@ -1,0 +1,72 @@
+
+Testing mutant: sra
+sra: make_exit=2
+[info]     core:  80000018  4010d093  srai ra, ra, 1           ra <- 0x7ffff800
+[info]     model: 80000018  4010d093  srai ra, ra, 1           ra <- 0xfffff800
+[info]     fields that differ:
+[info]       rdValue: core 0x7ffff800, model 0xfffff800
+[info]     before it:
+[info]       80000008  00000393  addi t2, zero, 0         t2 <- 0x00000000
+[info]   + rv32ui: 37 of 40 passed 
+[info]   + rv32um: 8 of 8 passed 
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.rv32im.RiscvTestsSpec
+[error] (rv32im / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 39 s, completed Dec 17, 2026, 4:41:55 PM
+make: *** [../sim/task.mk:252: test-riscv-tests] Error 1
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/2-rv32im'
+
+Testing mutant: no-sign-fix
+no-sign-fix: make_exit=2
+[info]     core:  80000024  02c5c733  div a4, a1, a2           a4 <- 0x00000003
+[info]     model: 80000024  02c5c733  div a4, a1, a2           a4 <- 0xfffffffd
+[info]     fields that differ:
+[info]       rdValue: core 0x00000003, model 0xfffffffd
+[info]     before it:
+[info]       80000014  0c771463  bne a4, t2, 0x800000dc
+[info]   + rv32ui: 40 of 40 passed 
+[info]   + rv32um: 6 of 8 passed 
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.rv32im.RiscvTestsSpec
+[error] (rv32im / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 40 s, completed Dec 17, 2026, 4:42:41 PM
+make: *** [../sim/task.mk:252: test-riscv-tests] Error 1
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/2-rv32im'
+
+Testing mutant: mulh-unsigned
+mulh-unsigned: make_exit=2
+[info]     core:  80000084  02c59733  mulh a4, a1, a2          a4 <- 0x7fffc000
+[info]     model: 80000084  02c59733  mulh a4, a1, a2          a4 <- 0x00004000
+[info]     fields that differ:
+[info]       rdValue: core 0x7fffc000, model 0x00004000
+[info]     before it:
+[info]       80000074  44771a63  bne a4, t2, 0x800004c8
+[info]   + rv32ui: 40 of 40 passed 
+[info]   + rv32um: 7 of 8 passed 
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.rv32im.RiscvTestsSpec
+[error] (rv32im / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 40 s, completed Dec 17, 2026, 4:43:27 PM
+make: *** [../sim/task.mk:252: test-riscv-tests] Error 1
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/2-rv32im'
+
+Testing mutant: no-div-stall
+no-div-stall: make_exit=2
+[info]     core:  8000000c  02c5c733  div a4, a1, a2           a4 <- 0x00000000
+[info]     model: 8000000c  02c5c733  div a4, a1, a2           a4 <- 0x00000003
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x00000003
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]   + rv32ui: 40 of 40 passed 
+[info]   + rv32um: 4 of 8 passed 
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.rv32im.RiscvTestsSpec
+[error] (rv32im / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 40 s, completed Dec 17, 2026, 4:44:13 PM
+make: *** [../sim/task.mk:252: test-riscv-tests] Error 1
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/2-rv32im'
