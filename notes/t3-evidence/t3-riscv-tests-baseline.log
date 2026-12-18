@@ -1,0 +1,20 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'
+cd /home/lin/ca2026/ca2026-mycpu && MUTANT= sbt -batch -Dmycpu.build=/home/lin/ca2026/ca2026-mycpu/build "csrTrap/testOnly mycpu.csrtrap.RiscvTestsSpec"
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] RiscvTestsSpec:
+[info] The T3 core
+[info] - should pass every rv32ui, rv32um and t3mi test
+[info]   + rv32ui: 40 of 40 passed 
+[info]   + rv32um: 8 of 8 passed 
+[info]   + t3mi: 9 of 9 passed 
+[info] Run completed in 41 seconds, 268 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 1, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] Total time: 43 s, completed Dec 18, 2026, 3:57:33 PM
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'

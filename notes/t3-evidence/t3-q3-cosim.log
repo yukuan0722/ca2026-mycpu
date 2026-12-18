@@ -1,0 +1,11 @@
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] running (fork) mycpu.csrtrap.RetireLogCheck --tick=1 --stalls build/t3-q3/sw/mycpu/rv32im_zicsr/countdiv.elf build/t3-q3-countdiv-retire.log build/t3-q3/sw/mycpu/rv32im_zicsr/countdivlate.elf build/t3-q3-countdivlate-retire.log
+[info] FAIL countdiv: cannot read: java.nio.file.NoSuchFileException: build/t3-q3-countdiv-retire.log
+[info] FAIL countdivlate: cannot read: java.nio.file.NoSuchFileException: build/t3-q3-countdivlate-retire.log
+[error] nonzero exit code returned from runner: 1
+[error] (csrTrap / Test / runMain) nonzero exit code returned from runner: 1
+[error] Total time: 3 s, completed Dec 18, 2026, 5:14:21 PM

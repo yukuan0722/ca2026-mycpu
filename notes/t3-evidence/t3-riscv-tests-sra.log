@@ -1,0 +1,88 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'
+cd /home/lin/ca2026/ca2026-mycpu && MUTANT=sra sbt -batch -Dmycpu.build=/home/lin/ca2026/ca2026-mycpu/build "csrTrap/testOnly mycpu.csrtrap.RiscvTestsSpec"
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] RiscvTestsSpec:
+[info] The T3 core
+[info] - should pass every rv32ui, rv32um and t3mi test (mutant sra: must fail) *** FAILED ***
+[info]   List("rv32ui-lui: instruction 10 (cycle 11):
+[info]     core:  80000044  4010d093  srai ra, ra, 1           ra <- 0x7ffff800
+[info]     model: 80000044  4010d093  srai ra, ra, 1           ra <- 0xfffff800
+[info]     fields that differ:
+[info]       rdValue: core 0x7ffff800, model 0xfffff800
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000034  00000393  addi t2, zero, 0         t2 <- 0x00000000
+[info]       80000038  04709a63  bne ra, t2, 0x8000008c
+[info]       8000003c  00300193  addi gp, zero, 3         gp <- 0x00000003
+[info]       80000040  fffff0b7  lui ra, 0xfffff          ra <- 0xfffff000", "rv32ui-sra: instruction 13 (cycle 14):
+[info]     core:  80000050  40c5d733  sra a4, a1, a2           a4 <- 0x40000000
+[info]     model: 80000050  40c5d733  sra a4, a1, a2           a4 <- 0xc0000000
+[info]     fields that differ:
+[info]       rdValue: core 0x40000000, model 0xc0000000
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000040  58771463  bne a4, t2, 0x800005c8
+[info]       80000044  00300193  addi gp, zero, 3         gp <- 0x00000003
+[info]       80000048  800005b7  lui a1, 0x80000          a1 <- 0x80000000
+[info]       8000004c  00100613  addi a2, zero, 1         a2 <- 0x00000001", "rv32ui-srai: instruction 11 (cycle 12):
+[info]     core:  80000048  4016d713  srai a4, a3, 1           a4 <- 0x40000000
+[info]     model: 80000048  4016d713  srai a4, a3, 1           a4 <- 0xc0000000
+[info]     fields that differ:
+[info]       rdValue: core 0x40000000, model 0xc0000000
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000038  00000393  addi t2, zero, 0         t2 <- 0x00000000
+[info]       8000003c  2a771463  bne a4, t2, 0x800002e4
+[info]       80000040  00300193  addi gp, zero, 3         gp <- 0x00000003
+[info]       80000044  800006b7  lui a3, 0x80000          a3 <- 0x80000000") was not empty
+[info]   rv32ui-lui: instruction 10 (cycle 11):
+[info]     core:  80000044  4010d093  srai ra, ra, 1           ra <- 0x7ffff800
+[info]     model: 80000044  4010d093  srai ra, ra, 1           ra <- 0xfffff800
+[info]     fields that differ:
+[info]       rdValue: core 0x7ffff800, model 0xfffff800
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000034  00000393  addi t2, zero, 0         t2 <- 0x00000000
+[info]       80000038  04709a63  bne ra, t2, 0x8000008c
+[info]       8000003c  00300193  addi gp, zero, 3         gp <- 0x00000003
+[info]       80000040  fffff0b7  lui ra, 0xfffff          ra <- 0xfffff000
+[info]   rv32ui-sra: instruction 13 (cycle 14):
+[info]     core:  80000050  40c5d733  sra a4, a1, a2           a4 <- 0x40000000
+[info]     model: 80000050  40c5d733  sra a4, a1, a2           a4 <- 0xc0000000
+[info]     fields that differ:
+[info]       rdValue: core 0x40000000, model 0xc0000000
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000040  58771463  bne a4, t2, 0x800005c8
+[info]       80000044  00300193  addi gp, zero, 3         gp <- 0x00000003
+[info]       80000048  800005b7  lui a1, 0x80000          a1 <- 0x80000000
+[info]       8000004c  00100613  addi a2, zero, 1         a2 <- 0x00000001
+[info]   rv32ui-srai: instruction 11 (cycle 12):
+[info]     core:  80000048  4016d713  srai a4, a3, 1           a4 <- 0x40000000
+[info]     model: 80000048  4016d713  srai a4, a3, 1           a4 <- 0xc0000000
+[info]     fields that differ:
+[info]       rdValue: core 0x40000000, model 0xc0000000
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000038  00000393  addi t2, zero, 0         t2 <- 0x00000000
+[info]       8000003c  2a771463  bne a4, t2, 0x800002e4
+[info]       80000040  00300193  addi gp, zero, 3         gp <- 0x00000003
+[info]       80000044  800006b7  lui a3, 0x80000          a3 <- 0x80000000 (RiscvTestsSpec.scala:38)
+[info]   + rv32ui: 37 of 40 passed 
+[info]   + rv32um: 8 of 8 passed 
+[info]   + t3mi: 9 of 9 passed 
+[info] Run completed in 41 seconds, 321 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.csrtrap.RiscvTestsSpec
+[error] (csrTrap / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 43 s, completed Dec 18, 2026, 4:25:09 PM
+make: *** [../sim/task.mk:252: test-riscv-tests] Error 1
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'

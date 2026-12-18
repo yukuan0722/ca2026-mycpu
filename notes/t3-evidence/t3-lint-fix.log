@@ -1,0 +1,38 @@
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] compiling 1 Scala source to /home/lin/ca2026/ca2026-mycpu/3-csr-trap/target/scala-2.13/classes ...
+[info] done compiling
+[info] compiling 3 Scala sources to /home/lin/ca2026/ca2026-mycpu/3-csr-trap/target/scala-2.13/test-classes ...
+[info] done compiling
+[info] InterruptSpec:
+[info] WfiSpec:
+[info] WFI
+[info] The interrupt request
+[info] - should use bit 3 for MSIP, bit 7 for MTIP and bit 11 for MEIP in mip and mie
+[info] - should wait for an enabled interrupt with MIE = 0, then continue at pc + 4
+[info]   + the WFI waited 195 cycles 
+[info] - should pick MEI over MSI over MTI among the pending and enabled, gated by mstatus.MIE
+[info] - should not wait when an enabled interrupt is pending and MIE is clear, but retire at once
+[info] - should follow the lines as levels, and take the next interrupt by priority after each MRET
+[info] - should let an interrupt due when it is reached be taken before it, and one that wakes it after it
+[info] - should use the same mip for the decision, the mip port and a csrr in the same cycle
+[info] LeafLintSpec:
+[info] CsrFile
+[info] - should pass verilator --lint-only -Wall without a warning and without a waiver
+[info] HpmClassifier
+[info] - should pass verilator --lint-only -Wall without a warning and without a waiver
+[info] Clint
+[info] - should pass the lint under the waivers of a system, for both kinds of tick
+[info] - should need no waiver but the one for the address bits outside its window
+[info] The lint
+[info] - should be able to fail: a module with an unused input is reported
+[info] - should count its wait as event 8 (other), and retire once
+[info] Run completed in 37 seconds, 84 milliseconds.
+[info] Total number of tests run: 13
+[info] Suites: completed 3, aborted 0
+[info] Tests: succeeded 13, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] Total time: 49 s, completed Dec 18, 2026, 3:43:06 PM

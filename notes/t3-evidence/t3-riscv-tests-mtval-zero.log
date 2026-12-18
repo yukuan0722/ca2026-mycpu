@@ -1,0 +1,88 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'
+cd /home/lin/ca2026/ca2026-mycpu && MUTANT=mtval-zero sbt -batch -Dmycpu.build=/home/lin/ca2026/ca2026-mycpu/build "csrTrap/testOnly mycpu.csrtrap.RiscvTestsSpec"
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] RiscvTestsSpec:
+[info] The T3 core
+[info] - should pass every rv32ui, rv32um and t3mi test (mutant mtval-zero: must fail) *** FAILED ***
+[info]   List("t3mi-ebreak: instruction 7 (cycle 8):
+[info]     core:  80000088  343029f3  csrrs s3, mtval, zero    s3 <- 0x00000000
+[info]     model: 80000088  343029f3  csrrs s3, mtval, zero    s3 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       8000000c  00000a13  addi s4, zero, 0         s4 <- 0x00000000
+[info]       80000010  00100073  ebreak                   trap: mcause 0x00000003 mtval 0x80000010, pc <- 0x80000080
+[info]       80000080  342024f3  csrrs s1, mcause, zero   s1 <- 0x00000003
+[info]       80000084  34102973  csrrs s2, mepc, zero     s2 <- 0x80000010", "t3mi-illegal: instruction 7 (cycle 8):
+[info]     core:  80000088  343029f3  csrrs s3, mtval, zero    s3 <- 0x00000000
+[info]     model: 80000088  343029f3  csrrs s3, mtval, zero    s3 <- 0xffffffff
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0xffffffff
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       8000000c  00000a13  addi s4, zero, 0         s4 <- 0x00000000
+[info]       80000010  ffffffff  .word 0xffffffff         trap: mcause 0x00000002 mtval 0xffffffff, pc <- 0x80000080
+[info]       80000080  342024f3  csrrs s1, mcause, zero   s1 <- 0x00000002
+[info]       80000084  34102973  csrrs s2, mepc, zero     s2 <- 0x80000010", "t3mi-misaligned: instruction 9 (cycle 10):
+[info]     core:  800000c8  343029f3  csrrs s3, mtval, zero    s3 <- 0x00000000
+[info]     model: 800000c8  343029f3  csrrs s3, mtval, zero    s3 <- 0x80000072
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x80000072
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000014  06058593  addi a1, a1, 96          a1 <- 0x80000070
+[info]       80000018  0025a603  lw a2, 2(a1)             trap: mcause 0x00000004 mtval 0x80000072, pc <- 0x800000c0
+[info]       800000c0  342024f3  csrrs s1, mcause, zero   s1 <- 0x00000004
+[info]       800000c4  34102973  csrrs s2, mepc, zero     s2 <- 0x80000018") was not empty
+[info]   t3mi-ebreak: instruction 7 (cycle 8):
+[info]     core:  80000088  343029f3  csrrs s3, mtval, zero    s3 <- 0x00000000
+[info]     model: 80000088  343029f3  csrrs s3, mtval, zero    s3 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       8000000c  00000a13  addi s4, zero, 0         s4 <- 0x00000000
+[info]       80000010  00100073  ebreak                   trap: mcause 0x00000003 mtval 0x80000010, pc <- 0x80000080
+[info]       80000080  342024f3  csrrs s1, mcause, zero   s1 <- 0x00000003
+[info]       80000084  34102973  csrrs s2, mepc, zero     s2 <- 0x80000010
+[info]   t3mi-illegal: instruction 7 (cycle 8):
+[info]     core:  80000088  343029f3  csrrs s3, mtval, zero    s3 <- 0x00000000
+[info]     model: 80000088  343029f3  csrrs s3, mtval, zero    s3 <- 0xffffffff
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0xffffffff
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       8000000c  00000a13  addi s4, zero, 0         s4 <- 0x00000000
+[info]       80000010  ffffffff  .word 0xffffffff         trap: mcause 0x00000002 mtval 0xffffffff, pc <- 0x80000080
+[info]       80000080  342024f3  csrrs s1, mcause, zero   s1 <- 0x00000002
+[info]       80000084  34102973  csrrs s2, mepc, zero     s2 <- 0x80000010
+[info]   t3mi-misaligned: instruction 9 (cycle 10):
+[info]     core:  800000c8  343029f3  csrrs s3, mtval, zero    s3 <- 0x00000000
+[info]     model: 800000c8  343029f3  csrrs s3, mtval, zero    s3 <- 0x80000072
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x80000072
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000014  06058593  addi a1, a1, 96          a1 <- 0x80000070
+[info]       80000018  0025a603  lw a2, 2(a1)             trap: mcause 0x00000004 mtval 0x80000072, pc <- 0x800000c0
+[info]       800000c0  342024f3  csrrs s1, mcause, zero   s1 <- 0x00000004
+[info]       800000c4  34102973  csrrs s2, mepc, zero     s2 <- 0x80000018 (RiscvTestsSpec.scala:38)
+[info]   + rv32ui: 40 of 40 passed 
+[info]   + rv32um: 8 of 8 passed 
+[info]   + t3mi: 6 of 9 passed 
+[info] Run completed in 42 seconds, 473 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.csrtrap.RiscvTestsSpec
+[error] (csrTrap / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 44 s, completed Dec 18, 2026, 4:31:50 PM
+make: *** [../sim/task.mk:252: test-riscv-tests] Error 1
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'

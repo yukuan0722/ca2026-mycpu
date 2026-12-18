@@ -1,0 +1,8 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'
+  PREDICT T3.Q2: notes/t3-q2.md at 5cc21ed961, pushed
+  TOPGEN   csrTrap/runMain mycpu.csrtrap.Emit /home/lin/ca2026/ca2026-mycpu/build/t3-tick57/gen uartDivider=16 divLatency=34 tickDivisor=57
+  PREDICT T3.Q2: notes/t3-q2.md at 5cc21ed961, pushed
+  VERILATE /home/lin/ca2026/ca2026-mycpu/build/t3-tick57/Vsim
+  CXXWARN  main.cpp elf.cpp obs.cpp uart.cpp vga.cpp phone.cpp
+  PREDICT T3.Q2: notes/t3-q2.md at 5cc21ed961, pushed
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'

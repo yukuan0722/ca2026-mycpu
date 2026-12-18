@@ -21,3 +21,5 @@ expected.txt whitespace=-blank-at-eof,-trailing-space
 /notes/t2-evidence/bootcamp.patch whitespace=-blank-at-eof,-trailing-space
 /notes/t2-evidence/t2-q3-waveform.png binary
 /notes/t2-evidence/t2-q3-iterations.png binary
+
+/notes/t3-evidence/*.log whitespace=-blank-at-eof,-trailing-space

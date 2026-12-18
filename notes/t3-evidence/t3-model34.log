@@ -1,0 +1,5 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'
+  TOPGEN   csrTrap/runMain mycpu.csrtrap.Emit /home/lin/ca2026/ca2026-mycpu/build/t3/gen uartDivider=16 divLatency=34 tickDivisor=1
+  VERILATE /home/lin/ca2026/ca2026-mycpu/build/t3/Vsim
+  CXXWARN  main.cpp elf.cpp obs.cpp uart.cpp vga.cpp phone.cpp
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'

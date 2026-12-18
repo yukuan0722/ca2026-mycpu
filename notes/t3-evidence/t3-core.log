@@ -1,0 +1,55 @@
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] T3TrapSpec:
+[info] WfiSpec:
+[info] The T3 core
+[info] WFI
+[info] - should trap on ecall with mtval 0 and on ebreak with mtval = pc
+[info] - should wait for an enabled interrupt with MIE = 0, then continue at pc + 4
+[info]   + the WFI waited 195 cycles 
+[info] - should not wait when an enabled interrupt is pending and MIE is clear, but retire at once
+[info] - should trap on a word that is no instruction, with mtval = the word
+[info] - should let an interrupt due when it is reached be taken before it, and one that wakes it after it
+[info] - should trap on a CSR that does not exist and on a write to a read-only one, and leave rd as it was
+[info] - should count its wait as event 8 (other), and retire once
+[info] - should trap on a misaligned load or store with mtval = the address, and not access memory
+[info] T3CounterSpec:
+[info] minstret and mcycle
+[info] - should trap on an access to an unmapped address, misaligned first
+[info] - should differ by N + 1 across N instructions that do not stall
+[info] - should trap on a jump or a taken branch to a misaligned target, on the instruction itself
+[info] - should not count a trap, count an mret, stop when inhibited and take a write over their increment
+[info] The hpm counters
+[info] - should trap on a fetch from an unmapped address with mtval = mepc = that address
+[info] - should count events 1 to 8 as defined, and add up with minstret to mcycle
+[info]   + mcycle 135, minstret 31, events 103 6 1 0 0 0 0 1 
+[info] - should send exceptions to BASE in vectored mode
+[info] - should count nothing for an event ID without an event, and read 0 above mhpmcounter10
+[info] PreciseTrapSpec:
+[info] An interrupt
+[info] - should move MIE to MPIE on trap entry and back on mret, with MPIE = 1 and MPP = 3 after it
+[info] - should start from the reset values of T3-02
+[info] T3InterruptSpec:
+[info] The T3 core
+[info] - should leave no effect of the instruction it precedes, wherever it lands
+[info]   + the interrupt landed on after, divide, load, putc, store; 34 times during the division 
+[info] An exception
+[info] - should show MSIP, MTIP and MEIP at bits 3, 7 and 11 of mip, pending with MIE = 0
+[info]   + interrupt 3: mip reads 0x8 
+[info]   + interrupt 7: mip reads 0x80 
+[info]   + interrupt 11: mip reads 0x800 
+[info] - should write no register, no memory and no CSR
+[info] - should take an enabled pending interrupt only with mstatus.MIE, before the next instruction
+[info] - should take MEI, then MSI, then MTI when all three are pending, vectored to BASE + 4 * code
+[info]   + vectored false: 11 -> 0x80000080, 3 -> 0x80000080, 7 -> 0x80000080 
+[info]   + vectored true: 11 -> 0x800000ac, 3 -> 0x8000008c, 7 -> 0x8000009c 
+[info] - should follow the interrupt lines as levels: a source that stays raised is taken again after mret
+[info] Run completed in 2 minutes.
+[info] Total number of tests run: 24
+[info] Suites: completed 5, aborted 0
+[info] Tests: succeeded 24, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] Total time: 122 s (0:02:02.0), completed Dec 18, 2026, 3:13:49 PM

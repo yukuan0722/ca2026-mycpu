@@ -1,0 +1,67 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'
+cd /home/lin/ca2026/ca2026-mycpu && MUTANT=mret-no-mpie sbt -batch -Dmycpu.build=/home/lin/ca2026/ca2026-mycpu/build "csrTrap/testOnly mycpu.csrtrap.RiscvTestsSpec"
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] RiscvTestsSpec:
+[info] The T3 core
+[info] - should pass every rv32ui, rv32um and t3mi test (mutant mret-no-mpie: must fail) *** FAILED ***
+[info]   List("t3mi-mret: instruction 18 (cycle 19):
+[info]     core:  80000024  300025f3  csrrs a1, mstatus, zero  a1 <- 0x00001800
+[info]     model: 80000024  300025f3  csrrs a1, mstatus, zero  a1 <- 0x00001880
+[info]     fields that differ:
+[info]       rdValue: core 0x00001800, model 0x00001880
+[info]     the model had mstatus 0x1880, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000014  000022b7  lui t0, 0x2              t0 <- 0x00002000
+[info]       80000018  80028293  addi t0, t0, -2048       t0 <- 0x00001800
+[info]       8000001c  00200513  addi a0, zero, 2         a0 <- 0x00000002
+[info]       80000020  045a9a63  bne s5, t0, 0x80000074", "t3mi-vectored: instruction 30 (cycle 31):
+[info]     core:  80000054  30046073  csrrsi zero, mstatus, 8  mstatus <- 0x00001808
+[info]     model: 80000054  30046073  csrrsi zero, mstatus, 8  mstatus <- 0x00001888
+[info]     fields that differ:
+[info]       csr.wdata: core 0x00001808, model 0x00001888
+[info]     the model had mstatus 0x1880, mie 0x008 and (sampled) mip 0x008
+[info]     before it:
+[info]       80000044  00100313  addi t1, zero, 1         t1 <- 0x00000001
+[info]       80000048  0062a023  sw t1, 0(t0)             mem[0x02000000] <- 0x1 (4 bytes)
+[info]       8000004c  00800293  addi t0, zero, 8         t0 <- 0x00000008
+[info]       80000050  30429073  csrrw zero, mie, t0      mie <- 0x00000008") was not empty
+[info]   t3mi-mret: instruction 18 (cycle 19):
+[info]     core:  80000024  300025f3  csrrs a1, mstatus, zero  a1 <- 0x00001800
+[info]     model: 80000024  300025f3  csrrs a1, mstatus, zero  a1 <- 0x00001880
+[info]     fields that differ:
+[info]       rdValue: core 0x00001800, model 0x00001880
+[info]     the model had mstatus 0x1880, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000014  000022b7  lui t0, 0x2              t0 <- 0x00002000
+[info]       80000018  80028293  addi t0, t0, -2048       t0 <- 0x00001800
+[info]       8000001c  00200513  addi a0, zero, 2         a0 <- 0x00000002
+[info]       80000020  045a9a63  bne s5, t0, 0x80000074
+[info]   t3mi-vectored: instruction 30 (cycle 31):
+[info]     core:  80000054  30046073  csrrsi zero, mstatus, 8  mstatus <- 0x00001808
+[info]     model: 80000054  30046073  csrrsi zero, mstatus, 8  mstatus <- 0x00001888
+[info]     fields that differ:
+[info]       csr.wdata: core 0x00001808, model 0x00001888
+[info]     the model had mstatus 0x1880, mie 0x008 and (sampled) mip 0x008
+[info]     before it:
+[info]       80000044  00100313  addi t1, zero, 1         t1 <- 0x00000001
+[info]       80000048  0062a023  sw t1, 0(t0)             mem[0x02000000] <- 0x1 (4 bytes)
+[info]       8000004c  00800293  addi t0, zero, 8         t0 <- 0x00000008
+[info]       80000050  30429073  csrrw zero, mie, t0      mie <- 0x00000008 (RiscvTestsSpec.scala:38)
+[info]   + rv32ui: 40 of 40 passed 
+[info]   + rv32um: 8 of 8 passed 
+[info]   + t3mi: 7 of 9 passed 
+[info] Run completed in 40 seconds, 802 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.csrtrap.RiscvTestsSpec
+[error] (csrTrap / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 43 s, completed Dec 18, 2026, 4:29:21 PM
+make: *** [../sim/task.mk:252: test-riscv-tests] Error 1
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'
