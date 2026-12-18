@@ -1,0 +1,33 @@
+{
+ "schema": 2,
+ "student": "Q36141210",
+ "email": "linmusic2017@gmail.com",
+ "head": "5ace63146bedb78b961ab7548d425a1b112cc75d",
+ "base": "82c3fe6f4714e3b6871cb26ea4ad0f3678b76ca2",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CPU.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/Clint.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala"
+ ],
+ "change_sha256": "939dba7fee4c99f7deb00704a1c517037b3577d3d9849473f9137687214b922c",
+ "questions": [
+  {
+   "file": "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala",
+   "line": 267,
+   "exercise": "3.1",
+   "quote": "      CsrOp.Rc -> (rdata & ~operand) // 將指定 bits 清成 0",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "For CSRRC on mscratch, let cmd.imm be false, cmd.rs1 be 26,\nrs1_data be 0x3c3c3c1a, and the old CSR value be 0x0ff0f0f5.\nWith a valid instruction and no trap, this line produces wdata =\n0x03c0c0e5. It clears the bits selected by operand and preserves\nthe other bits.\n\nCsrSpec's test \"compute the written value as RW, RS and RC do,\nfrom a register and from an immediate\" includes this case.\nIt checks both the reported write value and the CSR readback.\n\nFor example, replacing rdata & ~operand with rdata & operand\nwould produce 0x0c303010 instead, so the RC case would fail\nthose assertions."
+  },
+  {
+   "file": "3-csr-trap/src/main/scala/mycpu/csrtrap/CPU.scala",
+   "line": 227,
+   "exercise": "3.7",
+   "quote": "  trap := take_interrupt || (completes && exception.valid) // 決定是否進入 trap，CPU 決定接受中斷、原指令已經結束，而且帶有例外",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "In my Q1 trace, a timer interrupt arrives in cycle 1064 while\nDIVU at PC 0x8000024c is still waiting for its result.\nHere take_interrupt=true, completes=false, and exception.valid=false.\nThis line must therefore produce trap=true.\n\nThe interrupt must be taken immediately without waiting for the\ndivision. commit stays false, and the PC redirects to the trap handler.\n\nPreciseTrapSpec's interrupt test, \"leave no effect of the instruction\nit precedes, wherever it lands\", checks this behavior, including\ninterrupts during division.\n\nIf the interrupt case were incorrectly gated by completes, trap would\nbe false during the stall. The interrupt record would not be marked\nas a trap and the PC would not redirect to the handler, so the test's\ngolden-model comparison would fail."
+  }
+ ],
+ "answered_at": "2026-12-18T17:24:08+0800"
+}
