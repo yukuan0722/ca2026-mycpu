@@ -1,0 +1,28 @@
+
+TICK_DIVISOR=1; cycle numbers are zero-based
+cycles=35528, instret=31550, difference=3978
+Division wait histogram: {34: 30}
+completed division waits: 1020
+WFI waits: 2950
+trap cycles: 8
+other idle cycles: 0
+Verified mtime = cycle0 // TICK_DIVISOR
+Interrupts (cycle0, PC, cause:tval): [(1555, '8000024c', '80000007:00000000'), (3094, '80000234', '80000007:00000000'), (4633, '80000240', '80000007:00000000'), (6172, '8000024c', '80000007:00000000'), (7711, '80000234', '80000007:00000000'), (9250, '80000240', '80000007:00000000'), (30479, '800002e0', '80000007:00000000'), (32017, '800002e0', '80000007:00000000')]
+WFI 1: first cycle0=28992, retirement cycle0=30477, waiting cycles=1485
+pc=800002d8 inst=10500073 next=800002dc rd=0 val=00000000 mem=- csr=- trap=- halt=0 mip=-
+WFI 2: first cycle0=30550, retirement cycle0=32015, waiting cycles=1465
+pc=800002d8 inst=10500073 next=800002dc rd=0 val=00000000 mem=- csr=- trap=- halt=0 mip=-
+
+TICK_DIVISOR=57; cycle numbers are zero-based
+cycles=687969, instret=516032, difference=171937
+Division wait histogram: {34: 30}
+completed division waits: 1020
+WFI waits: 170909
+trap cycles: 8
+other idle cycles: 0
+Verified mtime = cycle0 // TICK_DIVISOR
+Interrupts (cycle0, PC, cause:tval): [(85500, '80000268', '80000007:00000000'), (171000, '80000268', '80000007:00000000'), (256500, '80000268', '80000007:00000000'), (342000, '80000268', '80000007:00000000'), (427500, '80000268', '80000007:00000000'), (513000, '80000268', '80000007:00000000'), (598958, '800002e0', '80000007:00000000'), (684458, '800002e0', '80000007:00000000')]
+WFI 1: first cycle0=513474, retirement cycle0=598956, waiting cycles=85482
+pc=800002d8 inst=10500073 next=800002dc rd=0 val=00000000 mem=- csr=- trap=- halt=0 mip=-
+WFI 2: first cycle0=599029, retirement cycle0=684456, waiting cycles=85427
+pc=800002d8 inst=10500073 next=800002dc rd=0 val=00000000 mem=- csr=- trap=- halt=0 mip=-

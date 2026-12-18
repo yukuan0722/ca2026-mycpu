@@ -1,0 +1,279 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'
+cd /home/lin/ca2026/ca2026-mycpu && sbt -batch -Dmycpu.build=/home/lin/ca2026/ca2026-mycpu/build   \
+    csrTrap/test
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] IssTrapSpec:
+[info] CSR instructions
+[info] CoSim2ReplaySpec:
+[info] CoSim2.replay
+[info] - should read the old value and write as RW, RS and RC do, with their immediate forms
+[info] - should not write with rs1 = x0 or uimm = 0, write with any other rs1, and read nothing for RW to x0
+[info] Read-only CSRs (bits 11:10 = 11)
+[info] - should trap as illegal on a write, and not on a read without a write
+[info] Unimplemented CSRs
+[info] - should trap as illegal on any access
+[info] WARL and hardwired CSRs
+[info] - should ignore writes without trapping
+[info] mhpmevent3..10
+[info] - should find a perfect core in agreement, sampled values and interrupts included
+[info] - should hold the low 4 bits of what is written, as Sail with hpmevent_width_bits = 4
+[info] mcause
+[info] - should keep its value on a CSR write of a cause that Sail does not accept for this hart
+[info] mtvec
+[info] - should keep its mode on a write of mode 2 or 3, and hardwire bit 1 to 0
+[info] mip
+[info] - should read the hardware's MSIP, MTIP and MEIP and ignore writes
+[info] Reset
+[info] - should find an interrupt that is not pending, not enabled or not the first by priority
+[info] - should give the values of T3-02
+[info] Exceptions
+[info] - should set mepc, mcause and mtval as T3-02 says, and change nothing else
+[info] Trap entry and MRET
+[info] - should find a counter write through rd = x0 whose old value the counter cannot have had
+[info] - should move MIE to MPIE and back, keep MPP = 3, and return to mepc
+[info] Vectored mode
+[info] - should send exceptions to BASE and interrupts to BASE + 4 * code
+[info] Interrupts
+[info] - should find a wrong SimCtrl INSTRET, which the model counts
+[info] - should be taken only when mstatus.MIE, mie and mip agree, at bits 3, 7 and 11
+[info] - should go by priority MEI, then MSI, then MTI
+[info] - should be taken after a WFI with mepc = its pc + 4; WFI continues at pc + 4 when MIE = 0
+[info] WFI
+[info] - should find a counter that runs backward or faster than the clock
+[info] - should leave the model asleep when nothing can wake it
+[info] minstret
+[info] - should count retired instructions: two reads N instructions apart differ by N + 1
+[info] - should not count an instruction that traps, and count MRET
+[info] - should take a write over the writing instruction's own increment, in both halves
+[info] mcountinhibit
+[info] - should stop minstret (bit 2) and mcycle (bit 0)
+[info] The counters
+[info] - should take a write over their own increment, and follow Sail 0.16 for minstret
+[info] The hpm counters
+[info] - should hold what is written to 3..10, through their shadows too, and read 0 above
+[info] CSRs, M, MRET and WFI
+[info] - should be illegal without their extensions, halting as the bootcamp's cores do
+[info] The sample hook
+[info] - should supply mip, counter reads and device inputs, and nothing the program determines
+[info] The devices
+[info] - should sample inputs freely, and compare the registers a program determines
+[info] - should read back what a program stores, count for INSTRET, and drive mip
+[info] - should find a WFI that ends its wait with nothing pending and enabled
+[info] - should find a record after the store to EXIT, and an EXIT that does not show
+[info] - should find an EXIT that no store explains
+[info] - should find a record after a halt, a halt the model does not have, and streams that end early
+[info] - should keep only the last records of a long comparison when told to, and count them all
+[info] IssEquivalenceSpec:
+[info] CsrFile and Clint
+[info] MutantSpec:
+[info] The csr-always-writes mutant
+[info] - should fail every test, and no other test
+[info]   + the mutant fails rv32ui-add, rv32ui-addi, rv32ui-and, rv32ui-andi, rv32ui-auipc, rv32ui-beq, rv32ui-bge, rv32ui-bgeu, rv32ui-blt, rv32ui-bltu, rv32ui-bne, rv32ui-jal, rv32ui-jalr, rv32ui-lb, rv32ui-lbu, rv32ui-ld_st, rv32ui-lh, rv32ui-lhu, rv32ui-lui, rv32ui-lw, rv32ui-or, rv32ui-ori, rv32ui-sb, rv32ui-sh, rv32ui-simple, rv32ui-sll, rv32ui-slli, rv32ui-slt, rv32ui-slti, rv32ui-sltiu, rv32ui-sltu, rv32ui-sra, rv32ui-srai, rv32ui-srl, rv32ui-srli, rv32ui-st_ld, rv32ui-sub, rv32ui-sw, rv32ui-xor, rv32ui-xori, rv32um-div, rv32um-divu, rv32um-mul, rv32um-mulh, rv32um-mulhsu, rv32um-mulhu, rv32um-rem, rv32um-remu, t3mi-ebreak, t3mi-ecall, t3mi-illegal, t3mi-misaligned, t3mi-mret, t3mi-msip-meip, t3mi-mtip, t3mi-vectored, t3mi-wfi 
+[info] The sra mutant
+[info] - should fail rv32ui-lui, rv32ui-sra, rv32ui-srai, and no other test
+[info]   + the mutant fails rv32ui-lui, rv32ui-sra, rv32ui-srai 
+[info] The mtip-bit5 mutant
+[info] - should fail t3mi-mtip, t3mi-wfi, and no other test
+[info]   + the mutant fails t3mi-mtip, t3mi-wfi 
+[info] The mtval-zero mutant
+[info] - should fail t3mi-ebreak, t3mi-illegal, t3mi-misaligned, and no other test
+[info]   + the mutant fails t3mi-ebreak, t3mi-illegal, t3mi-misaligned 
+[info] The no-sign-fix mutant
+[info] - should fail rv32um-div, rv32um-rem, and no other test
+[info]   + the mutant fails rv32um-div, rv32um-rem 
+[info] The no-illegal-csr mutant
+[info] - should agree with the golden model on 40 random programs of 1500 statements each
+[info]   + 73110 steps: 27357 CSR instructions (18285 write, 6333 illegal, 102 addresses written), 4144 mret, 7303 CLINT stores, 4174 CLINT loads, traps by mcause {0x0: 912, 0x2: 6333, 0x3: 575, 0x4: 585, 0x6: 590, 0xb: 562, 0x80000003: 238, 0x80000007: 1316, 0x8000000b: 544}, 450 interrupts through a vector, 0 nested traps, 945 interrupts after an mret and 1075 after a CSR write, 1579 interrupts over a presented instruction, 1200 taken jumps, 523 WFI waits of 11791 cycles (264 WFIs skipped), 7651 hpm counts of events 1,2,3,4,5,6,7,8, steps with MSIP/MTIP/MEIP pending 14421/53714/43397 
+[info] - should fail t3mi-illegal, and no other test
+[info]   + the mutant fails t3mi-illegal 
+[info] The mret-no-mpie mutant
+[info] - should fail t3mi-mret, t3mi-vectored, and no other test
+[info]   + the mutant fails t3mi-mret, t3mi-vectored 
+[info] The csr-always-writes mutant
+[info] - should fail every program by a CSR write that the golden model does not make
+[info] The reference
+[info] - should pass the tests that the mutants fail
+[info] InterruptSpec:
+[info] The interrupt request
+[info] - should use bit 3 for MSIP, bit 7 for MTIP and bit 11 for MEIP in mip and mie
+[info] - should pick MEI over MSI over MTI among the pending and enabled, gated by mstatus.MIE
+[info] - should follow the lines as levels, and take the next interrupt by priority after each MRET
+[info] - should use the same mip for the decision, the mip port and a csrr in the same cycle
+[info] LeafLintSpec:
+[info] CsrFile
+[info] - should pass verilator --lint-only -Wall without a warning and without a waiver *** FAILED ***
+[info]   1 did not equal 0 %Warning-UNUSEDSIGNAL: /home/lin/ca2026/ca2026-mycpu/3-csr-trap/target/spec-scratch/lint/strict/CsrFile.sv:418:20: Bits of signal are not used: 'pending'[7:5,3:1]
+[info]                                                                                                                    : ... note: In instance 'CsrFile'
+[info]     418 |   wire [8:0]       pending = {io_meip, 3'h0, io_mtip, 3'h0, io_msip} & mie[11:3];
+[info]         |                    ^~~~~~~
+[info]                          ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.054
+[info]                          ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+[info]   %Error: Exiting due to 1 warning(s) (LeafLintSpec.scala:71)
+[info] HpmClassifier
+[info] - should pass verilator --lint-only -Wall without a warning and without a waiver
+[info] Clint
+[info] - should pass the lint under the waivers of a system, for both kinds of tick
+[info] - should need no waiver but the one for the address bits outside its window
+[info] The lint
+[info] - should be able to fail: a module with an unused input is reported
+[info] HandlerPathSpec:
+[info] CsrFile
+[info] - should compute every handler address without io.trap.interrupt, which only selects one
+[info] T3InterruptSpec:
+[info] The T3 core
+[info] - should show MSIP, MTIP and MEIP at bits 3, 7 and 11 of mip, pending with MIE = 0
+[info]   + interrupt 3: mip reads 0x8 
+[info]   + interrupt 7: mip reads 0x80 
+[info]   + interrupt 11: mip reads 0x800 
+[info] - should take an enabled pending interrupt only with mstatus.MIE, before the next instruction
+[info] - should take MEI, then MSI, then MTI when all three are pending, vectored to BASE + 4 * code
+[info]   + vectored false: 11 -> 0x80000080, 3 -> 0x80000080, 7 -> 0x80000080 
+[info]   + vectored true: 11 -> 0x800000ac, 3 -> 0x8000008c, 7 -> 0x8000009c 
+[info] - should follow the interrupt lines as levels: a source that stays raised is taken again after mret
+[info] TrapSpec:
+[info] Trap entry
+[info] - should save the pc, the cause and mtval of every exception and go to BASE in direct mode
+[info] - should send every exception to BASE in vectored mode too
+[info] - should send an interrupt to BASE in direct mode and to BASE + 4 * code in vectored mode
+[info] - should show the handler's address in every cycle, and wrap it at 2^32
+[info] - should take the interrupt when an exception is reported in the same cycle
+[info] - should save MIE in MPIE and clear MIE, and MRET should restore it and set MPIE
+[info] A trap and its MRET
+[info] - should nest as the two-level stack of mstatus allows
+[info] CsrSpec:
+[info] CsrFile
+[info] - should implement the CSRs of T3-01 and no other address
+[info] - should reset every CSR to the value of T3-02
+[info] - should reset mtvec to the value of its parameter
+[info] - should answer illegal for every address without a CSR, whatever the instruction, and read 0 there
+[info] - should trap a CSR that is read-only by address only when the instruction writes
+[info] - should decide by the instruction, not by the value, whether a writable CSR is written
+[info] - should compute the written value as RW, RS and RC do, from a register and from an immediate
+[info] - should keep 32 bits of mscratch and mtval, and bits 31:2 of mepc
+[info] - should keep mcause on a write of a value that is not a cause of this hart, as Sail does
+[info] - should implement MIE and MPIE of mstatus and hardwire MPP to 3 and everything else to 0
+[info] - should agree with it on 20 random programs that run under their own trap handlers
+[info]   + 85941 steps: 33160 CSR instructions (17368 write, 3387 illegal, 102 addresses written), 6091 mret, 4231 CLINT stores, 2030 CLINT loads, traps by mcause {0x0: 360, 0x2: 3387, 0x3: 302, 0x4: 299, 0x6: 300, 0xb: 294, 0x80000003: 219, 0x80000007: 727, 0x8000000b: 203}, 584 interrupts through a vector, 237 nested traps, 65 interrupts after an mret and 628 after a CSR write, 723 interrupts over a presented instruction, 7820 taken jumps, 316 WFI waits of 7085 cycles (411 WFIs skipped), 6065 hpm counts of events 1,2,3,4,5,6,7,8, steps with MSIP/MTIP/MEIP pending 30316/68899/26452 
+[info] CoSimSpec:
+[info] The T3 core
+[info] - should keep the previous mode on a write of mtvec.MODE >= 2, and still write the base
+[info] - should implement only the three interrupt bits of mie, and ignore writes to mip
+[info] - should implement mcountinhibit with mask 0x7FD
+[info] - should keep the low 4 bits of what is written to mhpmevent3..10
+[info] - should ignore writes to mhpmcounter11..31[h] and mhpmevent11..31 without a trap
+[info] - should show the counters at their user addresses and time from the CLINT
+[info] - should write nothing for an illegal instruction, and nothing in a cycle with a trap
+[info] - should write nothing, and return from nothing, in a cycle with an interrupt
+[info] T3CounterSpec:
+[info] minstret and mcycle
+[info] - should differ by N + 1 across N instructions that do not stall
+[info] - should not count a trap, count an mret, stop when inhibited and take a write over their increment
+[info] The hpm counters
+[info] - should count events 1 to 8 as defined, and add up with minstret to mcycle
+[info]   + mcycle 135, minstret 31, events 103 6 1 0 0 0 0 1 
+[info] - should count nothing for an event ID without an event, and read 0 above mhpmcounter10
+[info] PreciseTrapSpec:
+[info] An interrupt
+[info] - should leave no effect of the instruction it precedes, wherever it lands
+[info]   + the interrupt landed on after, divide, load, putc, store; 34 times during the division 
+[info] An exception
+[info] - should write no register, no memory and no CSR
+[info] CounterSpec:
+[info] mcycle
+[info] - should count every clock cycle, so two reads N instructions apart differ by N + 1
+[info] minstret
+[info] - should count retired instructions only, so two reads N instructions apart differ by N + 1
+[info] mcountinhibit
+[info] - should stop mcycle with bit 0 and minstret with bit 2, from the cycle after the write
+[info] A write to a counter
+[info] - should replace the increment of that cycle, in either half
+[info] - should leave the other counter and an inhibited counter as the rules say
+[info] Every counter
+[info] - should be 64 bits wide, with a carry from the low half into the high half
+[info] mhpmcounter3..10
+[info] - should each count the event its mhpmevent selects, for every event
+[info] - should count nothing with event 0, their own event among several, and stop on their inhibit bit
+[info] - should run the short C programs built with M and Zicsr as the golden model does
+[info]   + quicksort: 25609 records (0 traps) in 26153 cycles 
+[info]   + sb: 10040 records (0 traps) in 14664 cycles 
+[info]   + strings: 8573 records (0 traps) in 13605 cycles 
+[info]   + ecall: 4753 records (8 traps) in 4889 cycles 
+[info]   + irqtrap: 31558 records (8 traps) in 35528 cycles 
+[info] - should take a CSR write over the increment of the same cycle
+[info] - should count nothing with an event ID from 9 to 15, which the register holds but no event has
+[info] The cycle classifier
+[info] - should raise exactly one partition event in a cycle without a retired instruction, and none with one
+[info] - should rank the reasons D-side wait, I-side wait, divider, load-use stall, flush bubble, other
+[info] - should count a taken branch only with an instruction that retires, and a trap as a cycle without one
+[info] - should split the cycles of a run among minstret and the six partition counters
+[info]   + 3000 cycles: 571 retired, events 1..8 = 328, 141, 704, 279, 202, 430, 625, 565 
+[info] CsrProbesSpec:
+[info] The csr probes of T3
+[info] - should show the CSRs as the golden model has them, and each trap, mret and access, through an interrupt, an ecall and mret
+[info]   + 77 cycles, 14 records with MTI held back by MIE, mstatus took 0x1800, 0x1808, 0x1880, 0x1888 
+[info] ClintSpec:
+[info] Clint
+[info] - should use the offsets of D12 and of the golden model
+[info] - should reset msip and mtime to 0 and mtimecmp to all ones, with no interrupt pending
+[info] - should run a C program built without M at one cycle per instruction
+[info] - should count mtime once per cycle and show it on the time output
+[info] - should write the halves of mtimecmp independently
+[info] - should write the halves of mtime independently, the tick of the store's cycle counting on top
+[info] - should raise MTIP by the unsigned 64-bit comparison mtime >= mtimecmp
+[info] - should show no transient MTIP during the update low = all ones, high, low
+[info] - should drive msip from bit 0 of the msip register
+[info] - should answer and ignore a store narrower than a word
+[info] - should count mtime once every tickDivisor cycles
+[info] - should agree with the golden model's CLINT on random loads and stores, cycle by cycle
+[info]   + 20000 cycles, 5031 stores, MTIP pending in 9460 of them 
+[info] RiscvTestsSpec:
+[info] The T3 core
+[info] - should pass every rv32ui, rv32um and t3mi test
+[info]   + rv32ui: 40 of 40 passed 
+[info]   + rv32um: 8 of 8 passed 
+[info]   + t3mi: 9 of 9 passed 
+[info] T3TrapSpec:
+[info] The T3 core
+[info] - should trap on ecall with mtval 0 and on ebreak with mtval = pc
+[info] - should trap on a word that is no instruction, with mtval = the word
+[info] - should trap on a CSR that does not exist and on a write to a read-only one, and leave rd as it was
+[info] - should trap on a misaligned load or store with mtval = the address, and not access memory
+[info] - should trap on an access to an unmapped address, misaligned first
+[info] - should trap on a jump or a taken branch to a misaligned target, on the instruction itself
+[info] - should trap on a fetch from an unmapped address with mtval = mepc = that address
+[info] - should send exceptions to BASE in vectored mode
+[info] - should move MIE to MPIE on trap entry and back on mret, with MPIE = 1 and MPP = 3 after it
+[info] - should start from the reset values of T3-02
+[info] WfiSpec:
+[info] WFI
+[info] - should wait for an enabled interrupt with MIE = 0, then continue at pc + 4
+[info]   + the WFI waited 195 cycles 
+[info] - should not wait when an enabled interrupt is pending and MIE is clear, but retire at once
+[info] - should let an interrupt due when it is reached be taken before it, and one that wakes it after it
+[info] - should count its wait as event 8 (other), and retire once
+[info] IssCsrSpec:
+[info] IssCsr
+[info] - should add Zicsr and its rules to a configuration, and nothing else
+[info] Iss with Zicsr and without the rules of T3
+[info] - should stop at its first step, and say where they are
+[info] Random programs with M and CSR instructions
+[info] - should end as they are built to
+[info] ClintModel
+[info] - should tick once every tickDivisor steps, from a free-running prescaler
+[info] - should run the random programs of VER-05: 500 programs with M and CSR instructions, as the golden model does
+[info]   + seeds 0 to 499: 160292 records, 198443 cycles for the divider, 10907 CSR writes 
+[info] Run completed in 21 minutes, 3 seconds.
+[info] Total number of tests run: 141
+[info] Suites: completed 20, aborted 0
+[info] Tests: succeeded 140, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.csrtrap.LeafLintSpec
+[error] (csrTrap / Test / test) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 1265 s (0:21:05.0), completed Dec 18, 2026, 3:37:55 PM
+make: *** [../sim/task.mk:244: test] Error 1
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'

@@ -1,0 +1,9 @@
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] running (fork) mycpu.csrtrap.RetireLogCheck --tick=1 --stalls /home/lin/ca2026/ca2026-mycpu/build/t3-q3/sw/mycpu/rv32im_zicsr/countdiv.elf /home/lin/ca2026/ca2026-mycpu/build/t3-q3-countdiv-retire.log /home/lin/ca2026/ca2026-mycpu/build/t3-q3/sw/mycpu/rv32im_zicsr/countdivlate.elf /home/lin/ca2026/ca2026-mycpu/build/t3-q3-countdivlate-retire.log
+[info] PASS countdiv: 11083 records in 12647 cycles (1564 without a record) agree with the golden model, exit 0
+[info] PASS countdivlate: 11084 records in 12648 cycles (1564 without a record) agree with the golden model, exit 0
+[success] Total time: 3 s, completed Dec 18, 2026, 5:16:04 PM

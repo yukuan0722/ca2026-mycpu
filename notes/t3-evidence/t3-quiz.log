@@ -1,0 +1,41 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'
+quiz on task 3 (model t3)
+
+quiz-arith: quiz-check: quiz-arith: RV32I only, 6 routines defined
+  routine        result        insn    cycles    CPI  target (base/best/compiled)  points
+  mulu           correct      33544     33543   1.00  17497/12649/34119 cycles       2.3
+  qmul15         base         17339     17339   1.00  19046/12947/60888 cycles       3.4
+  udivmod        correct      54483     54483   1.00  32965/18994/51133 cycles       2.3
+  isqrt          correct      34307     34307   1.00  17447/12041/28799 cycles       2.3
+  smin           correct        859       859   1.00  1151/475/475 cycles            2.3 *
+  clz5           correct      16663     16663   1.00  3395/2295/32254 cycles         2.3
+  * the compiled C already reaches the reference here: correctness alone, half a share
+
+quiz-enc: quiz-check: quiz-enc: RV32I only, 5 routines defined
+  routine        result        insn    cycles    CPI  target (base/best/compiled)  points
+  mk_i           correct       1918      1917   1.00  2109/1917/1917 cycles          3.6 *
+  mk_s           correct       2686      2685   1.00  3069/2493/2493 cycles          3.6 *
+  mk_b           correct       3838      3837   1.00  4413/3645/3837 cycles          3.6
+  mk_j           correct       3454      3453   1.00  3837/2685/3261 cycles          3.6
+  mk_u           correct       1150      1149   1.00  1341/1149/1149 cycles          3.6 *
+  * the compiled C already reaches the reference here: correctness alone, half a share
+
+quiz-nn: quiz-check: quiz-nn: RV32I only, 6 routines defined
+  routine        result        insn    cycles    CPI  target (base/best/compiled)  points
+  rank           best          1534      1534   1.00  3262/1534/14398 cycles         4.2
+  slot           best          1342      1342   1.00  1726/1342/10558 cycles         4.2
+  state_copy     base         33982     33982   1.00  38398/15358/53566 cycles       3.1
+  mul16          base          7344      7344   1.00  21694/6521/34134 cycles        3.1
+  net            base        345865    345867   1.00  572352/253997/450075 cycles    3.1
+  dfs            best         52762     52762   1.00  80776/52762/57111 cycles       4.2
+
+quiz-sine: quiz-check: quiz-sine: RV32I only, 4 routines defined
+  routine        result        insn    cycles    CPI  target (base/best/compiled)  points
+  f32_to_bf16    best          1533      1532   1.00  1532/1532/2888 cycles          7.1
+  fold           correct       2012      2012   1.00  2301/2111/2204 cycles          3.6 *
+  mulq15         base          8976      8976   1.00  12788/6391/22306 cycles        5.4
+  sinq           base         63322     63322   1.00  79538/28492/142935 cycles      5.4
+  * the compiled C already reaches the reference here: correctness alone, half a share
+
+quiz score on task 3: 75.9 / 100
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'

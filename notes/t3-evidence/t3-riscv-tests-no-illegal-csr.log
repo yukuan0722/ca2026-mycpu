@@ -1,0 +1,50 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'
+cd /home/lin/ca2026/ca2026-mycpu && MUTANT=no-illegal-csr sbt -batch -Dmycpu.build=/home/lin/ca2026/ca2026-mycpu/build "csrTrap/testOnly mycpu.csrtrap.RiscvTestsSpec"
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] RiscvTestsSpec:
+[info] The T3 core
+[info] - should pass every rv32ui, rv32um and t3mi test (mutant no-illegal-csr: must fail) *** FAILED ***
+[info]   List("t3mi-illegal: instruction 20 (cycle 21):
+[info]     core:  8000002c  f1401073  csrrw zero, mhartid, zero mhartid <- 0x00000000
+[info]     model: 8000002c  f1401073  csrrw zero, mhartid, zero trap: mcause 0x00000002 mtval 0xf1401073, pc <- 0x80000080
+[info]     fields that differ:
+[info]       nextPc: core 0x80000030, model 0x80000080
+[info]       trap.valid: core false, model true
+[info]       csr.valid: core true, model false
+[info]     the model had mstatus 0x1880, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       8000001c  06549063  bne s1, t0, 0x8000007c
+[info]       80000020  fff00293  addi t0, zero, -1        t0 <- 0xffffffff
+[info]       80000024  00300513  addi a0, zero, 3         a0 <- 0x00000003
+[info]       80000028  04599a63  bne s3, t0, 0x8000007c") was not empty
+[info]   t3mi-illegal: instruction 20 (cycle 21):
+[info]     core:  8000002c  f1401073  csrrw zero, mhartid, zero mhartid <- 0x00000000
+[info]     model: 8000002c  f1401073  csrrw zero, mhartid, zero trap: mcause 0x00000002 mtval 0xf1401073, pc <- 0x80000080
+[info]     fields that differ:
+[info]       nextPc: core 0x80000030, model 0x80000080
+[info]       trap.valid: core false, model true
+[info]       csr.valid: core true, model false
+[info]     the model had mstatus 0x1880, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       8000001c  06549063  bne s1, t0, 0x8000007c
+[info]       80000020  fff00293  addi t0, zero, -1        t0 <- 0xffffffff
+[info]       80000024  00300513  addi a0, zero, 3         a0 <- 0x00000003
+[info]       80000028  04599a63  bne s3, t0, 0x8000007c (RiscvTestsSpec.scala:38)
+[info]   + rv32ui: 40 of 40 passed 
+[info]   + rv32um: 8 of 8 passed 
+[info]   + t3mi: 8 of 9 passed 
+[info] Run completed in 42 seconds, 451 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.csrtrap.RiscvTestsSpec
+[error] (csrTrap / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 44 s, completed Dec 18, 2026, 4:30:11 PM
+make: *** [../sim/task.mk:252: test-riscv-tests] Error 1
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'

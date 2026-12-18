@@ -1,0 +1,10 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'
+  PREDICT T3.Q2: notes/t3-q2.md at 5cc21ed961, pushed
+/home/lin/ca2026/ca2026-mycpu/build/t3-tick57/Vsim +elf=../build/sw/mycpu/rv32im_zicsr/irqtrap.elf +max-cycles=500000000 +stamp='id=Q36141210 email=linmusic2017@gmail.com head=5cc21ed961f5+ nonce=045e2a7c6b4d pred=T3.Q2@5cc21ed961' +retire-log=../build/t3-q2-irqtrap-tick57-retire.log
+checksum: 88080046
+ticks: 6
+wfi: 2 more ticks, woken at least twice
+mie: 00000000, mip.MTIP: 1, bad causes: 0
+perf: 0 of 8 ticks landed in the checksum
+cycles=687969 instret=516032
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'

@@ -1,0 +1,133 @@
+
+Testing mutant: sra
+sra: make_exit=2
+[info]     core:  80000044  4010d093  srai ra, ra, 1           ra <- 0x7ffff800
+[info]     model: 80000044  4010d093  srai ra, ra, 1           ra <- 0xfffff800
+[info]     fields that differ:
+[info]       rdValue: core 0x7ffff800, model 0xfffff800
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]   + rv32ui: 37 of 40 passed 
+[info]   + rv32um: 8 of 8 passed 
+[info]   + t3mi: 9 of 9 passed 
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.csrtrap.RiscvTestsSpec
+[error] (csrTrap / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 43 s, completed Dec 18, 2026, 4:25:09 PM
+make: *** [../sim/task.mk:252: test-riscv-tests] Error 1
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'
+
+Testing mutant: no-sign-fix
+no-sign-fix: make_exit=2
+[info]     core:  80000050  02c5c733  div a4, a1, a2           a4 <- 0x00000003
+[info]     model: 80000050  02c5c733  div a4, a1, a2           a4 <- 0xfffffffd
+[info]     fields that differ:
+[info]       rdValue: core 0x00000003, model 0xfffffffd
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]   + rv32ui: 40 of 40 passed 
+[info]   + rv32um: 6 of 8 passed 
+[info]   + t3mi: 9 of 9 passed 
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.csrtrap.RiscvTestsSpec
+[error] (csrTrap / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 44 s, completed Dec 18, 2026, 4:25:59 PM
+make: *** [../sim/task.mk:252: test-riscv-tests] Error 1
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'
+
+Testing mutant: mtip-bit5
+mtip-bit5: make_exit=2
+[info]     core:  80000038  344025f3  csrrs a1, mip, zero      a1 <- 0x00000020
+[info]     model: 80000038  344025f3  csrrs a1, mip, zero      a1 <- 0x00000000
+[info]     fields that differ:
+[info]       rdValue: core 0x00000020, model 0x00000000
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x020
+[info]     before it:
+[info]   + rv32ui: 40 of 40 passed 
+[info]   + rv32um: 8 of 8 passed 
+[info]   + t3mi: 7 of 9 passed 
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.csrtrap.RiscvTestsSpec
+[error] (csrTrap / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 146 s (0:02:26.0), completed Dec 18, 2026, 4:28:32 PM
+make: *** [../sim/task.mk:252: test-riscv-tests] Error 1
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'
+
+Testing mutant: mret-no-mpie
+mret-no-mpie: make_exit=2
+[info]     core:  80000024  300025f3  csrrs a1, mstatus, zero  a1 <- 0x00001800
+[info]     model: 80000024  300025f3  csrrs a1, mstatus, zero  a1 <- 0x00001880
+[info]     fields that differ:
+[info]       rdValue: core 0x00001800, model 0x00001880
+[info]     the model had mstatus 0x1880, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]   + rv32ui: 40 of 40 passed 
+[info]   + rv32um: 8 of 8 passed 
+[info]   + t3mi: 7 of 9 passed 
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.csrtrap.RiscvTestsSpec
+[error] (csrTrap / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 43 s, completed Dec 18, 2026, 4:29:21 PM
+make: *** [../sim/task.mk:252: test-riscv-tests] Error 1
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'
+
+Testing mutant: no-illegal-csr
+no-illegal-csr: make_exit=2
+[info]     core:  8000002c  f1401073  csrrw zero, mhartid, zero mhartid <- 0x00000000
+[info]     model: 8000002c  f1401073  csrrw zero, mhartid, zero trap: mcause 0x00000002 mtval 0xf1401073, pc <- 0x80000080
+[info]     fields that differ:
+[info]       nextPc: core 0x80000030, model 0x80000080
+[info]       trap.valid: core false, model true
+[info]       csr.valid: core true, model false
+[info]   + rv32ui: 40 of 40 passed 
+[info]   + rv32um: 8 of 8 passed 
+[info]   + t3mi: 8 of 9 passed 
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.csrtrap.RiscvTestsSpec
+[error] (csrTrap / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 44 s, completed Dec 18, 2026, 4:30:11 PM
+make: *** [../sim/task.mk:252: test-riscv-tests] Error 1
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'
+
+Testing mutant: csr-always-writes
+csr-always-writes: make_exit=2
+[info]     core:  80000010  342022f3  csrrs t0, mcause, zero   t0 <- 0x0000000b, mcause <- 0x0000000b
+[info]     model: 80000010  342022f3  csrrs t0, mcause, zero   t0 <- 0x0000000b
+[info]     fields that differ:
+[info]       csr.valid: core true, model false
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]   + rv32ui: 0 of 40 passed 
+[info]   + rv32um: 0 of 8 passed 
+[info]   + t3mi: 0 of 9 passed 
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.csrtrap.RiscvTestsSpec
+[error] (csrTrap / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 41 s, completed Dec 18, 2026, 4:30:59 PM
+make: *** [../sim/task.mk:252: test-riscv-tests] Error 1
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'
+
+Testing mutant: mtval-zero
+mtval-zero: make_exit=2
+[info]     core:  80000088  343029f3  csrrs s3, mtval, zero    s3 <- 0x00000000
+[info]     model: 80000088  343029f3  csrrs s3, mtval, zero    s3 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x00000000, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]   + rv32ui: 40 of 40 passed 
+[info]   + rv32um: 8 of 8 passed 
+[info]   + t3mi: 6 of 9 passed 
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.csrtrap.RiscvTestsSpec
+[error] (csrTrap / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 44 s, completed Dec 18, 2026, 4:31:50 PM
+make: *** [../sim/task.mk:252: test-riscv-tests] Error 1
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'

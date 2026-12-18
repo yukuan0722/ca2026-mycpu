@@ -1,0 +1,384 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'
+make -C /home/lin/ca2026/ca2026-mycpu/tests/act4 elfs run TASK=3 SIM=/home/lin/ca2026/ca2026-mycpu/build/t3/Vsim 
+make[1]: Entering directory '/home/lin/ca2026/ca2026-mycpu/tests/act4'
+awk: cmd. line:1: warning: regexp escape sequence `\#' is not a known regexp operator
+  ACT4    mycpu-t3: generating ELFs -> /home/lin/ca2026/ca2026-mycpu/build/act4/mycpu-t3/elfs
+mise [deps.bundler]  Bundler 2.6.9 is running, but your lockfile was generated with 4.0.23. Installing Bundler 4.0.23 and restarting using that version.
+[deps.bundler] Bundler 2.6.9 is running, but your lockfile was generated with 4.0.23. Installing Bundler 4.0.23 and restarting using that version.
+[deps.uv] Downloading cpython-3.14.8-linux-x86_64-gnu (download) (34.6MiB)
+[deps.uv]  Downloaded cpython-3.14.8-linux-x86_64-gnu (download)
+[deps.uv] Using CPython 3.14.8
+[deps.uv] Creating virtual environment at: .venv
+[deps.uv] Resolved 21 packages in 14ms
+[deps.uv]    Building act @ file:///home/lin/ca2026/ca2026-mycpu/externals/riscv-arch-test/framework
+[deps.uv]    Building covergroupgen @ file:///home/lin/ca2026/ca2026-mycpu/externals/riscv-arch-test/generators/coverage
+[deps.uv]    Building testgen @ file:///home/lin/ca2026/ca2026-mycpu/externals/riscv-arch-test/generators/testgen
+[deps.uv]       Built covergroupgen @ file:///home/lin/ca2026/ca2026-mycpu/externals/riscv-arch-test/generators/coverage
+[deps.uv]       Built testgen @ file:///home/lin/ca2026/ca2026-mycpu/externals/riscv-arch-test/generators/testgen
+[deps.uv]       Built act @ file:///home/lin/ca2026/ca2026-mycpu/externals/riscv-arch-test/framework
+[deps.uv] Downloading pygments (1.2MiB)
+[deps.uv] Downloading pydantic-core (2.1MiB)
+[deps.uv] Downloading pyright (5.9MiB)
+[deps.uv] Downloading ruff (9.9MiB)
+[deps.uv]  Downloaded pygments
+[deps.uv]  Downloaded pydantic-core
+[deps.uv]  Downloaded pyright
+[deps.uv]  Downloaded ruff
+[deps.uv] Prepared 20 packages in 4.10s
+[deps.uv] Installed 20 packages in 771ms
+[deps.uv]  + act==0.3.0 (from file:///home/lin/ca2026/ca2026-mycpu/externals/riscv-arch-test/framework)
+[deps.uv]  + annotated-doc==0.0.5
+[deps.uv]  + annotated-types==0.8.0
+[deps.uv]  + covergroupgen==0.2.0 (from file:///home/lin/ca2026/ca2026-mycpu/externals/riscv-arch-test/generators/coverage)
+[deps.uv]  + markdown-it-py==4.2.0
+[deps.uv]  + mdurl==0.1.2
+[deps.uv]  + nodeenv==1.11.0
+[deps.uv]  + pydantic==2.14.1
+[deps.uv]  + pydantic-core==2.50.1
+[deps.uv]  + pygments==2.21.0
+[deps.uv]  + pyjson5==2.0.1
+[deps.uv]  + pyright==1.1.414
+[deps.uv]  + rich==15.0.0
+[deps.uv]  + ruamel-yaml==0.19.1
+[deps.uv]  + ruff==0.17.1
+[deps.uv]  + shellingham==1.5.4
+[deps.uv]  + testgen==0.5.0 (from file:///home/lin/ca2026/ca2026-mycpu/externals/riscv-arch-test/generators/testgen)
+[deps.uv]  + typer==0.27.3
+[deps.uv]  + typing-extensions==4.16.0
+[deps.uv]  + typing-inspection==0.4.4
+mise [deps.uv]     ✓ done
+mise [deps.bundler]  Fetching gem metadata from https://rubygems.org/.
+[deps.bundler] Fetching gem metadata from https://rubygems.org/.
+mise [deps.bundler]  Fetching bundler 4.0.23
+[deps.bundler] Fetching bundler 4.0.23
+mise [deps.bundler]  Installing bundler 4.0.23
+[deps.bundler] Installing bundler 4.0.23
+mise [deps.bundler]  Fetching gem metadata from https://rubygems.org/..........
+[deps.bundler] Fetching gem metadata from https://rubygems.org/..........
+mise [deps.bundler]  Fetching rake 13.4.2
+[deps.bundler] Fetching rake 13.4.2
+mise [deps.bundler]  Installing rake 13.4.2
+[deps.bundler] Installing rake 13.4.2
+mise [deps.bundler]  Fetching Ascii85 2.0.1
+[deps.bundler] Fetching Ascii85 2.0.1
+mise [deps.bundler]  Fetching base64 0.3.0
+[deps.bundler] Fetching base64 0.3.0
+mise [deps.bundler]  Fetching bigdecimal 4.1.3
+[deps.bundler] Fetching bigdecimal 4.1.3
+mise [deps.bundler]  Fetching concurrent-ruby 1.3.8
+[deps.bundler] Fetching concurrent-ruby 1.3.8
+mise [deps.bundler]  Fetching connection_pool 3.0.2
+[deps.bundler] Fetching connection_pool 3.0.2
+mise [deps.bundler]  Fetching drb 2.2.3
+[deps.bundler] Fetching drb 2.2.3
+mise [deps.bundler]  Fetching i18n 1.15.2
+[deps.bundler] Fetching i18n 1.15.2
+mise [deps.bundler]  Fetching json 3.1.0
+[deps.bundler] Fetching json 3.1.0
+mise [deps.bundler]  Fetching logger 1.7.0
+[deps.bundler] Fetching logger 1.7.0
+mise [deps.bundler]  Fetching prism 1.9.0
+[deps.bundler] Fetching prism 1.9.0
+mise [deps.bundler]  Fetching minitest 6.0.6
+[deps.bundler] Fetching minitest 6.0.6
+mise [deps.bundler]  Fetching securerandom 0.4.1
+[deps.bundler] Fetching securerandom 0.4.1
+mise [deps.bundler]  Fetching tzinfo 2.0.6
+[deps.bundler] Fetching tzinfo 2.0.6
+mise [deps.bundler]  Fetching uri 1.1.2
+[deps.bundler] Fetching uri 1.1.2
+mise [deps.bundler]  Fetching activesupport 8.1.4
+[deps.bundler] Fetching activesupport 8.1.4
+mise [deps.bundler]  Installing bigdecimal 4.1.3 with native extensions
+[deps.bundler] Installing bigdecimal 4.1.3 with native extensions
+mise [deps.bundler]  Fetching public_suffix 7.0.5
+[deps.bundler] Fetching public_suffix 7.0.5
+mise [deps.bundler]  Fetching addressable 2.9.0
+[deps.bundler] Fetching addressable 2.9.0
+mise [deps.bundler]  Fetching afm 1.0.1
+[deps.bundler] Fetching afm 1.0.1
+mise [deps.bundler]  Fetching asciidoctor 2.0.26
+[deps.bundler] Fetching asciidoctor 2.0.26
+mise [deps.bundler]  Installing json 3.1.0 with native extensions
+[deps.bundler] Installing json 3.1.0 with native extensions
+mise [deps.bundler]  Installing prism 1.9.0 with native extensions
+[deps.bundler] Installing prism 1.9.0 with native extensions
+mise [deps.bundler]  Fetching asciidoctor-diagram 3.2.1
+[deps.bundler] Fetching asciidoctor-diagram 3.2.1
+mise [deps.bundler]  Fetching matrix 0.4.3
+[deps.bundler] Fetching matrix 0.4.3
+mise [deps.bundler]  Fetching pdf-core 0.9.0
+[deps.bundler] Fetching pdf-core 0.9.0
+mise [deps.bundler]  Fetching ttfunk 1.7.0
+[deps.bundler] Fetching ttfunk 1.7.0
+mise [deps.bundler]  Fetching prawn 2.4.0
+[deps.bundler] Fetching prawn 2.4.0
+mise [deps.bundler]  Fetching prawn-icon 3.0.0
+[deps.bundler] Fetching prawn-icon 3.0.0
+mise [deps.bundler]  Fetching css_parser 1.22.0
+[deps.bundler] Fetching css_parser 1.22.0
+mise [deps.bundler]  Fetching prawn-svg 0.34.2
+[deps.bundler] Fetching prawn-svg 0.34.2
+mise [deps.bundler]  Fetching prawn-table 0.2.2
+[deps.bundler] Fetching prawn-table 0.2.2
+mise [deps.bundler]  Fetching hashery 2.1.2
+[deps.bundler] Fetching hashery 2.1.2
+mise [deps.bundler]  Fetching pdf-reader 2.16.0
+[deps.bundler] Fetching pdf-reader 2.16.0
+mise [deps.bundler]  Fetching prawn-templates 0.1.2
+[deps.bundler] Fetching prawn-templates 0.1.2
+mise [deps.bundler]  Fetching polyglot 0.3.5
+[deps.bundler] Fetching polyglot 0.3.5
+mise [deps.bundler]  Fetching treetop 1.6.12
+[deps.bundler] Fetching treetop 1.6.12
+mise [deps.bundler]  Fetching asciidoctor-pdf 2.3.27
+[deps.bundler] Fetching asciidoctor-pdf 2.3.27
+mise [deps.bundler]  Fetching awesome_print 1.9.2
+[deps.bundler] Fetching awesome_print 1.9.2
+mise [deps.bundler]  Fetching highline 3.0.1
+[deps.bundler] Fetching highline 3.0.1
+mise [deps.bundler]  Fetching commander 5.0.0
+[deps.bundler] Fetching commander 5.0.0
+mise [deps.bundler]  Fetching ffi 1.17.4 (x86_64-linux-gnu)
+[deps.bundler] Fetching ffi 1.17.4 (x86_64-linux-gnu)
+mise [deps.bundler]  Fetching hana 1.3.7
+[deps.bundler] Fetching hana 1.3.7
+mise [deps.bundler]  Fetching prettyprint 0.2.1
+[deps.bundler] Fetching prettyprint 0.2.1
+mise [deps.bundler]  Fetching pp 0.6.4
+[deps.bundler] Fetching pp 0.6.4
+mise [deps.bundler]  Fetching sorbet-runtime 0.6.13590
+[deps.bundler] Fetching sorbet-runtime 0.6.13590
+mise [deps.bundler]  Fetching strings-ansi 0.2.0
+[deps.bundler] Fetching strings-ansi 0.2.0
+mise [deps.bundler]  Fetching tty-cursor 0.7.1
+[deps.bundler] Fetching tty-cursor 0.7.1
+mise [deps.bundler]  Fetching tty-screen 0.8.2
+[deps.bundler] Fetching tty-screen 0.8.2
+mise [deps.bundler]  Fetching unicode-display_width 2.6.0
+[deps.bundler] Fetching unicode-display_width 2.6.0
+mise [deps.bundler]  Fetching tty-progressbar 0.18.3
+[deps.bundler] Fetching tty-progressbar 0.18.3
+mise [deps.bundler]  Fetching idlc 0.1.8
+[deps.bundler] Fetching idlc 0.1.8
+mise [deps.bundler]  Fetching regexp_parser 2.13.1
+[deps.bundler] Fetching regexp_parser 2.13.1
+mise [deps.bundler]  Fetching simpleidn 0.3.0
+[deps.bundler] Fetching simpleidn 0.3.0
+mise [deps.bundler]  Fetching json_schemer 2.5.0
+[deps.bundler] Fetching json_schemer 2.5.0
+mise [deps.bundler]  Fetching nkf 0.3.0
+[deps.bundler] Fetching nkf 0.3.0
+mise [deps.bundler]  Fetching numbers_and_words 1.0.3
+[deps.bundler] Fetching numbers_and_words 1.0.3
+mise [deps.bundler]  Fetching ostruct 0.6.3
+[deps.bundler] Fetching ostruct 0.6.3
+mise [deps.bundler]  Fetching tty-color 0.6.0
+[deps.bundler] Fetching tty-color 0.6.0
+mise [deps.bundler]  Fetching pastel 0.8.0
+[deps.bundler] Fetching pastel 0.8.0
+mise [deps.bundler]  Fetching rubyzip 3.7.0
+[deps.bundler] Fetching rubyzip 3.7.0
+mise [deps.bundler]  Fetching unicode_utils 1.4.0
+[deps.bundler] Fetching unicode_utils 1.4.0
+mise [deps.bundler]  Fetching strings 0.2.1
+[deps.bundler] Fetching strings 0.2.1
+mise [deps.bundler]  Fetching terminal-table 4.0.0
+[deps.bundler] Fetching terminal-table 4.0.0
+mise [deps.bundler]  Fetching thor 1.5.0
+[deps.bundler] Fetching thor 1.5.0
+mise [deps.bundler]  Installing nkf 0.3.0 with native extensions
+[deps.bundler] Installing nkf 0.3.0 with native extensions
+mise [deps.bundler]  Fetching tilt 2.9.0
+[deps.bundler] Fetching tilt 2.9.0
+mise [deps.bundler]  Fetching tty-command 0.10.1
+[deps.bundler] Fetching tty-command 0.10.1
+mise [deps.bundler]  Fetching tty-exit 0.1.0
+[deps.bundler] Fetching tty-exit 0.1.0
+mise [deps.bundler]  Fetching tty-logger 0.6.0
+[deps.bundler] Fetching tty-logger 0.6.0
+mise [deps.bundler]  Fetching tty-option 0.3.0
+[deps.bundler] Fetching tty-option 0.3.0
+mise [deps.bundler]  Fetching tty-table 0.12.0
+[deps.bundler] Fetching tty-table 0.12.0
+mise [deps.bundler]  Fetching udb_helpers 0.1.4
+[deps.bundler] Fetching udb_helpers 0.1.4
+mise [deps.bundler]  Fetching z3 0.0.20260727
+[deps.bundler] Fetching z3 0.0.20260727
+mise [deps.bundler]  Fetching udb 0.1.18
+[deps.bundler] Fetching udb 0.1.18
+mise [deps.bundler]  Fetching write_xlsx 1.15.1
+[deps.bundler] Fetching write_xlsx 1.15.1
+mise [deps.bundler]  Fetching udb-gen 0.1.17
+[deps.bundler] Fetching udb-gen 0.1.17
+mise [deps.bundler]  Installing Ascii85 2.0.1
+[deps.bundler] Installing Ascii85 2.0.1
+mise [deps.bundler]  Installing base64 0.3.0
+[deps.bundler] Installing base64 0.3.0
+mise [deps.bundler]  Installing concurrent-ruby 1.3.8
+[deps.bundler] Installing concurrent-ruby 1.3.8
+mise [deps.bundler]  Installing connection_pool 3.0.2
+[deps.bundler] Installing connection_pool 3.0.2
+mise [deps.bundler]  Installing drb 2.2.3
+[deps.bundler] Installing drb 2.2.3
+mise [deps.bundler]  Installing i18n 1.15.2
+[deps.bundler] Installing i18n 1.15.2
+mise [deps.bundler]  Installing logger 1.7.0
+[deps.bundler] Installing logger 1.7.0
+mise [deps.bundler]  Installing minitest 6.0.6
+[deps.bundler] Installing minitest 6.0.6
+mise [deps.bundler]  Installing securerandom 0.4.1
+[deps.bundler] Installing securerandom 0.4.1
+mise [deps.bundler]  Installing tzinfo 2.0.6
+[deps.bundler] Installing tzinfo 2.0.6
+mise [deps.bundler]  Installing uri 1.1.2
+[deps.bundler] Installing uri 1.1.2
+mise [deps.bundler]  Installing activesupport 8.1.4
+[deps.bundler] Installing activesupport 8.1.4
+mise [deps.bundler]  Installing public_suffix 7.0.5
+[deps.bundler] Installing public_suffix 7.0.5
+mise [deps.bundler]  Installing addressable 2.9.0
+[deps.bundler] Installing addressable 2.9.0
+mise [deps.bundler]  Installing afm 1.0.1
+[deps.bundler] Installing afm 1.0.1
+mise [deps.bundler]  Installing asciidoctor 2.0.26
+[deps.bundler] Installing asciidoctor 2.0.26
+mise [deps.bundler]  Installing matrix 0.4.3
+[deps.bundler] Installing matrix 0.4.3
+mise [deps.bundler]  Installing asciidoctor-diagram 3.2.1
+[deps.bundler] Installing asciidoctor-diagram 3.2.1
+mise [deps.bundler]  Installing pdf-core 0.9.0
+[deps.bundler] Installing pdf-core 0.9.0
+mise [deps.bundler]  Installing ttfunk 1.7.0
+[deps.bundler] Installing ttfunk 1.7.0
+mise [deps.bundler]  Installing prawn 2.4.0
+[deps.bundler] Installing prawn 2.4.0
+mise [deps.bundler]  Installing css_parser 1.22.0
+[deps.bundler] Installing css_parser 1.22.0
+mise [deps.bundler]  Installing prawn-icon 3.0.0
+[deps.bundler] Installing prawn-icon 3.0.0
+mise [deps.bundler]  Installing prawn-svg 0.34.2
+[deps.bundler] Installing prawn-svg 0.34.2
+mise [deps.bundler]  Installing prawn-table 0.2.2
+[deps.bundler] Installing prawn-table 0.2.2
+mise [deps.bundler]  Installing hashery 2.1.2
+[deps.bundler] Installing hashery 2.1.2
+mise [deps.bundler]  Installing pdf-reader 2.16.0
+[deps.bundler] Installing pdf-reader 2.16.0
+mise [deps.bundler]  Installing prawn-templates 0.1.2
+[deps.bundler] Installing prawn-templates 0.1.2
+mise [deps.bundler]  Installing polyglot 0.3.5
+[deps.bundler] Installing polyglot 0.3.5
+mise [deps.bundler]  Installing treetop 1.6.12
+[deps.bundler] Installing treetop 1.6.12
+mise [deps.bundler]  Installing awesome_print 1.9.2
+[deps.bundler] Installing awesome_print 1.9.2
+mise [deps.bundler]  Installing highline 3.0.1
+[deps.bundler] Installing highline 3.0.1
+mise [deps.bundler]  Installing asciidoctor-pdf 2.3.27
+[deps.bundler] Installing asciidoctor-pdf 2.3.27
+mise [deps.bundler]  Installing commander 5.0.0
+[deps.bundler] Installing commander 5.0.0
+mise [deps.bundler]  Installing hana 1.3.7
+[deps.bundler] Installing hana 1.3.7
+mise [deps.bundler]  Installing prettyprint 0.2.1
+[deps.bundler] Installing prettyprint 0.2.1
+mise [deps.bundler]  Installing ffi 1.17.4 (x86_64-linux-gnu)
+[deps.bundler] Installing ffi 1.17.4 (x86_64-linux-gnu)
+mise [deps.bundler]  Installing pp 0.6.4
+[deps.bundler] Installing pp 0.6.4
+mise [deps.bundler]  Installing sorbet-runtime 0.6.13590
+[deps.bundler] Installing sorbet-runtime 0.6.13590
+mise [deps.bundler]  Installing strings-ansi 0.2.0
+[deps.bundler] Installing strings-ansi 0.2.0
+mise [deps.bundler]  Installing tty-cursor 0.7.1
+[deps.bundler] Installing tty-cursor 0.7.1
+mise [deps.bundler]  Installing tty-screen 0.8.2
+[deps.bundler] Installing tty-screen 0.8.2
+mise [deps.bundler]  Installing unicode-display_width 2.6.0
+[deps.bundler] Installing unicode-display_width 2.6.0
+mise [deps.bundler]  Installing tty-progressbar 0.18.3
+[deps.bundler] Installing tty-progressbar 0.18.3
+mise [deps.bundler]  Installing idlc 0.1.8
+[deps.bundler] Installing idlc 0.1.8
+mise [deps.bundler]  Installing regexp_parser 2.13.1
+[deps.bundler] Installing regexp_parser 2.13.1
+mise [deps.bundler]  Installing simpleidn 0.3.0
+[deps.bundler] Installing simpleidn 0.3.0
+mise [deps.bundler]  Installing json_schemer 2.5.0
+[deps.bundler] Installing json_schemer 2.5.0
+mise [deps.bundler]  Installing numbers_and_words 1.0.3
+[deps.bundler] Installing numbers_and_words 1.0.3
+mise [deps.bundler]  Installing ostruct 0.6.3
+[deps.bundler] Installing ostruct 0.6.3
+mise [deps.bundler]  Installing tty-color 0.6.0
+[deps.bundler] Installing tty-color 0.6.0
+mise [deps.bundler]  Installing pastel 0.8.0
+[deps.bundler] Installing pastel 0.8.0
+mise [deps.bundler]  Installing rubyzip 3.7.0
+[deps.bundler] Installing rubyzip 3.7.0
+mise [deps.bundler]  Installing unicode_utils 1.4.0
+[deps.bundler] Installing unicode_utils 1.4.0
+mise [deps.bundler]  Installing strings 0.2.1
+[deps.bundler] Installing strings 0.2.1
+mise [deps.bundler]  Installing terminal-table 4.0.0
+[deps.bundler] Installing terminal-table 4.0.0
+mise [deps.bundler]  Installing thor 1.5.0
+[deps.bundler] Installing thor 1.5.0
+mise [deps.bundler]  Installing tilt 2.9.0
+[deps.bundler] Installing tilt 2.9.0
+mise [deps.bundler]  Installing tty-command 0.10.1
+[deps.bundler] Installing tty-command 0.10.1
+mise [deps.bundler]  Installing tty-exit 0.1.0
+[deps.bundler] Installing tty-exit 0.1.0
+mise [deps.bundler]  Installing tty-logger 0.6.0
+[deps.bundler] Installing tty-logger 0.6.0
+mise [deps.bundler]  Installing tty-option 0.3.0
+[deps.bundler] Installing tty-option 0.3.0
+mise [deps.bundler]  Installing tty-table 0.12.0
+[deps.bundler] Installing tty-table 0.12.0
+mise [deps.bundler]  Installing udb_helpers 0.1.4
+[deps.bundler] Installing udb_helpers 0.1.4
+mise [deps.bundler]  Installing z3 0.0.20260727
+[deps.bundler] Installing z3 0.0.20260727
+mise [deps.bundler]  Installing udb-gen 0.1.17
+[deps.bundler] Installing udb-gen 0.1.17
+mise [deps.bundler]  Installing write_xlsx 1.15.1
+[deps.bundler] Installing write_xlsx 1.15.1
+mise [deps.bundler]  Installing udb 0.1.18 with native extensions
+[deps.bundler] Installing udb 0.1.18 with native extensions
+mise [deps.bundler]  Bundle complete! 4 Gemfile dependencies, 74 gems now installed.
+[deps.bundler] Bundle complete! 4 Gemfile dependencies, 74 gems now installed.
+mise [deps.bundler]  Use `bundle info [gemname]` to see where a bundled gem is installed.
+[deps.bundler] Use `bundle info [gemname]` to see where a bundled gem is installed.
+mise [deps.bundler] ✓ done
+
+✓ Generated covergroups for 76 extension(s)
+
+✓ Generated 232 test suite(s)
+✓ DUT configs prepared: 1 config in 56.3s
+Selected test list: /home/lin/ca2026/ca2026-mycpu/build/act4/mycpu-t3/test_list.md
+✓ Build complete: 505 succeeded
+  ACT4    mycpu-t3: 101 ELFs
+
+══════ mycpu-t3 ══════
+  Running ELFs from: /home/lin/ca2026/ca2026-mycpu/build/act4/run/mycpu-t3/elfs
+  Using command: SIM="/home/lin/ca2026/ca2026-mycpu/build/t3/Vsim" MAX_CYCLES=50000000 SIM_ARGS="" "/home/lin/ca2026/ca2026-mycpu/tests/act4/run_one.sh" <elf_path>
+  Overall summary available at: /home/lin/ca2026/ca2026-mycpu/build/act4/run/mycpu-t3/summary.log
+
+  RESULT: All 101 tests passed.
+  suite            expected      ran   passed
+  ExceptionsSm            4        4        4
+  I                      39       39       39
+  InterruptsSm            7        7        7
+  M                       8        8        8
+  Sm                     28       28       28
+  Zicntr                  2        2        2
+  Zicsr                   6        6        6
+  Zifencei                1        1        1
+  Zihpm                   2        2        2
+  Zmmul                   4        4        4
+  PASS: 101 tests in 10 suites
+  summary: /home/lin/ca2026/ca2026-mycpu/build/act4/run/mycpu-t3/summary.log
+make[1]: Leaving directory '/home/lin/ca2026/ca2026-mycpu/tests/act4'
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'

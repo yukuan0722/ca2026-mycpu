@@ -1,0 +1,144 @@
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] compiling 4 Scala sources to /home/lin/ca2026/ca2026-mycpu/2-rv32im/target/scala-2.13/classes ...
+[info] done compiling
+[info] compiling 9 Scala sources to /home/lin/ca2026/ca2026-mycpu/3-csr-trap/target/scala-2.13/classes ...
+[info] done compiling
+[info] compiling 26 Scala sources to /home/lin/ca2026/ca2026-mycpu/3-csr-trap/target/scala-2.13/test-classes ...
+[info] done compiling
+[info] ClintSpec:
+[info] CounterSpec:
+[info] Clint
+[info] mcycle
+[info] - should use the offsets of D12 and of the golden model
+[info] - should reset msip and mtime to 0 and mtimecmp to all ones, with no interrupt pending
+[info] - should count every clock cycle, so two reads N instructions apart differ by N + 1
+[info] minstret
+[info] - should count mtime once per cycle and show it on the time output
+[info] - should count retired instructions only, so two reads N instructions apart differ by N + 1
+[info] mcountinhibit
+[info] - should write the halves of mtimecmp independently
+[info] - should stop mcycle with bit 0 and minstret with bit 2, from the cycle after the write
+[info] A write to a counter
+[info] - should write the halves of mtime independently, the tick of the store's cycle counting on top
+[info] - should replace the increment of that cycle, in either half
+[info] - should raise MTIP by the unsigned 64-bit comparison mtime >= mtimecmp
+[info] - should leave the other counter and an inhibited counter as the rules say
+[info] Every counter
+[info] - should show no transient MTIP during the update low = all ones, high, low
+[info] - should be 64 bits wide, with a carry from the low half into the high half
+[info] mhpmcounter3..10
+[info] - should drive msip from bit 0 of the msip register
+[info] - should each count the event its mhpmevent selects, for every event
+[info] - should answer and ignore a store narrower than a word
+[info] - should count nothing with event 0, their own event among several, and stop on their inhibit bit
+[info] - should take a CSR write over the increment of the same cycle
+[info] - should count nothing with an event ID from 9 to 15, which the register holds but no event has
+[info] The cycle classifier
+[info] - should count mtime once every tickDivisor cycles
+[info] - should raise exactly one partition event in a cycle without a retired instruction, and none with one
+[info] - should rank the reasons D-side wait, I-side wait, divider, load-use stall, flush bubble, other
+[info] - should agree with the golden model's CLINT on random loads and stores, cycle by cycle
+[info]   + 20000 cycles, 5031 stores, MTIP pending in 9460 of them 
+[info] IssTrapSpec:
+[info] CSR instructions
+[info] - should read the old value and write as RW, RS and RC do, with their immediate forms
+[info] - should not write with rs1 = x0 or uimm = 0, write with any other rs1, and read nothing for RW to x0
+[info] Read-only CSRs (bits 11:10 = 11)
+[info] - should trap as illegal on a write, and not on a read without a write
+[info] Unimplemented CSRs
+[info] - should trap as illegal on any access
+[info] WARL and hardwired CSRs
+[info] - should ignore writes without trapping
+[info] mhpmevent3..10
+[info] - should hold the low 4 bits of what is written, as Sail with hpmevent_width_bits = 4
+[info] mcause
+[info] - should keep its value on a CSR write of a cause that Sail does not accept for this hart
+[info] mtvec
+[info] - should keep its mode on a write of mode 2 or 3, and hardwire bit 1 to 0
+[info] mip
+[info] - should read the hardware's MSIP, MTIP and MEIP and ignore writes
+[info] Reset
+[info] - should give the values of T3-02
+[info] Exceptions
+[info] - should set mepc, mcause and mtval as T3-02 says, and change nothing else
+[info] Trap entry and MRET
+[info] - should move MIE to MPIE and back, keep MPP = 3, and return to mepc
+[info] Vectored mode
+[info] - should send exceptions to BASE and interrupts to BASE + 4 * code
+[info] Interrupts
+[info] - should be taken only when mstatus.MIE, mie and mip agree, at bits 3, 7 and 11
+[info] - should go by priority MEI, then MSI, then MTI
+[info] - should be taken after a WFI with mepc = its pc + 4; WFI continues at pc + 4 when MIE = 0
+[info] WFI
+[info] - should leave the model asleep when nothing can wake it
+[info] minstret
+[info] - should count retired instructions: two reads N instructions apart differ by N + 1
+[info] - should not count an instruction that traps, and count MRET
+[info] - should take a write over the writing instruction's own increment, in both halves
+[info] mcountinhibit
+[info] - should stop minstret (bit 2) and mcycle (bit 0)
+[info] The counters
+[info] - should take a write over their own increment, and follow Sail 0.16 for minstret
+[info] The hpm counters
+[info] - should hold what is written to 3..10, through their shadows too, and read 0 above
+[info] CSRs, M, MRET and WFI
+[info] - should be illegal without their extensions, halting as the bootcamp's cores do
+[info] The sample hook
+[info] - should supply mip, counter reads and device inputs, and nothing the program determines
+[info] The devices
+[info] - should read back what a program stores, count for INSTRET, and drive mip
+[info] IssEquivalenceSpec:
+[info] CsrFile and Clint
+[info] - should count a taken branch only with an instruction that retires, and a trap as a cycle without one
+[info] - should split the cycles of a run among minstret and the six partition counters
+[info]   + 3000 cycles: 571 retired, events 1..8 = 328, 141, 704, 279, 202, 430, 625, 565 
+[info] InterruptSpec:
+[info] The interrupt request
+[info] - should use bit 3 for MSIP, bit 7 for MTIP and bit 11 for MEIP in mip and mie
+[info] - should pick MEI over MSI over MTI among the pending and enabled, gated by mstatus.MIE
+[info] - should follow the lines as levels, and take the next interrupt by priority after each MRET
+[info] - should use the same mip for the decision, the mip port and a csrr in the same cycle
+[info] TrapSpec:
+[info] Trap entry
+[info] - should save the pc, the cause and mtval of every exception and go to BASE in direct mode
+[info] - should send every exception to BASE in vectored mode too
+[info] - should send an interrupt to BASE in direct mode and to BASE + 4 * code in vectored mode
+[info] - should show the handler's address in every cycle, and wrap it at 2^32
+[info] - should take the interrupt when an exception is reported in the same cycle
+[info] - should save MIE in MPIE and clear MIE, and MRET should restore it and set MPIE
+[info] A trap and its MRET
+[info] - should nest as the two-level stack of mstatus allows
+[info] CsrSpec:
+[info] CsrFile
+[info] - should implement the CSRs of T3-01 and no other address
+[info] - should reset every CSR to the value of T3-02
+[info] - should reset mtvec to the value of its parameter
+[info] - should answer illegal for every address without a CSR, whatever the instruction, and read 0 there
+[info] - should trap a CSR that is read-only by address only when the instruction writes
+[info] - should decide by the instruction, not by the value, whether a writable CSR is written
+[info] - should compute the written value as RW, RS and RC do, from a register and from an immediate
+[info] - should keep 32 bits of mscratch and mtval, and bits 31:2 of mepc
+[info] - should keep mcause on a write of a value that is not a cause of this hart, as Sail does
+[info] - should implement MIE and MPIE of mstatus and hardwire MPP to 3 and everything else to 0
+[info] - should keep the previous mode on a write of mtvec.MODE >= 2, and still write the base
+[info] - should implement only the three interrupt bits of mie, and ignore writes to mip
+[info] - should implement mcountinhibit with mask 0x7FD
+[info] - should keep the low 4 bits of what is written to mhpmevent3..10
+[info] - should ignore writes to mhpmcounter11..31[h] and mhpmevent11..31 without a trap
+[info] - should show the counters at their user addresses and time from the CLINT
+[info] - should write nothing for an illegal instruction, and nothing in a cycle with a trap
+[info] - should write nothing, and return from nothing, in a cycle with an interrupt
+[info] - should agree with the golden model on 40 random programs of 1500 statements each
+[info]   + 73110 steps: 27357 CSR instructions (18285 write, 6333 illegal, 102 addresses written), 4144 mret, 7303 CLINT stores, 4174 CLINT loads, traps by mcause {0x0: 912, 0x2: 6333, 0x3: 575, 0x4: 585, 0x6: 590, 0xb: 562, 0x80000003: 238, 0x80000007: 1316, 0x8000000b: 544}, 450 interrupts through a vector, 0 nested traps, 945 interrupts after an mret and 1075 after a CSR write, 1579 interrupts over a presented instruction, 1200 taken jumps, 523 WFI waits of 11791 cycles (264 WFIs skipped), 7651 hpm counts of events 1,2,3,4,5,6,7,8, steps with MSIP/MTIP/MEIP pending 14421/53714/43397 
+[info] - should agree with it on 20 random programs that run under their own trap handlers
+[info]   + 85941 steps: 33160 CSR instructions (17368 write, 3387 illegal, 102 addresses written), 6091 mret, 4231 CLINT stores, 2030 CLINT loads, traps by mcause {0x0: 360, 0x2: 3387, 0x3: 302, 0x4: 299, 0x6: 300, 0xb: 294, 0x80000003: 219, 0x80000007: 727, 0x8000000b: 203}, 584 interrupts through a vector, 237 nested traps, 65 interrupts after an mret and 628 after a CSR write, 723 interrupts over a presented instruction, 7820 taken jumps, 316 WFI waits of 7085 cycles (411 WFIs skipped), 6065 hpm counts of events 1,2,3,4,5,6,7,8, steps with MSIP/MTIP/MEIP pending 30316/68899/26452 
+[info] Run completed in 10 minutes, 14 seconds.
+[info] Total number of tests run: 82
+[info] Suites: completed 7, aborted 0
+[info] Tests: succeeded 82, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] Total time: 640 s (0:10:40.0), completed Dec 18, 2026, 3:10:53 PM

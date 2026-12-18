@@ -1,0 +1,18 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'
+/home/lin/ca2026/ca2026-mycpu/build/t3/Vsim +elf=../build/sw/mycpu/rv32im_zicsr/perf.elf +max-cycles=500000000 +stamp='id=Q36141210 email=linmusic2017@gmail.com head=5cc21ed961f5+ nonce=0c29eb040ba8' +retire-log=../build/t3-q2-perf-tick1-retire.log
+work: 50cc2483
+perf: mcycle 3552
+perf: minstret 1410
+perf: event 1 (divider busy) 2142
+perf: event 2 (taken branch or jump) 128
+perf: event 3 (trap taken) 0
+perf: event 4 (load-use stall) 0
+perf: event 5 (flush bubble) 0
+perf: event 6 (I-side wait) 0
+perf: event 7 (D-side wait) 0
+perf: event 8 (other) 0
+partition: mcycle - minstret equals the sum of events 1, 4, 5, 6, 7, 8
+traps in the loop: 0
+taken branches counted: yes
+cycles=17028 instret=12846
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'

@@ -1,0 +1,9 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'
+/home/lin/ca2026/ca2026-mycpu/build/t3/Vsim +elf=../build/sw/mycpu/rv32im_zicsr/irqtrap.elf +max-cycles=500000000 +stamp='id=Q36141210 email=linmusic2017@gmail.com head=5cc21ed961f5+ nonce=eab8d050e093' +retire-log=../build/t3-q2-irqtrap-tick1-retire.log
+checksum: 88080046
+ticks: 6
+wfi: 2 more ticks, woken at least twice
+mie: 00000000, mip.MTIP: 1, bad causes: 0
+perf: 6 of 8 ticks landed in the checksum
+cycles=35528 instret=31550
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/3-csr-trap'
