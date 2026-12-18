@@ -152,7 +152,14 @@ class CPU(
   // started for it in the execute stage, and a division in progress for it is abandoned. The
   // divider's handshake and its `kill` are defined in `Divider` (T2), whose paragraph on
   // combinational paths says what `kill` may depend on (handout §T3.3).
-  ?
+  // 這三行分別負責：接受中斷、阻止原指令開始、取消已開始的除法
+  take_interrupt := active && // 決定本週期是否接受中斷
+    csr.io.irq.valid &&
+    !wfi_waiting
+
+  execute.io.valid := fetched && !take_interrupt // 中斷搶先時，不讓原指令開始
+
+  execute.io.kill := take_interrupt
 
   // ---- CSR instructions: presented in the cycle in which they execute (they never wait)
   val cmd = csr.io.csr.cmd
@@ -192,7 +199,23 @@ class CPU(
   // of this class: whether the WFI at the pc has already waited, and the `mip` its record shows.
   // `csr.io.irq.wake` says that an enabled interrupt is pending (`InterruptRequest`; Privileged
   // spec §3.3.3, "Wait for Interrupt"; handout §T3.3).
-  ?
+
+  // 判斷指令是否完成
+  completes := fetched &&
+    !take_interrupt &&
+    execute.io.done &&
+    memory.io.done &&
+    (!sys.wfi || csr.io.irq.wake)
+// 第一次進入等待時，保存 mip
+  when(fetched && sys.wfi && !take_interrupt && !csr.io.irq.wake) {
+    when(!wfi_waiting) {
+      wfi_mip := csr.io.mip
+    }
+// 更新等待狀態
+    wfi_waiting := true.B
+  }.otherwise {
+    wfi_waiting := false.B
+  }
 
   // [CA26: Exercise 3.7] Traps and commit: what an instruction that traps leaves undone
   // Contract: `trap` and `commit` as their comments above say, and `memory.io.enable`, the data
@@ -201,7 +224,24 @@ class CPU(
   // lists the effects that must not happen. Every effect below is gated by `commit` or `trap`
   // alone, and `MemoryAccess` explains why a request on the data port is an effect in itself
   // (`CsrFile` for the contract of its ports; handout §T3.2).
-  ?
+  trap := take_interrupt || (completes && exception.valid) // 決定是否進入 trap，CPU 決定接受中斷、原指令已經結束，而且帶有例外
+
+  commit := completes && !trap // 決定原指令是否正常退休
+
+  /*
+要求：
+- 已經取得指令，執行階段也完成。
+- 沒有中斷搶先執行。
+- 沒有已知的取指錯誤、非法指令等例外。
+   */
+  memory.io.enable := fetched &&
+    execute.io.done &&
+    !take_interrupt &&
+    !fetch.io.fetch_fault &&
+    !illegal &&
+    !d.ecall &&
+    !d.ebreak &&
+    !execute.io.target_misaligned
 
   csr.io.trap.interrupt := take_interrupt
   csr.io.trap.exception := trap && !take_interrupt
@@ -304,7 +344,60 @@ object CPU {
     // exception priority"); T3-02 fixes the order of the two memory causes. `c` has what the
     // stages found, with the target of a jump or branch and the address of an access
     // (`ExceptionCauses`; handout §T3.2).
-    ?
+    exception.valid := c.fetch_fault || // 先判斷是否有任何例外
+      c.illegal ||
+      c.target_misaligned ||
+      c.ecall ||
+      c.ebreak ||
+      c.misaligned ||
+      c.fault
+
+    exception.bits := 0.U.asTypeOf(new RaisedException) // 為例外資料提供預設值
+
+    when(c.fetch_fault) { // 按優先順序選擇原因
+      exception.bits := RaisedException(
+        Trap.InstAccessFault.U(5.W),
+        c.pc
+      )
+    }.elsewhen(c.illegal) {
+      exception.bits := RaisedException(
+        Trap.Illegal.U(5.W),
+        c.inst
+      )
+    }.elsewhen(c.target_misaligned) {
+      exception.bits := RaisedException(
+        Trap.InstMisaligned.U(5.W),
+        c.target
+      )
+    }.elsewhen(c.ecall) {
+      exception.bits := RaisedException(
+        Trap.EcallM.U(5.W),
+        0.U(32.W)
+      )
+    }.elsewhen(c.ebreak) {
+      exception.bits := RaisedException(
+        Trap.Breakpoint.U(5.W),
+        c.pc
+      )
+    }.elsewhen(c.misaligned) {
+      exception.bits := RaisedException(
+        Mux(
+          c.store,
+          Trap.StoreMisaligned.U(5.W),
+          Trap.LoadMisaligned.U(5.W)
+        ),
+        c.addr
+      )
+    }.elsewhen(c.fault) {
+      exception.bits := RaisedException(
+        Mux(
+          c.store,
+          Trap.StoreAccess.U(5.W),
+          Trap.LoadAccessFault.U(5.W)
+        ),
+        c.addr
+      )
+    }
     exception
   }
 }
