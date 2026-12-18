@@ -45,3 +45,5 @@ quiz-sine  user     T1
 quiz-nn    user     T1
 quiz-enc   user     T1
 irqdiv privileged T3
+countdiv privileged T3
+countdivlate privileged T3
