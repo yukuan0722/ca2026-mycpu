@@ -1,0 +1,24 @@
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] compiling 1 Scala source to /home/lin/ca2026/ca2026-mycpu/1-single-cycle/target/scala-2.13/classes ...
+[info] done compiling
+[info] CounterSpec:
+[info] The Stall pipeline
+[info] The Forward pipeline
+[info] The EarlyBranch pipeline
+[info] The Forward pipeline with wait states
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 51:40: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 83:35: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 87:27: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 92:11: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] There were 4 warning(s) during hardware elaboration.
+[info] - should charge the waits for memory to the I-side and D-side events
+[info] Run completed in 11 seconds, 690 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 1, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] Total time: 18 s, completed Dec 18, 2026, 11:02:43 PM

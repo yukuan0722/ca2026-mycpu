@@ -1,0 +1,210 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/4-pipeline'
+cd /home/lin/ca2026/ca2026-mycpu && sbt -batch -Dmycpu.build=/home/lin/ca2026/ca2026-mycpu/build   \
+    pipeline/test
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] HazardSpec:
+[info] The Stall pipeline
+[info] LatencySpec:
+[info] The Forward pipeline with I 1, D 0 wait states, fetch depth 4
+[info] - should stall and flush exactly as derived, for every hazard sequence
+[info]   + 21 sequences, stalls 2 1 2 1 2 ? ? 2 1 2 2 ? 2 2 ? 0 0 0 0 0 0 
+[info] The Forward pipeline
+[info] - should stall and flush exactly as derived, for every hazard sequence
+[info]   + 21 sequences, stalls 0 0 1 0 1 ? ? 0 0 0 1 ? 1 1 ? 0 0 0 0 0 0 
+[info] The EarlyBranch pipeline
+[info] - should stall and flush exactly as derived, for every hazard sequence
+[info]   + 21 sequences, stalls 0 0 1 0 1 ? ? 1 0 1 2 ? 2 2 ? 0 0 0 0 0 0 
+[info] CounterSpec:
+[info] The Stall pipeline
+[info] - should count exactly: minstret, the partition of the lost cycles, and the divider
+[info] The Forward pipeline
+[info] - should count exactly: minstret, the partition of the lost cycles, and the divider
+[info] The EarlyBranch pipeline
+[info] - should count exactly: minstret, the partition of the lost cycles, and the divider
+[info] The Forward pipeline with wait states
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 51:40: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 83:35: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 87:27: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 92:11: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] There were 4 warning(s) during hardware elaboration.
+[info] - should charge the waits for memory to the I-side and D-side events
+[info] PreciseTrapSpec:
+[info] The Stall pipeline
+[info] - should keep its traps precise, its CSR effects ordered and its divisions restartable
+[info]   + the interrupt landed on after, divide, putc, store; 33 times during the division 
+[info] The Forward pipeline
+[info] - should keep its traps precise, its CSR effects ordered and its divisions restartable
+[info]   + the interrupt landed on after, divide, putc, store; 33 times during the division 
+[info] The EarlyBranch pipeline
+[info] - should keep its traps precise, its CSR effects ordered and its divisions restartable
+[info]   + the interrupt landed on after, divide, putc, store; 33 times during the division 
+[info] StageSpec:
+[info] A stage register
+[info] - should start as a bubble of the pipeline's fill, take, hold and flush
+[info] RiscvTestsSpec:
+[info] The Stall pipeline
+[info] - should pass every rv32ui, rv32um and t3mi test
+[info]   + rv32ui: 40 of 40 passed 
+[info]   + rv32um: 8 of 8 passed 
+[info]   + t3mi: 9 of 9 passed 
+[info] The Forward pipeline
+[info] - should pass every rv32ui, rv32um and t3mi test
+[info]   + rv32ui: 40 of 40 passed 
+[info]   + rv32um: 8 of 8 passed 
+[info]   + t3mi: 9 of 9 passed 
+[info] The EarlyBranch pipeline
+[info] - should agree with the golden model across redirects with fetches in flight, a fence.i after a late store, on jit, the short C programs and 40 random programs
+[info]   + redirects with fetches in flight: branch in EX 11, fence.i 1, fence.i, with fetched instructions 1, trap 4 
+[info] The Forward pipeline with I 0, D 1 wait states, fetch depth 4
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 51:40: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 83:35: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 87:27: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 92:11: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] There were 4 warning(s) during hardware elaboration.
+[info] - should pass every rv32ui, rv32um and t3mi test
+[info]   + rv32ui: 40 of 40 passed 
+[info]   + rv32um: 8 of 8 passed 
+[info]   + t3mi: 9 of 9 passed 
+[info] WaitStatesSpec:
+[info] Wait states (1, depth 1, the RAM read at acceptance)
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 51:40: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 71:34: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 74:26: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 92:11: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] There were 4 warning(s) during hardware elaboration.
+[info] - should answer every request after exactly w cycles, one per cycle
+[info] Wait states (2, depth 3, the RAM read at acceptance)
+[info] - should answer every request after exactly w cycles, one per cycle
+[info] Wait states (3, depth 4, the RAM read at acceptance)
+[info] - should answer every request after exactly w cycles, one per cycle
+[info] Wait states (1, depth 1, the RAM read at the answer)
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 51:40: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 83:35: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 87:27: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 92:11: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] There were 4 warning(s) during hardware elaboration.
+[info] - should answer every request after exactly w cycles, one per cycle
+[info] Wait states (2, depth 3, the RAM read at the answer)
+[info] - should answer every request after exactly w cycles, one per cycle
+[info] Wait states (3, depth 4, the RAM read at the answer)
+[info] - should answer every request after exactly w cycles, one per cycle
+[info] Wait states (3, depth 4, the RAM read at acceptance)
+[info] - should answer with the old word after a write while the request waits
+[info] Wait states (3, depth 4, the RAM read at the answer)
+[info] - should answer with the new word after a write while the request waits
+[info] MutantSpec:
+[info] The Forward pipeline with mutant sra
+[info] - should fail a riscv-test
+[info]   + first failure: rv32ui-lui: instruction 10 (cycle 20): 
+[info] The Forward pipeline with mutant mtip-bit5
+[info] - should fail a riscv-test
+[info]   + first failure: t3mi-mtip: instruction 34 (cycle 61): 
+[info] The Forward pipeline with mutant no-forward-mem
+[info] - should fail a riscv-test
+[info]   + first failure: rv32ui-add: instruction 1 (cycle 5): 
+[info] The EarlyBranch pipeline with mutant no-forward-mem
+[info] - should fail a riscv-test
+[info]   + first failure: rv32ui-add: instruction 1 (cycle 5): 
+[info] The Stall pipeline with mutant no-flush
+[info] - should fail a riscv-test
+[info]   + first failure: rv32ui-add: instruction 132 (cycle 246): 
+[info] The Forward pipeline with mutant no-flush
+[info] - should fail a riscv-test
+[info]   + first failure: rv32ui-add: instruction 132 (cycle 142): 
+[info] CoSimSpec:
+[info] The Stall pipeline
+[info] - should agree with the golden model across redirects with fetches in flight, a fence.i after a late store, on jit, the short C programs and 40 random programs
+[info]   + redirects with fetches in flight: branch, with a data access in flight 1, fence.i after a store 1, fence.i, with fetched instructions 1 
+[info] The Forward pipeline with I 2, D 2 wait states, fetch depth 8
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 51:40: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 83:35: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 87:27: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 92:11: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] There were 4 warning(s) during hardware elaboration.
+[info] - should run the short C programs, with M and without, as the golden model does
+[info]   + jit: 795 records in 1499 cycles 
+[info]   + quicksort: 25609 records in 44838 cycles 
+[info]   + sb: 10040 records in 22088 cycles 
+[info]   + strings: 8573 records in 20989 cycles 
+[info]   + ecall: 4753 records in 8492 cycles 
+[info]   + irqtrap: 31558 records in 63222 cycles 
+[info]   + quicksort: 31240 records in 53771 cycles 
+[info] - should agree with the golden model across redirects with fetches in flight, a fence.i after a late store, on jit, the short C programs and 40 random programs
+[info]   + redirects with fetches in flight: branch in EX 10, branch, with a data access in flight 1, fence.i 1, fence.i after a store 2, fence.i, with fetched instructions 1, trap 4 
+[info] The Forward pipeline with I rand3:11, D rand3:23 wait states, fetch depth 4
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 51:40: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 83:35: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 87:27: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 92:11: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] There were 4 warning(s) during hardware elaboration.
+[info] - should agree with the golden model across redirects with fetches in flight, a fence.i after a late store, on jit, the short C programs and 40 random programs
+[info]   + redirects with fetches in flight: branch in EX 11, fence.i after a store 2, fence.i, with fetched instructions 1, trap 2 
+[info] The Stall pipeline with I rand3:5, D 2 wait states, fetch depth 4
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 51:40: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 83:35: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 87:27: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 92:11: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] There were 4 warning(s) during hardware elaboration.
+[info] - should run the random programs of VER-05: 500 programs with M and CSR instructions, as the golden model does
+[info]   + seeds 0 to 499: 160303 records in 524976 cycles, 10908 CSR writes, 8198 divisions 
+[info] The Forward pipeline
+[info] - should agree with the golden model across redirects with fetches in flight, a fence.i after a late store, on jit, the short C programs and 40 random programs
+[info]   + redirects with fetches in flight: branch in EX 8, branch, with a data access in flight 1, fence.i after a store 2, fence.i, with fetched instructions 1, trap 4 
+[info] The EarlyBranch pipeline with I 2, D rand3:13 wait states, fetch depth 4
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 51:40: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 83:35: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 87:27: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 92:11: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] There were 4 warning(s) during hardware elaboration.
+[info] - should run the short C programs, with M and without, as the golden model does
+[info]   + jit: 795 records in 1247 cycles 
+[info]   + quicksort: 25609 records in 33717 cycles 
+[info]   + sb: 10040 records in 18554 cycles 
+[info]   + strings: 8573 records in 17118 cycles 
+[info]   + ecall: 4753 records in 6743 cycles 
+[info]   + irqtrap: 31558 records in 43780 cycles 
+[info]   + quicksort: 31240 records in 41690 cycles 
+[info] - should agree with the golden model across redirects with fetches in flight, a fence.i after a late store, on jit, the short C programs and 40 random programs
+[info]   + redirects with fetches in flight: branch in ID 10, fence.i after a store 1, fence.i, with fetched instructions 1, trap 4 
+[info] PipeProbesSpec:
+[info] The pipe probes of the Stall pipeline
+[info] - should count HazardSpec's stalls and flushes on the hazards program
+[info]   + stalls 2 1 2 1 2 2 2 2 1 2 2 1 2 2 2 0 0 0 0 0 0; flushes 0 0 0 0 0 0 0 0 0 2 0 0 2 2 2 0 0 0 0 2 2 
+[info] The pipe probes of the Forward pipeline
+[info] - should count HazardSpec's stalls and flushes on the hazards program
+[info]   + stalls 0 0 1 0 1 1 0 0 0 0 1 0 1 1 0 0 0 0 0 0 0; flushes 0 0 0 0 0 0 0 0 0 2 0 0 2 2 2 0 0 0 0 2 2 
+[info] The pipe probes of the EarlyBranch pipeline
+[info] - should count HazardSpec's stalls and flushes on the hazards program
+[info]   + stalls 0 0 1 0 1 1 0 1 0 1 2 1 2 2 1 0 0 0 0 0 0; flushes 0 0 0 0 0 0 0 0 0 1 0 0 1 1 1 0 0 0 0 1 1 
+[info] The pipe probes of the Forward pipeline with wait states
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 51:40: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 83:35: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 87:27: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 92:11: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] There were 4 warning(s) during hardware elaboration.
+[info] - should show MEM and EX waiting for the data port
+[info]   + stall cycles: MEM 198, EX 114 
+[info] - should run the random programs of VER-05: 500 programs with M and CSR instructions, as the golden model does
+[info]   + seeds 0 to 499: 160303 records in 458081 cycles, 10908 CSR writes, 8198 divisions 
+[info] The EarlyBranch pipeline
+[info] - should run the short C programs, with M and without, as the golden model does
+[info]   + jit: 795 records in 1129 cycles 
+[info]   + quicksort: 25609 records in 31368 cycles 
+[info]   + sb: 10040 records in 17482 cycles 
+[info]   + strings: 8573 records in 16252 cycles 
+[info]   + ecall: 4753 records in 6481 cycles 
+[info]   + irqtrap: 31558 records in 40247 cycles 
+[info]   + quicksort: 31240 records in 37913 cycles 
+[info] - should run the random programs of VER-05: 500 programs with M and CSR instructions, as the golden model does
+[info]   + seeds 0 to 499: 160307 records in 448620 cycles, 10908 CSR writes, 8199 divisions 
+[info] Run completed in 53 minutes, 48 seconds.
+[info] Total number of tests run: 44
+[info] Suites: completed 10, aborted 0
+[info] Tests: succeeded 44, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] Total time: 3232 s (0:53:52.0), completed Dec 19, 2026, 12:10:01 PM
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/4-pipeline'

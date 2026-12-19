@@ -1,0 +1,49 @@
+
+Stall; cycle numbers are zero-based
+Whole cycles=742, instret=391
+Store wait histogram: {2: 16}
+Taken-branch gap histogram: {2: 15}
+Loop interval: 80 -> 206, difference=126
+Instructions in (start, finish]: 64
+First iteration excerpt:
+cycle0=80 pc=80000064 inst=fff38393 next=80000068 rd=7 val=0000000f mem=- csr=- trap=- halt=0 mip=-
+cycle0=81 pc=80000068 inst=006305b3 next=8000006c rd=11 val=80001d00 mem=- csr=- trap=- halt=0 mip=-
+idle 2
+cycle0=84 pc=8000006c inst=0065a223 next=80000070 rd=0 val=00000000 mem=w:80001d04:4:40000e80 csr=- trap=- halt=0 mip=-
+cycle0=85 pc=80000070 inst=fe039ae3 next=80000064 rd=0 val=00000000 mem=- csr=- trap=- halt=0 mip=-
+idle 2
+cycle0=88 pc=80000064 inst=fff38393 next=80000068 rd=7 val=0000000e mem=- csr=- trap=- halt=0 mip=-
+cycle0=89 pc=80000068 inst=006305b3 next=8000006c rd=11 val=80001d00 mem=- csr=- trap=- halt=0 mip=-
+Prediction checks: PASS
+
+Forward; cycle numbers are zero-based
+Whole cycles=610, instret=391
+Store wait histogram: {0: 16}
+Taken-branch gap histogram: {2: 15}
+Loop interval: 62 -> 156, difference=94
+Instructions in (start, finish]: 64
+First iteration excerpt:
+cycle0=62 pc=80000064 inst=fff38393 next=80000068 rd=7 val=0000000f mem=- csr=- trap=- halt=0 mip=-
+cycle0=63 pc=80000068 inst=006305b3 next=8000006c rd=11 val=80001d00 mem=- csr=- trap=- halt=0 mip=-
+cycle0=64 pc=8000006c inst=0065a223 next=80000070 rd=0 val=00000000 mem=w:80001d04:4:40000e80 csr=- trap=- halt=0 mip=-
+cycle0=65 pc=80000070 inst=fe039ae3 next=80000064 rd=0 val=00000000 mem=- csr=- trap=- halt=0 mip=-
+idle 2
+cycle0=68 pc=80000064 inst=fff38393 next=80000068 rd=7 val=0000000e mem=- csr=- trap=- halt=0 mip=-
+cycle0=69 pc=80000068 inst=006305b3 next=8000006c rd=11 val=80001d00 mem=- csr=- trap=- halt=0 mip=-
+Prediction checks: PASS
+
+EarlyBranch; cycle numbers are zero-based
+Whole cycles=547, instret=391
+Store wait histogram: {0: 16}
+Taken-branch gap histogram: {1: 15}
+Loop interval: 55 -> 134, difference=79
+Instructions in (start, finish]: 64
+First iteration excerpt:
+cycle0=55 pc=80000064 inst=fff38393 next=80000068 rd=7 val=0000000f mem=- csr=- trap=- halt=0 mip=-
+cycle0=56 pc=80000068 inst=006305b3 next=8000006c rd=11 val=80001d00 mem=- csr=- trap=- halt=0 mip=-
+cycle0=57 pc=8000006c inst=0065a223 next=80000070 rd=0 val=00000000 mem=w:80001d04:4:40000e80 csr=- trap=- halt=0 mip=-
+cycle0=58 pc=80000070 inst=fe039ae3 next=80000064 rd=0 val=00000000 mem=- csr=- trap=- halt=0 mip=-
+idle 1
+cycle0=60 pc=80000064 inst=fff38393 next=80000068 rd=7 val=0000000e mem=- csr=- trap=- halt=0 mip=-
+cycle0=61 pc=80000068 inst=006305b3 next=8000006c rd=11 val=80001d00 mem=- csr=- trap=- halt=0 mip=-
+Prediction checks: PASS

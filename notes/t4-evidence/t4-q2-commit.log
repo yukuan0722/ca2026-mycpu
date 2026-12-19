@@ -1,0 +1,52 @@
+Running pre-commit checks...
+
+[1/7] Checking workspace path... [ OK ]
+[2/7] Checking for merge conflicts... [ OK ]
+[3/7] Checking whitespace... [ OK ]
+[4/7] Checking for binary files... [ OK ]
+[5/7] Checking C and C++ formatting... [ OK ]
+[6/7] Checking script syntax... [ OK ]
+[7/7] Checking filenames... [ OK ]
+                                                  
+Files to be committed:
+  .gitattributes                           +2
+  notes/t4-q2-analyze.py                   +77
+  notes/t4-q2-evidence/README.md           +30
+  notes/t4-q2-evidence/t4-q2-EarlyBranch-cycles.csv +548
+  notes/t4-q2-evidence/t4-q2-EarlyBranch-signal-paths.json +30
+  notes/t4-q2-evidence/t4-q2-EarlyBranch-waveform.png +-/--
+  notes/t4-q2-evidence/t4-q2-EarlyBranch-waveform.svg +1059
+  notes/t4-q2-evidence/t4-q2-Forward-cycles.csv +611
+  notes/t4-q2-evidence/t4-q2-Forward-signal-paths.json +30
+  notes/t4-q2-evidence/t4-q2-Forward-waveform.png +-/--
+  notes/t4-q2-evidence/t4-q2-Forward-waveform.svg +1051
+  notes/t4-q2-evidence/t4-q2-Stall-cycles.csv +743
+  notes/t4-q2-evidence/t4-q2-Stall-signal-paths.json +26
+  notes/t4-q2-evidence/t4-q2-Stall-waveform.png +-/--
+  notes/t4-q2-evidence/t4-q2-Stall-waveform.svg +987
+  notes/t4-q2-evidence/t4-q2-results.md    +151
+  notes/t4-q2-evidence/t4-q2-waveform-summary.json +62
+  notes/t4-q2-evidence/t4-q2-waveforms.py  +260
+  notes/t4-q2-results.md                   +151
+
+All checks passed!
+[main 45e7e2c] Document T4 address hazard measurements
+ 19 files changed, 5818 insertions(+)
+ create mode 100644 notes/t4-q2-analyze.py
+ create mode 100644 notes/t4-q2-evidence/README.md
+ create mode 100644 notes/t4-q2-evidence/t4-q2-EarlyBranch-cycles.csv
+ create mode 100644 notes/t4-q2-evidence/t4-q2-EarlyBranch-signal-paths.json
+ create mode 100644 notes/t4-q2-evidence/t4-q2-EarlyBranch-waveform.png
+ create mode 100644 notes/t4-q2-evidence/t4-q2-EarlyBranch-waveform.svg
+ create mode 100644 notes/t4-q2-evidence/t4-q2-Forward-cycles.csv
+ create mode 100644 notes/t4-q2-evidence/t4-q2-Forward-signal-paths.json
+ create mode 100644 notes/t4-q2-evidence/t4-q2-Forward-waveform.png
+ create mode 100644 notes/t4-q2-evidence/t4-q2-Forward-waveform.svg
+ create mode 100644 notes/t4-q2-evidence/t4-q2-Stall-cycles.csv
+ create mode 100644 notes/t4-q2-evidence/t4-q2-Stall-signal-paths.json
+ create mode 100644 notes/t4-q2-evidence/t4-q2-Stall-waveform.png
+ create mode 100644 notes/t4-q2-evidence/t4-q2-Stall-waveform.svg
+ create mode 100644 notes/t4-q2-evidence/t4-q2-results.md
+ create mode 100644 notes/t4-q2-evidence/t4-q2-waveform-summary.json
+ create mode 100644 notes/t4-q2-evidence/t4-q2-waveforms.py
+ create mode 100644 notes/t4-q2-results.md

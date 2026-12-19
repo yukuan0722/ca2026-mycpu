@@ -1,0 +1,55 @@
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] LatencySpec:
+[info] The Forward pipeline with I 1, D 0 wait states, fetch depth 4
+[info] - should agree with the golden model across redirects with fetches in flight, a fence.i after a late store, on jit, the short C programs and 40 random programs
+[info]   + redirects with fetches in flight: branch in EX 11, fence.i 1, fence.i, with fetched instructions 1, trap 4 
+[info] The Forward pipeline with I 0, D 1 wait states, fetch depth 4
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 51:40: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 83:35: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 87:27: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 92:11: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] There were 4 warning(s) during hardware elaboration.
+[info] - should agree with the golden model across redirects with fetches in flight, a fence.i after a late store, on jit, the short C programs and 40 random programs
+[info]   + redirects with fetches in flight: branch, with a data access in flight 1, fence.i after a store 1, fence.i, with fetched instructions 1 
+[info] The Forward pipeline with I 2, D 2 wait states, fetch depth 8
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 51:40: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 83:35: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 87:27: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 92:11: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] There were 4 warning(s) during hardware elaboration.
+[info] - should agree with the golden model across redirects with fetches in flight, a fence.i after a late store, on jit, the short C programs and 40 random programs
+[info]   + redirects with fetches in flight: branch in EX 10, branch, with a data access in flight 1, fence.i 1, fence.i after a store 2, fence.i, with fetched instructions 1, trap 4 
+[info] The Forward pipeline with I rand3:11, D rand3:23 wait states, fetch depth 4
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 51:40: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 83:35: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 87:27: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 92:11: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] There were 4 warning(s) during hardware elaboration.
+[info] - should agree with the golden model across redirects with fetches in flight, a fence.i after a late store, on jit, the short C programs and 40 random programs
+[info]   + redirects with fetches in flight: branch in EX 11, fence.i after a store 2, fence.i, with fetched instructions 1, trap 2 
+[info] The Stall pipeline with I rand3:5, D 2 wait states, fetch depth 4
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 51:40: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 83:35: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 87:27: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 92:11: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] There were 4 warning(s) during hardware elaboration.
+[info] - should agree with the golden model across redirects with fetches in flight, a fence.i after a late store, on jit, the short C programs and 40 random programs
+[info]   + redirects with fetches in flight: branch in EX 8, branch, with a data access in flight 1, fence.i after a store 2, fence.i, with fetched instructions 1, trap 4 
+[info] The EarlyBranch pipeline with I 2, D rand3:13 wait states, fetch depth 4
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 51:40: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 83:35: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 87:27: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] 4-pipeline/src/main/scala/mycpu/pipeline/WaitStates.scala 92:11: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn] There were 4 warning(s) during hardware elaboration.
+[info] - should agree with the golden model across redirects with fetches in flight, a fence.i after a late store, on jit, the short C programs and 40 random programs
+[info]   + redirects with fetches in flight: branch in ID 10, fence.i after a store 1, fence.i, with fetched instructions 1, trap 4 
+[info] Run completed in 26 minutes, 33 seconds.
+[info] Total number of tests run: 6
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 6, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] Total time: 1596 s (0:26:36.0), completed Dec 18, 2026, 11:32:27 PM

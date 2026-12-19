@@ -1,0 +1,34 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/4-pipeline'
+  RUN      fibonacci (+retire-log)
+  RUN      quicksort (+retire-log)
+  RUN      sb (+retire-log)
+  RUN      strings (+retire-log)
+  RUN      muldiv (+retire-log)
+  RUN      jit (+retire-log)
+  RUN      qrcode (+retire-log)
+  RUN      dhrystone (+retire-log)
+  RUN      duremark (+retire-log)
+  RUN      ecall (+retire-log)
+  RUN      perf (+retire-log)
+  RUN      irqtrap (+retire-log)
+  RUN      quiz-arith (+retire-log)
+  RUN      quiz-sine (+retire-log)
+  RUN      quiz-nn (+retire-log)
+  RUN      quiz-enc (+retire-log)
+[info] PASS fibonacci: 2554446 records in 2743683 cycles (189237 without a record) agree with the golden model, exit 0
+[info] PASS quicksort: 31240 records in 37913 cycles (6673 without a record) agree with the golden model, exit 0
+[info] PASS sb: 22100 records in 28150 cycles (6050 without a record) agree with the golden model, exit 0
+[info] PASS strings: 33627 records in 43192 cycles (9565 without a record) agree with the golden model, exit 0
+[info] PASS muldiv: 578299 records in 714994 cycles (136695 without a record) agree with the golden model, exit 0
+[info] PASS jit: 935 records in 1303 cycles (368 without a record) agree with the golden model, exit 42
+[info] PASS qrcode: 5603064 records in 7140019 cycles (1536955 without a record) agree with the golden model, exit 0
+[info] PASS dhrystone: 283666 records in 373836 cycles (90170 without a record) agree with the golden model, exit 0
+[info] PASS duremark: 1949223 records in 2685372 cycles (736149 without a record) agree with the golden model, exit 0
+[info] PASS ecall: 5307 records in 7034 cycles (1727 without a record) agree with the golden model, exit 0
+[info] PASS perf: 41463 records in 53597 cycles (12134 without a record) agree with the golden model, exit 0
+[info] PASS irqtrap: 73058 records in 81493 cycles (8435 without a record) agree with the golden model, exit 0
+[info] PASS quiz-arith: 7658391 records in 9992257 cycles (2333866 without a record) agree with the golden model, exit 0
+[info] PASS quiz-sine: 7072960 records in 9292272 cycles (2219312 without a record) agree with the golden model, exit 0
+[info] PASS quiz-nn: 6066100 records in 8141315 cycles (2075215 without a record) agree with the golden model, exit 0
+[info] PASS quiz-enc: 5868081 records in 7228004 cycles (1359923 without a record) agree with the golden model, exit 0
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/4-pipeline'

@@ -1,0 +1,23 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/4-pipeline'
+PASS add (exit 0, a0 0, 1 lines, cycles=913 instret=573)
+PASS lw (exit 0, a0 0, 1 lines, cycles=564 instret=358)
+PASS beq (exit 0, a0 0, 1 lines, cycles=329 instret=214)
+PASS fibonacci (exit 0, a0 0, 6 lines, cycles=2741384 instret=2552643)
+PASS quicksort (exit 0, a0 0, 2 lines, cycles=31368 instret=25609)
+PASS sb (exit 0, a0 0, 11 lines, cycles=17482 instret=10040)
+PASS strings (exit 0, a0 0, 9 lines, cycles=16252 instret=8573)
+PASS muldiv (exit 0, a0 0, 31 lines, cycles=200319 instret=92357)
+PASS jit (exit 42, a0 42, 1 lines, cycles=1129 instret=795)
+PASS qrcode (exit 0, a0 0, 132 lines, cycles=4696591 instret=3216254)
+PASS dhrystone (exit 0, a0 0, 17 lines, cycles=364665 instret=273127)
+PASS duremark (exit 0, a0 0, 7 lines, cycles=1258425 instret=941149)
+PASS hazards (exit 0, a0 0, 1 lines, cycles=650 instret=504)
+PASS quiz-arith (exit 0, a0 0, 7 lines, cycles=6976664 instret=4987152)
+PASS quiz-sine (exit 0, a0 0, 5 lines, cycles=7190983 instret=5308105)
+PASS quiz-nn (exit 0, a0 0, 7 lines, cycles=5625800 instret=4220440)
+PASS quiz-enc (exit 0, a0 0, 11 lines, cycles=5409394 instret=4422705)
+check-model (rv32emu): PASS (17 programs, T4, rv32im_zicsr)
+PASS uart (console on the UART): 62 bytes echoed in order, cycles=16772 instret=12895
+PASS uart (console on PUTC): 62 bytes echoed in order, cycles=11986 instret=9205
+check-model (uart): PASS
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/4-pipeline'

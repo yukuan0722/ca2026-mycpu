@@ -1,0 +1,10 @@
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] running (fork) mycpu.csrtrap.RetireLogCheck --tick=1 --stalls /home/lin/ca2026/ca2026-mycpu/build/t4-q2/sw/mycpu/rv32im_zicsr/hazardaddr.elf /home/lin/ca2026/ca2026-mycpu/build/t4-q2-Stall-retire.log /home/lin/ca2026/ca2026-mycpu/build/t4-q2/sw/mycpu/rv32im_zicsr/hazardaddr.elf /home/lin/ca2026/ca2026-mycpu/build/t4-q2-Forward-retire.log /home/lin/ca2026/ca2026-mycpu/build/t4-q2/sw/mycpu/rv32im_zicsr/hazardaddr.elf /home/lin/ca2026/ca2026-mycpu/build/t4-q2-EarlyBranch-retire.log
+[info] PASS hazardaddr: 391 records in 742 cycles (351 without a record) agree with the golden model, exit 0
+[info] PASS hazardaddr: 391 records in 610 cycles (219 without a record) agree with the golden model, exit 0
+[info] PASS hazardaddr: 391 records in 547 cycles (156 without a record) agree with the golden model, exit 0
+[success] Total time: 3 s, completed Dec 19, 2026, 2:22:57 PM

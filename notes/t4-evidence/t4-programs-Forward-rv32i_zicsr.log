@@ -1,0 +1,29 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/4-pipeline'
+  TOPGEN   pipeline/runMain mycpu.pipeline.Emit /home/lin/ca2026/ca2026-mycpu/build/t4-forward/gen uartDivider=16 variant=Forward divLatency=34 tickDivisor=1 iWait=0 dWait=0
+  VERILATE /home/lin/ca2026/ca2026-mycpu/build/t4-forward/Vsim
+  CXXWARN  main.cpp elf.cpp obs.cpp uart.cpp vga.cpp phone.cpp
+PASS add (exit 0, 1 lines, cycles=1046 instret=573)
+PASS lw (exit 0, 1 lines, cycles=642 instret=358)
+PASS beq (exit 0, 1 lines, cycles=377 instret=214)
+PASS fibonacci (exit 0, 6 lines, cycles=2875347 instret=2554446)
+PASS quicksort (exit 0, 2 lines, cycles=41690 instret=31240)
+PASS sb (exit 0, 11 lines, cycles=32254 instret=22100)
+PASS strings (exit 0, 9 lines, cycles=49826 instret=33627)
+PASS muldiv (exit 0, 31 lines, cycles=822699 instret=578299)
+PASS jit (exit 42, 1 lines, cycles=1452 instret=935)
+PASS qrcode (exit 0, 132 lines, cycles=7860718 instret=5602776)
+PASS dhrystone (exit 0, 17 lines, cycles=400804 instret=283690)
+PASS duremark (exit 0, 7 lines, cycles=2819856 instret=1949017)
+PASS ecall (exit 0, 8 lines, cycles=7406 instret=5299)
+PASS irqtrap (exit 0, 4 lines, cycles=85752 instret=73050)
+PASS hazards (exit 0, 1 lines, cycles=699 instret=504)
+PASS perf (exit 0, 4 lines, cycles=63119 instret=41609)
+PASS quiz-arith (exit 0, 7 lines, cycles=10760818 instret=7658439)
+PASS quiz-sine (exit 0, 5 lines, cycles=9925951 instret=7072996)
+PASS quiz-nn (exit 0, 7 lines, cycles=8587002 instret=6066232)
+PASS quiz-enc (exit 0, 11 lines, cycles=7825079 instret=5868125)
+PASS irqdiv (exit 0, 4 lines, cycles=947972 instret=637721)
+PASS countdiv (exit 0, 4 lines, cycles=20529 instret=13739)
+PASS countdivlate (exit 0, 4 lines, cycles=20530 instret=13740)
+check-model (expected): PASS (23 programs, T4, rv32i_zicsr)
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/4-pipeline'

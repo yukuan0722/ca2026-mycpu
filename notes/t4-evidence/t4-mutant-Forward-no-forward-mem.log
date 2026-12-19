@@ -1,0 +1,1048 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/4-pipeline'
+cd /home/lin/ca2026/ca2026-mycpu && MUTANT=no-forward-mem sbt -batch -Dmycpu.build=/home/lin/ca2026/ca2026-mycpu/build "pipeline/testOnly mycpu.pipeline.RiscvTestsSpec"
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] RiscvTestsSpec:
+[info] The Forward pipeline
+[info] - should pass every rv32ui, rv32um and t3mi test (mutant no-forward-mem: must fail) *** FAILED ***
+[info]   List("rv32ui-add: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x9f06e8dd
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x9f06e8dd, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000", "rv32ui-addi: instruction 6 (cycle 16):
+[info]     core:  80000034  00068713  addi a4, a3, 0           a4 <- 0xcbdfa40f
+[info]     model: 80000034  00068713  addi a4, a3, 0           a4 <- 0x00000000
+[info]     fields that differ:
+[info]       rdValue: core 0xcbdfa40f, model 0x00000000
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000008  30529073  csrrw zero, mtvec, t0    mtvec <- 0x80000010
+[info]       8000000c  0200006f  jal zero, 0x8000002c     pc <- 0x8000002c
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  00000693  addi a3, zero, 0         a3 <- 0x00000000", "rv32ui-and: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000", "rv32ui-andi: instruction 6 (cycle 16):
+[info]     core:  80000034  f0068693  addi a3, a3, -256        a3 <- 0xffffff00
+[info]     model: 80000034  f0068693  addi a3, a3, -256        a3 <- 0xff00ff00
+[info]     fields that differ:
+[info]       rdValue: core 0xffffff00, model 0xff00ff00
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000008  30529073  csrrw zero, mtvec, t0    mtvec <- 0x80000010
+[info]       8000000c  0200006f  jal zero, 0x8000002c     pc <- 0x8000002c
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  ff0106b7  lui a3, 0xff010          a3 <- 0xff010000", "rv32ui-auipc: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000", "rv32ui-beq: instruction 7 (cycle 17):
+[info]     core:  80000038  00208663  beq ra, sp, 0x80000044
+[info]     model: 80000038  00208663  beq ra, sp, 0x80000044   pc <- 0x80000044
+[info]     fields that differ:
+[info]       nextPc: core 0x8000003c, model 0x80000044
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       8000000c  0200006f  jal zero, 0x8000002c     pc <- 0x8000002c
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  00000093  addi ra, zero, 0         ra <- 0x00000000
+[info]       80000034  00000113  addi sp, zero, 0         sp <- 0x00000000", "rv32ui-bge: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000", "rv32ui-bgeu: instruction 25 (cycle 53):
+[info]     core:  80000098  0020f663  bgeu ra, sp, 0x800000a4
+[info]     model: 80000098  0020f663  bgeu ra, sp, 0x800000a4  pc <- 0x800000a4
+[info]     fields that differ:
+[info]       nextPc: core 0x8000009c, model 0x800000a4
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000080  00301663  bne zero, gp, 0x8000008c pc <- 0x8000008c
+[info]       8000008c  00500193  addi gp, zero, 5         gp <- 0x00000005
+[info]       80000090  00100093  addi ra, zero, 1         ra <- 0x00000001
+[info]       80000094  00000113  addi sp, zero, 0         sp <- 0x00000000", "rv32ui-blt: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000", "rv32ui-bltu: instruction 7 (cycle 17):
+[info]     core:  80000038  0020e663  bltu ra, sp, 0x80000044
+[info]     model: 80000038  0020e663  bltu ra, sp, 0x80000044  pc <- 0x80000044
+[info]     fields that differ:
+[info]       nextPc: core 0x8000003c, model 0x80000044
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       8000000c  0200006f  jal zero, 0x8000002c     pc <- 0x8000002c
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  00000093  addi ra, zero, 0         ra <- 0x00000000
+[info]       80000034  00100113  addi sp, zero, 1         sp <- 0x00000001", "rv32ui-bne: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000", "rv32ui-jal: instruction 8 (cycle 20):
+[info]     core:  80000048  ff410113  addi sp, sp, -12         sp <- 0xfffffff5
+[info]     model: 80000048  ff410113  addi sp, sp, -12         sp <- 0x80000038
+[info]     fields that differ:
+[info]       rdValue: core 0xfffffff5, model 0x80000038
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  00000093  addi ra, zero, 0         ra <- 0x00000000
+[info]       80000034  0100026f  jal tp, 0x80000044       tp <- 0x80000038, pc <- 0x80000044
+[info]       80000044  00000117  auipc sp, 0x0            sp <- 0x80000044", "rv32ui-jalr: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000", "rv32ui-lb: instruction 7 (cycle 17):
+[info]     core:  80000038  28c10113  addi sp, sp, 652         sp <- 0x800002d0
+[info]     model: 80000038  28c10113  addi sp, sp, 652         sp <- 0x800002c0
+[info]     fields that differ:
+[info]       rdValue: core 0x800002d0, model 0x800002c0
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       8000000c  0200006f  jal zero, 0x8000002c     pc <- 0x8000002c
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  fff00793  addi a5, zero, -1        a5 <- 0xffffffff
+[info]       80000034  00000117  auipc sp, 0x0            sp <- 0x80000034", "rv32ui-lbu: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000", "rv32ui-ld_st: instruction 6 (cycle 16):
+[info]     core:  80000034  e9010113  addi sp, sp, -368        sp <- 0x7ffffec4
+[info]     model: 80000034  e9010113  addi sp, sp, -368        sp <- 0x80000ec0
+[info]     fields that differ:
+[info]       rdValue: core 0x7ffffec4, model 0x80000ec0
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000008  30529073  csrrw zero, mtvec, t0    mtvec <- 0x80000010
+[info]       8000000c  0200006f  jal zero, 0x8000002c     pc <- 0x8000002c
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  00001117  auipc sp, 0x1            sp <- 0x80001030", "rv32ui-lh: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000", "rv32ui-lhu: instruction 7 (cycle 17):
+[info]     core:  80000038  2dc10113  addi sp, sp, 732         sp <- 0x8000130c
+[info]     model: 80000038  2dc10113  addi sp, sp, 732         sp <- 0x80000310
+[info]     fields that differ:
+[info]       rdValue: core 0x8000130c, model 0x80000310
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       8000000c  0200006f  jal zero, 0x8000002c     pc <- 0x8000002c
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  0ff00793  addi a5, zero, 255       a5 <- 0x000000ff
+[info]       80000034  00000117  auipc sp, 0x0            sp <- 0x80000034", "rv32ui-lui: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000", "rv32ui-lw: instruction 6 (cycle 16):
+[info]     core:  80000034  0ff78793  addi a5, a5, 255         a5 <- 0x000001fe
+[info]     model: 80000034  0ff78793  addi a5, a5, 255         a5 <- 0x00ff00ff
+[info]     fields that differ:
+[info]       rdValue: core 0x000001fe, model 0x00ff00ff
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000008  30529073  csrrw zero, mtvec, t0    mtvec <- 0x80000010
+[info]       8000000c  0200006f  jal zero, 0x8000002c     pc <- 0x8000002c
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  00ff07b7  lui a5, 0xff0            a5 <- 0x00ff0000", "rv32ui-or: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000", "rv32ui-ori: instruction 9 (cycle 19):
+[info]     core:  80000040  1c771463  bne a4, t2, 0x80000208   pc <- 0x80000208
+[info]     model: 80000040  1c771463  bne a4, t2, 0x80000208
+[info]     fields that differ:
+[info]       nextPc: core 0x80000208, model 0x80000044
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000030  ff0106b7  lui a3, 0xff010          a3 <- 0xff010000
+[info]       80000034  f0068693  addi a3, a3, -256        a3 <- 0xff00ff00
+[info]       80000038  f0f6e713  ori a4, a3, -241         a4 <- 0xffffff0f
+[info]       8000003c  f0f00393  addi t2, zero, -241      t2 <- 0xffffff0f", "rv32ui-sb: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000", "rv32ui-sh: instruction 6 (cycle 16):
+[info]     core:  80000034  52010113  addi sp, sp, 1312        sp <- 0x80000554
+[info]     model: 80000034  52010113  addi sp, sp, 1312        sp <- 0x80000550
+[info]     fields that differ:
+[info]       rdValue: core 0x80000554, model 0x80000550
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000008  30529073  csrrw zero, mtvec, t0    mtvec <- 0x80000010
+[info]       8000000c  0200006f  jal zero, 0x8000002c     pc <- 0x8000002c
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  00000117  auipc sp, 0x0            sp <- 0x80000030", "rv32ui-simple: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000", "rv32ui-sll: instruction 7 (cycle 17):
+[info]     core:  80000038  00c59733  sll a4, a1, a2           a4 <- 0x10000000
+[info]     model: 80000038  00c59733  sll a4, a1, a2           a4 <- 0x00000001
+[info]     fields that differ:
+[info]       rdValue: core 0x10000000, model 0x00000001
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       8000000c  0200006f  jal zero, 0x8000002c     pc <- 0x8000002c
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  00100593  addi a1, zero, 1         a1 <- 0x00000001
+[info]       80000034  00000613  addi a2, zero, 0         a2 <- 0x00000000", "rv32ui-slli: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000", "rv32ui-slt: instruction 9 (cycle 19):
+[info]     core:  80000040  4a771a63  bne a4, t2, 0x800004f4   pc <- 0x800004f4
+[info]     model: 80000040  4a771a63  bne a4, t2, 0x800004f4
+[info]     fields that differ:
+[info]       nextPc: core 0x800004f4, model 0x80000044
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000030  00000593  addi a1, zero, 0         a1 <- 0x00000000
+[info]       80000034  00000613  addi a2, zero, 0         a2 <- 0x00000000
+[info]       80000038  00c5a733  slt a4, a1, a2           a4 <- 0x00000000
+[info]       8000003c  00000393  addi t2, zero, 0         t2 <- 0x00000000", "rv32ui-slti: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000", "rv32ui-sltiu: instruction 11 (cycle 21):
+[info]     core:  80000048  0016b713  sltiu a4, a3, 1          a4 <- 0x00000001
+[info]     model: 80000048  0016b713  sltiu a4, a3, 1          a4 <- 0x00000000
+[info]     fields that differ:
+[info]       rdValue: core 0x00000001, model 0x00000000
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000038  00000393  addi t2, zero, 0         t2 <- 0x00000000
+[info]       8000003c  26771263  bne a4, t2, 0x800002a0
+[info]       80000040  00300193  addi gp, zero, 3         gp <- 0x00000003
+[info]       80000044  00100693  addi a3, zero, 1         a3 <- 0x00000001", "rv32ui-sltu: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000", "rv32ui-sra: instruction 9 (cycle 19):
+[info]     core:  80000040  58771463  bne a4, t2, 0x800005c8   pc <- 0x800005c8
+[info]     model: 80000040  58771463  bne a4, t2, 0x800005c8
+[info]     fields that differ:
+[info]       nextPc: core 0x800005c8, model 0x80000044
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000030  800005b7  lui a1, 0x80000          a1 <- 0x80000000
+[info]       80000034  00000613  addi a2, zero, 0         a2 <- 0x00000000
+[info]       80000038  40c5d733  sra a4, a1, a2           a4 <- 0x80000000
+[info]       8000003c  800003b7  lui t2, 0x80000          t2 <- 0x80000000", "rv32ui-srai: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000", "rv32ui-srl: instruction 13 (cycle 23):
+[info]     core:  80000050  00c5d733  srl a4, a1, a2           a4 <- 0x80000000
+[info]     model: 80000050  00c5d733  srl a4, a1, a2           a4 <- 0x40000000
+[info]     fields that differ:
+[info]       rdValue: core 0x80000000, model 0x40000000
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000040  56771863  bne a4, t2, 0x800005b0
+[info]       80000044  00300193  addi gp, zero, 3         gp <- 0x00000003
+[info]       80000048  800005b7  lui a1, 0x80000          a1 <- 0x80000000
+[info]       8000004c  00100613  addi a2, zero, 1         a2 <- 0x00000001", "rv32ui-srli: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000", "rv32ui-st_ld: instruction 8 (cycle 18):
+[info]     core:  8000003c  00110023  sb ra, 0(sp)             mem[0x80000740] <- 0x0 (1 bytes)
+[info]     model: 8000003c  00110023  sb ra, 0(sp)             mem[0x80000740] <- 0xdd (1 bytes)
+[info]     fields that differ:
+[info]       mem.data: core 0x00000000, model 0x000000dd
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  00000117  auipc sp, 0x0            sp <- 0x80000030
+[info]       80000034  71010113  addi sp, sp, 1808        sp <- 0x80000740
+[info]       80000038  fdd00093  addi ra, zero, -35       ra <- 0xffffffdd", "rv32ui-sub: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000", "rv32ui-sw: instruction 6 (cycle 16):
+[info]     core:  80000034  53010113  addi sp, sp, 1328        sp <- 0x80000c70
+[info]     model: 80000034  53010113  addi sp, sp, 1328        sp <- 0x80000560
+[info]     fields that differ:
+[info]       rdValue: core 0x80000c70, model 0x80000560
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000008  30529073  csrrw zero, mtvec, t0    mtvec <- 0x80000010
+[info]       8000000c  0200006f  jal zero, 0x8000002c     pc <- 0x8000002c
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  00000117  auipc sp, 0x0            sp <- 0x80000030", "rv32ui-xor: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000", "rv32ui-xori: instruction 6 (cycle 16):
+[info]     core:  80000034  f0068693  addi a3, a3, -256        a3 <- 0xffffff01
+[info]     model: 80000034  f0068693  addi a3, a3, -256        a3 <- 0x00ff0f00
+[info]     fields that differ:
+[info]       rdValue: core 0xffffff01, model 0x00ff0f00
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000008  30529073  csrrw zero, mtvec, t0    mtvec <- 0x80000010
+[info]       8000000c  0200006f  jal zero, 0x8000002c     pc <- 0x8000002c
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  00ff16b7  lui a3, 0xff1            a3 <- 0x00ff1000", "rv32um-div: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000", "rv32um-divu: instruction 7 (cycle 51):
+[info]     core:  80000038  02c5d733  divu a4, a1, a2          a4 <- 0x00000014
+[info]     model: 80000038  02c5d733  divu a4, a1, a2          a4 <- 0x00000003
+[info]     fields that differ:
+[info]       rdValue: core 0x00000014, model 0x00000003
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       8000000c  0200006f  jal zero, 0x8000002c     pc <- 0x8000002c
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  01400593  addi a1, zero, 20        a1 <- 0x00000014
+[info]       80000034  00600613  addi a2, zero, 6         a2 <- 0x00000006", "rv32um-mul: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000", "rv32um-mulh: instruction 9 (cycle 19):
+[info]     core:  80000040  4a771a63  bne a4, t2, 0x800004f4   pc <- 0x800004f4
+[info]     model: 80000040  4a771a63  bne a4, t2, 0x800004f4
+[info]     fields that differ:
+[info]       nextPc: core 0x800004f4, model 0x80000044
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000030  00000593  addi a1, zero, 0         a1 <- 0x00000000
+[info]       80000034  00000613  addi a2, zero, 0         a2 <- 0x00000000
+[info]       80000038  02c59733  mulh a4, a1, a2          a4 <- 0x00000000
+[info]       8000003c  00000393  addi t2, zero, 0         t2 <- 0x00000000", "rv32um-mulhsu: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000", "rv32um-mulhu: instruction 31 (cycle 41):
+[info]     core:  80000098  02c5b733  mulhu a4, a1, a2         a4 <- 0x7fffc000
+[info]     model: 80000098  02c5b733  mulhu a4, a1, a2         a4 <- 0x00000000
+[info]     fields that differ:
+[info]       rdValue: core 0x7fffc000, model 0x00000000
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000088  46771663  bne a4, t2, 0x800004f4
+[info]       8000008c  00600193  addi gp, zero, 6         gp <- 0x00000006
+[info]       80000090  800005b7  lui a1, 0x80000          a1 <- 0x80000000
+[info]       80000094  00000613  addi a2, zero, 0         a2 <- 0x00000000", "rv32um-rem: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000", "rv32um-remu: instruction 7 (cycle 18):
+[info]     core:  80000038  02c5f733  remu a4, a1, a2          a4 <- 0x00000014
+[info]     model: 80000038  02c5f733  remu a4, a1, a2          a4 <- 0x00000002
+[info]     fields that differ:
+[info]       rdValue: core 0x00000014, model 0x00000002
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       8000000c  0200006f  jal zero, 0x8000002c     pc <- 0x8000002c
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  01400593  addi a1, zero, 20        a1 <- 0x00000014
+[info]       80000034  00600613  addi a2, zero, 6         a2 <- 0x00000006", "t3mi-ecall: instruction 1 (cycle 5):
+[info]     core:  80000004  08028293  addi t0, t0, 128         t0 <- 0x80000090
+[info]     model: 80000004  08028293  addi t0, t0, 128         t0 <- 0x80000080
+[info]     fields that differ:
+[info]       rdValue: core 0x80000090, model 0x80000080
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000", "t3mi-ebreak: instruction 18 (cycle 44):
+[info]     core:  80000024  ff030313  addi t1, t1, -16         t1 <- 0x46d960cc
+[info]     model: 80000024  ff030313  addi t1, t1, -16         t1 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x46d960cc, model 0x80000010
+[info]     the model had mstatus 0x1880, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000014  00300293  addi t0, zero, 3         t0 <- 0x00000003
+[info]       80000018  00200513  addi a0, zero, 2         a0 <- 0x00000002
+[info]       8000001c  02549263  bne s1, t0, 0x80000040
+[info]       80000020  00000317  auipc t1, 0x0            t1 <- 0x80000020", "t3mi-illegal: instruction 1 (cycle 5):
+[info]     core:  80000004  08028293  addi t0, t0, 128         t0 <- 0x00000083
+[info]     model: 80000004  08028293  addi t0, t0, 128         t0 <- 0x80000080
+[info]     fields that differ:
+[info]       rdValue: core 0x00000083, model 0x80000080
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000", "t3mi-misaligned: instruction 5 (cycle 13):
+[info]     core:  80000014  06058593  addi a1, a1, 96          a1 <- 0x00000074
+[info]     model: 80000014  06058593  addi a1, a1, 96          a1 <- 0x80000070
+[info]     fields that differ:
+[info]       rdValue: core 0x00000074, model 0x80000070
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000004  0c028293  addi t0, t0, 192         t0 <- 0x800000c0
+[info]       80000008  30529073  csrrw zero, mtvec, t0    mtvec <- 0x800000c0
+[info]       8000000c  00000a13  addi s4, zero, 0         s4 <- 0x00000000
+[info]       80000010  00000597  auipc a1, 0x0            a1 <- 0x80000010", "t3mi-mret: instruction 1 (cycle 5):
+[info]     core:  80000004  08028293  addi t0, t0, 128         t0 <- 0x80000140
+[info]     model: 80000004  08028293  addi t0, t0, 128         t0 <- 0x80000080
+[info]     fields that differ:
+[info]       rdValue: core 0x80000140, model 0x80000080
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000", "t3mi-mtip: instruction 6 (cycle 14):
+[info]     core:  80000018  0062a023  sw t1, 0(t0)             mem[0x02004000] <- 0x80000020 (4 bytes)
+[info]     model: 80000018  0062a023  sw t1, 0(t0)             mem[0x02004000] <- 0xffffffff (4 bytes)
+[info]     fields that differ:
+[info]       mem.data: core 0x80000020, model 0xffffffff
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000008  30529073  csrrw zero, mtvec, t0    mtvec <- 0x800000c0
+[info]       8000000c  00000a13  addi s4, zero, 0         s4 <- 0x00000000
+[info]       80000010  020042b7  lui t0, 0x2004           t0 <- 0x02004000
+[info]       80000014  fff00313  addi t1, zero, -1        t1 <- 0xffffffff", "t3mi-msip-meip: instruction 1 (cycle 5):
+[info]     core:  80000004  0c028293  addi t0, t0, 192         t0 <- 0x020040c0
+[info]     model: 80000004  0c028293  addi t0, t0, 192         t0 <- 0x800000c0
+[info]     fields that differ:
+[info]       rdValue: core 0x020040c0, model 0x800000c0
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000", "t3mi-vectored: instruction 5 (cycle 13):
+[info]     core:  80000014  0b028293  addi t0, t0, 176         t0 <- 0x80000170
+[info]     model: 80000014  0b028293  addi t0, t0, 176         t0 <- 0x800000c0
+[info]     fields that differ:
+[info]       rdValue: core 0x80000170, model 0x800000c0
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000004  0c028293  addi t0, t0, 192         t0 <- 0x800000c0
+[info]       80000008  30529073  csrrw zero, mtvec, t0    mtvec <- 0x800000c0
+[info]       8000000c  00000a13  addi s4, zero, 0         s4 <- 0x00000000
+[info]       80000010  00000297  auipc t0, 0x0            t0 <- 0x80000010", "t3mi-wfi: instruction 1 (cycle 5):
+[info]     core:  80000004  0c028293  addi t0, t0, 192         t0 <- 0x800000d0
+[info]     model: 80000004  0c028293  addi t0, t0, 192         t0 <- 0x800000c0
+[info]     fields that differ:
+[info]       rdValue: core 0x800000d0, model 0x800000c0
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000") was not empty
+[info]   rv32ui-add: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x9f06e8dd
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x9f06e8dd, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000
+[info]   rv32ui-addi: instruction 6 (cycle 16):
+[info]     core:  80000034  00068713  addi a4, a3, 0           a4 <- 0xcbdfa40f
+[info]     model: 80000034  00068713  addi a4, a3, 0           a4 <- 0x00000000
+[info]     fields that differ:
+[info]       rdValue: core 0xcbdfa40f, model 0x00000000
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000008  30529073  csrrw zero, mtvec, t0    mtvec <- 0x80000010
+[info]       8000000c  0200006f  jal zero, 0x8000002c     pc <- 0x8000002c
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  00000693  addi a3, zero, 0         a3 <- 0x00000000
+[info]   rv32ui-and: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000
+[info]   rv32ui-andi: instruction 6 (cycle 16):
+[info]     core:  80000034  f0068693  addi a3, a3, -256        a3 <- 0xffffff00
+[info]     model: 80000034  f0068693  addi a3, a3, -256        a3 <- 0xff00ff00
+[info]     fields that differ:
+[info]       rdValue: core 0xffffff00, model 0xff00ff00
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000008  30529073  csrrw zero, mtvec, t0    mtvec <- 0x80000010
+[info]       8000000c  0200006f  jal zero, 0x8000002c     pc <- 0x8000002c
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  ff0106b7  lui a3, 0xff010          a3 <- 0xff010000
+[info]   rv32ui-auipc: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000
+[info]   rv32ui-beq: instruction 7 (cycle 17):
+[info]     core:  80000038  00208663  beq ra, sp, 0x80000044
+[info]     model: 80000038  00208663  beq ra, sp, 0x80000044   pc <- 0x80000044
+[info]     fields that differ:
+[info]       nextPc: core 0x8000003c, model 0x80000044
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       8000000c  0200006f  jal zero, 0x8000002c     pc <- 0x8000002c
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  00000093  addi ra, zero, 0         ra <- 0x00000000
+[info]       80000034  00000113  addi sp, zero, 0         sp <- 0x00000000
+[info]   rv32ui-bge: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000
+[info]   rv32ui-bgeu: instruction 25 (cycle 53):
+[info]     core:  80000098  0020f663  bgeu ra, sp, 0x800000a4
+[info]     model: 80000098  0020f663  bgeu ra, sp, 0x800000a4  pc <- 0x800000a4
+[info]     fields that differ:
+[info]       nextPc: core 0x8000009c, model 0x800000a4
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000080  00301663  bne zero, gp, 0x8000008c pc <- 0x8000008c
+[info]       8000008c  00500193  addi gp, zero, 5         gp <- 0x00000005
+[info]       80000090  00100093  addi ra, zero, 1         ra <- 0x00000001
+[info]       80000094  00000113  addi sp, zero, 0         sp <- 0x00000000
+[info]   rv32ui-blt: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000
+[info]   rv32ui-bltu: instruction 7 (cycle 17):
+[info]     core:  80000038  0020e663  bltu ra, sp, 0x80000044
+[info]     model: 80000038  0020e663  bltu ra, sp, 0x80000044  pc <- 0x80000044
+[info]     fields that differ:
+[info]       nextPc: core 0x8000003c, model 0x80000044
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       8000000c  0200006f  jal zero, 0x8000002c     pc <- 0x8000002c
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  00000093  addi ra, zero, 0         ra <- 0x00000000
+[info]       80000034  00100113  addi sp, zero, 1         sp <- 0x00000001
+[info]   rv32ui-bne: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000
+[info]   rv32ui-jal: instruction 8 (cycle 20):
+[info]     core:  80000048  ff410113  addi sp, sp, -12         sp <- 0xfffffff5
+[info]     model: 80000048  ff410113  addi sp, sp, -12         sp <- 0x80000038
+[info]     fields that differ:
+[info]       rdValue: core 0xfffffff5, model 0x80000038
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  00000093  addi ra, zero, 0         ra <- 0x00000000
+[info]       80000034  0100026f  jal tp, 0x80000044       tp <- 0x80000038, pc <- 0x80000044
+[info]       80000044  00000117  auipc sp, 0x0            sp <- 0x80000044
+[info]   rv32ui-jalr: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000
+[info]   rv32ui-lb: instruction 7 (cycle 17):
+[info]     core:  80000038  28c10113  addi sp, sp, 652         sp <- 0x800002d0
+[info]     model: 80000038  28c10113  addi sp, sp, 652         sp <- 0x800002c0
+[info]     fields that differ:
+[info]       rdValue: core 0x800002d0, model 0x800002c0
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       8000000c  0200006f  jal zero, 0x8000002c     pc <- 0x8000002c
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  fff00793  addi a5, zero, -1        a5 <- 0xffffffff
+[info]       80000034  00000117  auipc sp, 0x0            sp <- 0x80000034
+[info]   rv32ui-lbu: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000
+[info]   rv32ui-ld_st: instruction 6 (cycle 16):
+[info]     core:  80000034  e9010113  addi sp, sp, -368        sp <- 0x7ffffec4
+[info]     model: 80000034  e9010113  addi sp, sp, -368        sp <- 0x80000ec0
+[info]     fields that differ:
+[info]       rdValue: core 0x7ffffec4, model 0x80000ec0
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000008  30529073  csrrw zero, mtvec, t0    mtvec <- 0x80000010
+[info]       8000000c  0200006f  jal zero, 0x8000002c     pc <- 0x8000002c
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  00001117  auipc sp, 0x1            sp <- 0x80001030
+[info]   rv32ui-lh: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000
+[info]   rv32ui-lhu: instruction 7 (cycle 17):
+[info]     core:  80000038  2dc10113  addi sp, sp, 732         sp <- 0x8000130c
+[info]     model: 80000038  2dc10113  addi sp, sp, 732         sp <- 0x80000310
+[info]     fields that differ:
+[info]       rdValue: core 0x8000130c, model 0x80000310
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       8000000c  0200006f  jal zero, 0x8000002c     pc <- 0x8000002c
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  0ff00793  addi a5, zero, 255       a5 <- 0x000000ff
+[info]       80000034  00000117  auipc sp, 0x0            sp <- 0x80000034
+[info]   rv32ui-lui: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000
+[info]   rv32ui-lw: instruction 6 (cycle 16):
+[info]     core:  80000034  0ff78793  addi a5, a5, 255         a5 <- 0x000001fe
+[info]     model: 80000034  0ff78793  addi a5, a5, 255         a5 <- 0x00ff00ff
+[info]     fields that differ:
+[info]       rdValue: core 0x000001fe, model 0x00ff00ff
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000008  30529073  csrrw zero, mtvec, t0    mtvec <- 0x80000010
+[info]       8000000c  0200006f  jal zero, 0x8000002c     pc <- 0x8000002c
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  00ff07b7  lui a5, 0xff0            a5 <- 0x00ff0000
+[info]   rv32ui-or: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000
+[info]   rv32ui-ori: instruction 9 (cycle 19):
+[info]     core:  80000040  1c771463  bne a4, t2, 0x80000208   pc <- 0x80000208
+[info]     model: 80000040  1c771463  bne a4, t2, 0x80000208
+[info]     fields that differ:
+[info]       nextPc: core 0x80000208, model 0x80000044
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000030  ff0106b7  lui a3, 0xff010          a3 <- 0xff010000
+[info]       80000034  f0068693  addi a3, a3, -256        a3 <- 0xff00ff00
+[info]       80000038  f0f6e713  ori a4, a3, -241         a4 <- 0xffffff0f
+[info]       8000003c  f0f00393  addi t2, zero, -241      t2 <- 0xffffff0f
+[info]   rv32ui-sb: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000
+[info]   rv32ui-sh: instruction 6 (cycle 16):
+[info]     core:  80000034  52010113  addi sp, sp, 1312        sp <- 0x80000554
+[info]     model: 80000034  52010113  addi sp, sp, 1312        sp <- 0x80000550
+[info]     fields that differ:
+[info]       rdValue: core 0x80000554, model 0x80000550
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000008  30529073  csrrw zero, mtvec, t0    mtvec <- 0x80000010
+[info]       8000000c  0200006f  jal zero, 0x8000002c     pc <- 0x8000002c
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  00000117  auipc sp, 0x0            sp <- 0x80000030
+[info]   rv32ui-simple: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000
+[info]   rv32ui-sll: instruction 7 (cycle 17):
+[info]     core:  80000038  00c59733  sll a4, a1, a2           a4 <- 0x10000000
+[info]     model: 80000038  00c59733  sll a4, a1, a2           a4 <- 0x00000001
+[info]     fields that differ:
+[info]       rdValue: core 0x10000000, model 0x00000001
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       8000000c  0200006f  jal zero, 0x8000002c     pc <- 0x8000002c
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  00100593  addi a1, zero, 1         a1 <- 0x00000001
+[info]       80000034  00000613  addi a2, zero, 0         a2 <- 0x00000000
+[info]   rv32ui-slli: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000
+[info]   rv32ui-slt: instruction 9 (cycle 19):
+[info]     core:  80000040  4a771a63  bne a4, t2, 0x800004f4   pc <- 0x800004f4
+[info]     model: 80000040  4a771a63  bne a4, t2, 0x800004f4
+[info]     fields that differ:
+[info]       nextPc: core 0x800004f4, model 0x80000044
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000030  00000593  addi a1, zero, 0         a1 <- 0x00000000
+[info]       80000034  00000613  addi a2, zero, 0         a2 <- 0x00000000
+[info]       80000038  00c5a733  slt a4, a1, a2           a4 <- 0x00000000
+[info]       8000003c  00000393  addi t2, zero, 0         t2 <- 0x00000000
+[info]   rv32ui-slti: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000
+[info]   rv32ui-sltiu: instruction 11 (cycle 21):
+[info]     core:  80000048  0016b713  sltiu a4, a3, 1          a4 <- 0x00000001
+[info]     model: 80000048  0016b713  sltiu a4, a3, 1          a4 <- 0x00000000
+[info]     fields that differ:
+[info]       rdValue: core 0x00000001, model 0x00000000
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000038  00000393  addi t2, zero, 0         t2 <- 0x00000000
+[info]       8000003c  26771263  bne a4, t2, 0x800002a0
+[info]       80000040  00300193  addi gp, zero, 3         gp <- 0x00000003
+[info]       80000044  00100693  addi a3, zero, 1         a3 <- 0x00000001
+[info]   rv32ui-sltu: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000
+[info]   rv32ui-sra: instruction 9 (cycle 19):
+[info]     core:  80000040  58771463  bne a4, t2, 0x800005c8   pc <- 0x800005c8
+[info]     model: 80000040  58771463  bne a4, t2, 0x800005c8
+[info]     fields that differ:
+[info]       nextPc: core 0x800005c8, model 0x80000044
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000030  800005b7  lui a1, 0x80000          a1 <- 0x80000000
+[info]       80000034  00000613  addi a2, zero, 0         a2 <- 0x00000000
+[info]       80000038  40c5d733  sra a4, a1, a2           a4 <- 0x80000000
+[info]       8000003c  800003b7  lui t2, 0x80000          t2 <- 0x80000000
+[info]   rv32ui-srai: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000
+[info]   rv32ui-srl: instruction 13 (cycle 23):
+[info]     core:  80000050  00c5d733  srl a4, a1, a2           a4 <- 0x80000000
+[info]     model: 80000050  00c5d733  srl a4, a1, a2           a4 <- 0x40000000
+[info]     fields that differ:
+[info]       rdValue: core 0x80000000, model 0x40000000
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000040  56771863  bne a4, t2, 0x800005b0
+[info]       80000044  00300193  addi gp, zero, 3         gp <- 0x00000003
+[info]       80000048  800005b7  lui a1, 0x80000          a1 <- 0x80000000
+[info]       8000004c  00100613  addi a2, zero, 1         a2 <- 0x00000001
+[info]   rv32ui-srli: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000
+[info]   rv32ui-st_ld: instruction 8 (cycle 18):
+[info]     core:  8000003c  00110023  sb ra, 0(sp)             mem[0x80000740] <- 0x0 (1 bytes)
+[info]     model: 8000003c  00110023  sb ra, 0(sp)             mem[0x80000740] <- 0xdd (1 bytes)
+[info]     fields that differ:
+[info]       mem.data: core 0x00000000, model 0x000000dd
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  00000117  auipc sp, 0x0            sp <- 0x80000030
+[info]       80000034  71010113  addi sp, sp, 1808        sp <- 0x80000740
+[info]       80000038  fdd00093  addi ra, zero, -35       ra <- 0xffffffdd
+[info]   rv32ui-sub: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000
+[info]   rv32ui-sw: instruction 6 (cycle 16):
+[info]     core:  80000034  53010113  addi sp, sp, 1328        sp <- 0x80000c70
+[info]     model: 80000034  53010113  addi sp, sp, 1328        sp <- 0x80000560
+[info]     fields that differ:
+[info]       rdValue: core 0x80000c70, model 0x80000560
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000008  30529073  csrrw zero, mtvec, t0    mtvec <- 0x80000010
+[info]       8000000c  0200006f  jal zero, 0x8000002c     pc <- 0x8000002c
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  00000117  auipc sp, 0x0            sp <- 0x80000030
+[info]   rv32ui-xor: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000
+[info]   rv32ui-xori: instruction 6 (cycle 16):
+[info]     core:  80000034  f0068693  addi a3, a3, -256        a3 <- 0xffffff01
+[info]     model: 80000034  f0068693  addi a3, a3, -256        a3 <- 0x00ff0f00
+[info]     fields that differ:
+[info]       rdValue: core 0xffffff01, model 0x00ff0f00
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000008  30529073  csrrw zero, mtvec, t0    mtvec <- 0x80000010
+[info]       8000000c  0200006f  jal zero, 0x8000002c     pc <- 0x8000002c
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  00ff16b7  lui a3, 0xff1            a3 <- 0x00ff1000
+[info]   rv32um-div: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000
+[info]   rv32um-divu: instruction 7 (cycle 51):
+[info]     core:  80000038  02c5d733  divu a4, a1, a2          a4 <- 0x00000014
+[info]     model: 80000038  02c5d733  divu a4, a1, a2          a4 <- 0x00000003
+[info]     fields that differ:
+[info]       rdValue: core 0x00000014, model 0x00000003
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       8000000c  0200006f  jal zero, 0x8000002c     pc <- 0x8000002c
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  01400593  addi a1, zero, 20        a1 <- 0x00000014
+[info]       80000034  00600613  addi a2, zero, 6         a2 <- 0x00000006
+[info]   rv32um-mul: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000
+[info]   rv32um-mulh: instruction 9 (cycle 19):
+[info]     core:  80000040  4a771a63  bne a4, t2, 0x800004f4   pc <- 0x800004f4
+[info]     model: 80000040  4a771a63  bne a4, t2, 0x800004f4
+[info]     fields that differ:
+[info]       nextPc: core 0x800004f4, model 0x80000044
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000030  00000593  addi a1, zero, 0         a1 <- 0x00000000
+[info]       80000034  00000613  addi a2, zero, 0         a2 <- 0x00000000
+[info]       80000038  02c59733  mulh a4, a1, a2          a4 <- 0x00000000
+[info]       8000003c  00000393  addi t2, zero, 0         t2 <- 0x00000000
+[info]   rv32um-mulhsu: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000
+[info]   rv32um-mulhu: instruction 31 (cycle 41):
+[info]     core:  80000098  02c5b733  mulhu a4, a1, a2         a4 <- 0x7fffc000
+[info]     model: 80000098  02c5b733  mulhu a4, a1, a2         a4 <- 0x00000000
+[info]     fields that differ:
+[info]       rdValue: core 0x7fffc000, model 0x00000000
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000088  46771663  bne a4, t2, 0x800004f4
+[info]       8000008c  00600193  addi gp, zero, 6         gp <- 0x00000006
+[info]       80000090  800005b7  lui a1, 0x80000          a1 <- 0x80000000
+[info]       80000094  00000613  addi a2, zero, 0         a2 <- 0x00000000
+[info]   rv32um-rem: instruction 1 (cycle 5):
+[info]     core:  80000004  01028293  addi t0, t0, 16          t0 <- 0x80000020
+[info]     model: 80000004  01028293  addi t0, t0, 16          t0 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x80000020, model 0x80000010
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000
+[info]   rv32um-remu: instruction 7 (cycle 18):
+[info]     core:  80000038  02c5f733  remu a4, a1, a2          a4 <- 0x00000014
+[info]     model: 80000038  02c5f733  remu a4, a1, a2          a4 <- 0x00000002
+[info]     fields that differ:
+[info]       rdValue: core 0x00000014, model 0x00000002
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       8000000c  0200006f  jal zero, 0x8000002c     pc <- 0x8000002c
+[info]       8000002c  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000030  01400593  addi a1, zero, 20        a1 <- 0x00000014
+[info]       80000034  00600613  addi a2, zero, 6         a2 <- 0x00000006
+[info]   t3mi-ecall: instruction 1 (cycle 5):
+[info]     core:  80000004  08028293  addi t0, t0, 128         t0 <- 0x80000090
+[info]     model: 80000004  08028293  addi t0, t0, 128         t0 <- 0x80000080
+[info]     fields that differ:
+[info]       rdValue: core 0x80000090, model 0x80000080
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000
+[info]   t3mi-ebreak: instruction 18 (cycle 44):
+[info]     core:  80000024  ff030313  addi t1, t1, -16         t1 <- 0x46d960cc
+[info]     model: 80000024  ff030313  addi t1, t1, -16         t1 <- 0x80000010
+[info]     fields that differ:
+[info]       rdValue: core 0x46d960cc, model 0x80000010
+[info]     the model had mstatus 0x1880, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000014  00300293  addi t0, zero, 3         t0 <- 0x00000003
+[info]       80000018  00200513  addi a0, zero, 2         a0 <- 0x00000002
+[info]       8000001c  02549263  bne s1, t0, 0x80000040
+[info]       80000020  00000317  auipc t1, 0x0            t1 <- 0x80000020
+[info]   t3mi-illegal: instruction 1 (cycle 5):
+[info]     core:  80000004  08028293  addi t0, t0, 128         t0 <- 0x00000083
+[info]     model: 80000004  08028293  addi t0, t0, 128         t0 <- 0x80000080
+[info]     fields that differ:
+[info]       rdValue: core 0x00000083, model 0x80000080
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000
+[info]   t3mi-misaligned: instruction 5 (cycle 13):
+[info]     core:  80000014  06058593  addi a1, a1, 96          a1 <- 0x00000074
+[info]     model: 80000014  06058593  addi a1, a1, 96          a1 <- 0x80000070
+[info]     fields that differ:
+[info]       rdValue: core 0x00000074, model 0x80000070
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000004  0c028293  addi t0, t0, 192         t0 <- 0x800000c0
+[info]       80000008  30529073  csrrw zero, mtvec, t0    mtvec <- 0x800000c0
+[info]       8000000c  00000a13  addi s4, zero, 0         s4 <- 0x00000000
+[info]       80000010  00000597  auipc a1, 0x0            a1 <- 0x80000010
+[info]   t3mi-mret: instruction 1 (cycle 5):
+[info]     core:  80000004  08028293  addi t0, t0, 128         t0 <- 0x80000140
+[info]     model: 80000004  08028293  addi t0, t0, 128         t0 <- 0x80000080
+[info]     fields that differ:
+[info]       rdValue: core 0x80000140, model 0x80000080
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000
+[info]   t3mi-mtip: instruction 6 (cycle 14):
+[info]     core:  80000018  0062a023  sw t1, 0(t0)             mem[0x02004000] <- 0x80000020 (4 bytes)
+[info]     model: 80000018  0062a023  sw t1, 0(t0)             mem[0x02004000] <- 0xffffffff (4 bytes)
+[info]     fields that differ:
+[info]       mem.data: core 0x80000020, model 0xffffffff
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000008  30529073  csrrw zero, mtvec, t0    mtvec <- 0x800000c0
+[info]       8000000c  00000a13  addi s4, zero, 0         s4 <- 0x00000000
+[info]       80000010  020042b7  lui t0, 0x2004           t0 <- 0x02004000
+[info]       80000014  fff00313  addi t1, zero, -1        t1 <- 0xffffffff
+[info]   t3mi-msip-meip: instruction 1 (cycle 5):
+[info]     core:  80000004  0c028293  addi t0, t0, 192         t0 <- 0x020040c0
+[info]     model: 80000004  0c028293  addi t0, t0, 192         t0 <- 0x800000c0
+[info]     fields that differ:
+[info]       rdValue: core 0x020040c0, model 0x800000c0
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000
+[info]   t3mi-vectored: instruction 5 (cycle 13):
+[info]     core:  80000014  0b028293  addi t0, t0, 176         t0 <- 0x80000170
+[info]     model: 80000014  0b028293  addi t0, t0, 176         t0 <- 0x800000c0
+[info]     fields that differ:
+[info]       rdValue: core 0x80000170, model 0x800000c0
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000004  0c028293  addi t0, t0, 192         t0 <- 0x800000c0
+[info]       80000008  30529073  csrrw zero, mtvec, t0    mtvec <- 0x800000c0
+[info]       8000000c  00000a13  addi s4, zero, 0         s4 <- 0x00000000
+[info]       80000010  00000297  auipc t0, 0x0            t0 <- 0x80000010
+[info]   t3mi-wfi: instruction 1 (cycle 5):
+[info]     core:  80000004  0c028293  addi t0, t0, 192         t0 <- 0x800000d0
+[info]     model: 80000004  0c028293  addi t0, t0, 192         t0 <- 0x800000c0
+[info]     fields that differ:
+[info]       rdValue: core 0x800000d0, model 0x800000c0
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000000  00000297  auipc t0, 0x0            t0 <- 0x80000000 (RiscvTestsSpec.scala:41)
+[info]   + rv32ui: 0 of 40 passed 
+[info]   + rv32um: 0 of 8 passed 
+[info]   + t3mi: 0 of 9 passed 
+[info] Run completed in 14 seconds, 408 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.pipeline.RiscvTestsSpec
+[error] (pipeline / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 16 s, completed Dec 19, 2026, 1:39:24 PM
+make: *** [../sim/task.mk:252: test-riscv-tests] Error 1
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/4-pipeline'
