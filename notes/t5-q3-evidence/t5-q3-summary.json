@@ -1,0 +1,92 @@
+{
+  "input": "t5-q3.vcd",
+  "input_bytes": 3716887,
+  "sha256": "6da82c98b572bf346a1b5dceff29f2e65271ac2b69c668aeaf164006261c3f00",
+  "head": "4f24d3045a8a+",
+  "nonce": "9c53eaee6858",
+  "prediction_commit": "4f24d30",
+  "source_state": "The plus sign records local modifications; HEAD alone does not identify all simulated source.",
+  "samples": 1543,
+  "program_cycles": 1509,
+  "program_retire_records": 683,
+  "drain_cycles": 34,
+  "complete_program_writes": 312,
+  "kernel": {
+    "ram": {
+      "stores": 128,
+      "adjacent_intervals": 124,
+      "predicted_spacing": 2,
+      "measured_spacing": 2,
+      "spacing_histogram": {
+        "2": 124
+      },
+      "batch_spans": [
+        62,
+        62,
+        62,
+        62
+      ],
+      "batch_boundary_gaps": [
+        7,
+        7,
+        7
+      ],
+      "first_store_retire": 88,
+      "after_retire": 360,
+      "first_retire_excluded_span": 272,
+      "first_aw": 87,
+      "inclusive_full_cycles": 274,
+      "full_instret": 137,
+      "inclusive_cycles_per_store": 2.140625,
+      "events_1_to_8": [
+        0,
+        3,
+        0,
+        0,
+        6,
+        3,
+        128,
+        0
+      ]
+    },
+    "vga": {
+      "stores": 128,
+      "adjacent_intervals": 124,
+      "predicted_spacing": 3,
+      "measured_spacing": 3,
+      "spacing_histogram": {
+        "3": 124
+      },
+      "batch_spans": [
+        93,
+        93,
+        93,
+        93
+      ],
+      "batch_boundary_gaps": [
+        8,
+        8,
+        8
+      ],
+      "first_store_retire": 383,
+      "after_retire": 782,
+      "first_retire_excluded_span": 399,
+      "first_aw": 381,
+      "inclusive_full_cycles": 402,
+      "full_instret": 137,
+      "inclusive_cycles_per_store": 3.140625,
+      "events_1_to_8": [
+        0,
+        3,
+        0,
+        0,
+        6,
+        3,
+        256,
+        0
+      ]
+    }
+  },
+  "ready_prediction_correction": "At C+2 master AWREADY/WREADY are 0; slave AWREADY/WREADY are 1. VALID is 0.",
+  "golden_check": "User-supplied SoC RetireLogCheck output: PASS, 683 records, 1509 cycles, exit 0."
+}
