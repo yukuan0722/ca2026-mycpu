@@ -1,0 +1,35 @@
+{
+ "schema": 2,
+ "student": "Q36141210",
+ "email": "linmusic2017@gmail.com",
+ "head": "825986ff658c4d7bcf8994ada0483ff0872fca45",
+ "base": "5a082f5e53f294081a6753deafe4e45dd55c8cea",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteChecker.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteSlave.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+  "5-soc/src/main/scala/mycpu/soc/Vga.scala"
+ ],
+ "change_sha256": "1f5207cb970a1093650539a75b7aebc84c1d510103798a08dab9dc5676dacfd7",
+ "questions": [
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Vga.scala",
+   "line": 294,
+   "exercise": "5.8",
+   "quote": "    swap_pending := false.B",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This clears the remembered swap request after it is consumed at vblank, so that request cannot cause another swap next frame.\n\nIt sets the register’s next value in a cycle when vblank_start && swap_pending is true. The register becomes false at the clock edge and subsequent cycles see it cleared. If a new CTRL swap request is written in that same cycle, the later assignment to true takes priority and preserves the new request.\n\nThe status signal reads swap_pending as STATUS bit 2."
+  },
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+   "line": 197,
+   "exercise": "5.2",
+   "quote": "  ar_low := Mux(",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This selects which master supplies the slave’s AR request in the current cycle. If ar_kept is true, it preserves ar_owner; otherwise, high wins when io.high.ar.valid is true, and low is selected when high does not ask.\n\nIts value matters whenever ARVALID is presented, including cycles with ARREADY low: the selected request must remain stable until accepted.\n\nThe r_owner register reads ar_low when io.slave.ar.fire is true, remembering which master should receive the read response."
+  }
+ ],
+ "answered_at": "2026-12-19T22:19:23+0800"
+}
