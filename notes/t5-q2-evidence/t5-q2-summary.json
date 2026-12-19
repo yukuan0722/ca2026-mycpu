@@ -1,0 +1,57 @@
+{
+  "input": "t5-q2-tail.vcd",
+  "sha256": "ef6bb477d654a1f78e454387acfd5c172e052084edd1e9cb2224629e5a211b4d",
+  "input_bytes": 1799185,
+  "stamp": "id=Q36141210 head=b7c817509c82+ nonce=ac25e96745cf pred=T5.Q2@b7c817509c",
+  "source_state": "The plus sign records local changes; HEAD alone does not identify all simulated source.",
+  "trace_start_cycle0": 11792800,
+  "sample_count": 1094,
+  "first_timestamp": 23593844,
+  "last_timestamp": 23596030,
+  "last_program_cycle0": 11793859,
+  "clock_low_samples": true,
+  "raw_timestamp_units_per_cycle": 2,
+  "complete_reads": {
+    "i": 312,
+    "d": 69
+  },
+  "program_reads": {
+    "i": 300,
+    "d": 69
+  },
+  "post_program_reads": {
+    "i": 12,
+    "d": 0
+  },
+  "latency_histogram": {
+    "3": 381
+  },
+  "incomplete_at_trace_end": [
+    {
+      "side": "i",
+      "ar_cycle0": 11793893,
+      "address": "80002bac"
+    }
+  ],
+  "fetch_example": {
+    "side": "i",
+    "ar_cycle0": 11792825,
+    "address": "80001e3c",
+    "r_cycle0": 11792828,
+    "latency": 3,
+    "data": "0007c783",
+    "resp": 0,
+    "during_program": 1
+  },
+  "load_example": {
+    "side": "d",
+    "ar_cycle0": 11792831,
+    "address": "80002ffc",
+    "r_cycle0": 11792834,
+    "latency": 3,
+    "data": "33323130",
+    "resp": 0,
+    "during_program": 1
+  },
+  "waveform_scope": "Program tail after all four benchmark regions, not the Q HPM measurement window."
+}
