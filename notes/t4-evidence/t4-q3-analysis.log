@@ -1,0 +1,54 @@
+
+Stall; cycles are zero-based
+Whole cycles=883, records=476
+Counter reads=16, values={7: 16}
+CSRR-to-consumer idle gaps: {2: 16}
+Successive CSRR spacing: {10: 15}
+Loop interval: 77 -> 235, difference=158
+Instructions in (start, finish]: 96
+Finite-window CPI: 1.645833
+Prediction comparison: PASS
+First iteration excerpt:
+cycle0=77 pc=8000006c next=80000070 val=00000007
+cycle0=80 pc=80000070 next=80000074 val=00000007
+cycle0=81 pc=80000074 next=80000078 val=0000000f
+cycle0=82 pc=80000078 next=8000007c val=00000000
+cycle0=83 pc=8000007c next=80000080 val=00000000
+cycle0=84 pc=80000080 next=8000006c val=00000000
+cycle0=87 pc=8000006c next=80000070 val=00000007
+
+Forward; cycles are zero-based
+Whole cycles=740, records=476
+Counter reads=16, values={7: 16}
+CSRR-to-consumer idle gaps: {2: 16}
+Successive CSRR spacing: {10: 15}
+Loop interval: 65 -> 223, difference=158
+Instructions in (start, finish]: 96
+Finite-window CPI: 1.645833
+Prediction comparison: PASS
+First iteration excerpt:
+cycle0=65 pc=8000006c next=80000070 val=00000007
+cycle0=68 pc=80000070 next=80000074 val=00000007
+cycle0=69 pc=80000074 next=80000078 val=0000000f
+cycle0=70 pc=80000078 next=8000007c val=00000000
+cycle0=71 pc=8000007c next=80000080 val=00000000
+cycle0=72 pc=80000080 next=8000006c val=00000000
+cycle0=75 pc=8000006c next=80000070 val=00000007
+
+EarlyBranch; cycles are zero-based
+Whole cycles=694, records=476
+Counter reads=16, values={7: 16}
+CSRR-to-consumer idle gaps: {2: 16}
+Successive CSRR spacing: {10: 15}
+Loop interval: 61 -> 219, difference=158
+Instructions in (start, finish]: 96
+Finite-window CPI: 1.645833
+Prediction comparison: PASS
+First iteration excerpt:
+cycle0=61 pc=8000006c next=80000070 val=00000007
+cycle0=64 pc=80000070 next=80000074 val=00000007
+cycle0=65 pc=80000074 next=80000078 val=0000000f
+cycle0=66 pc=80000078 next=8000007c val=00000000
+cycle0=67 pc=8000007c next=80000080 val=00000000
+cycle0=68 pc=80000080 next=8000006c val=00000000
+cycle0=71 pc=8000006c next=80000070 val=00000007

@@ -1,0 +1,21 @@
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] HazardSpec:
+[info] The Stall pipeline
+[info] - should stall and flush exactly as derived, for every hazard sequence
+[info]   + 21 sequences, stalls 2 1 2 1 2 ? ? 2 1 2 2 ? 2 2 ? 0 0 0 0 0 0 
+[info] The Forward pipeline
+[info] - should stall and flush exactly as derived, for every hazard sequence
+[info]   + 21 sequences, stalls 0 0 1 0 1 ? ? 0 0 0 1 ? 1 1 ? 0 0 0 0 0 0 
+[info] The EarlyBranch pipeline
+[info] - should stall and flush exactly as derived, for every hazard sequence
+[info]   + 21 sequences, stalls 0 0 1 0 1 ? ? 1 0 1 2 ? 2 2 ? 0 0 0 0 0 0 
+[info] Run completed in 41 seconds, 998 milliseconds.
+[info] Total number of tests run: 3
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] Total time: 44 s, completed Dec 18, 2026, 10:34:36 PM

@@ -1,0 +1,4 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/4-pipeline'
+  RUN      dhrystone (+retire-log)
+[info] PASS dhrystone: 273127 records in 389505 cycles (116378 without a record) agree with the golden model, exit 0
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/4-pipeline'

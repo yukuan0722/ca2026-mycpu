@@ -1,0 +1,20 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/4-pipeline'
+  PREDICT T4.Q1: notes/t4-q1.md at 19a8d43884, pushed
+  TOPGEN   pipeline/runMain mycpu.pipeline.Emit /home/lin/ca2026/ca2026-mycpu/build/t4-forward-i4-d4/gen uartDivider=16 variant=Forward divLatency=34 tickDivisor=1 iWait=4 dWait=4
+  PREDICT T4.Q1: notes/t4-q1.md at 19a8d43884, pushed
+  VERILATE /home/lin/ca2026/ca2026-mycpu/build/t4-forward-i4-d4/Vsim
+  CXXWARN  main.cpp elf.cpp obs.cpp uart.cpp vga.cpp phone.cpp
+  PREDICT T4.Q1: notes/t4-q1.md at 19a8d43884, pushed
+task  variant        arch          benchmark         cycles   instret  cpi    score  score_unit         run_cycles  run_instret  run_cpi  exit  hpm_cycles  hpm_instret  hpm1    hpm2    hpm3  hpm4   hpm5    hpm6    hpm7     hpm8
+T4    Forward+i4+d4  rv32im_zicsr  dhrystone         909064   243020   3.741  313    DMIPS/MHz*1000     1017784     273369       3.723    0     909138      243041       0       43509   0     11500  87018   181539  386012   28
+T4    Forward+i4+d4  rv32im_zicsr  duremark          3222456  921133   3.498  6206   DureMark/MHz*1000  3295557     941347       3.501    0     3222865     921147       0       142033  0     59183  284066  637878  1320540  51
+T4    Forward+i4+d4  rv32im_zicsr  qrcode-table-L    1890017  630122   2.999  -      -                  9729116     3217178      3.024    0     1890047     630138       92174   83410   0     43334  166820  437219  520328   34
+T4    Forward+i4+d4  rv32im_zicsr  qrcode-table-M    1913705  637716   3.001  -      -                  9729116     3217178      3.024    0     1913735     637732       92548   83770   0     43225  167540  437940  534716   34
+T4    Forward+i4+d4  rv32im_zicsr  qrcode-table-Q    2488539  825486   3.015  -      -                  9729116     3217178      3.024    0     2488569     825502       133824  108706  0     56218  217412  567691  687888   34
+T4    Forward+i4+d4  rv32im_zicsr  qrcode-table-H    3083686  1023198  3.014  -      -                  9729116     3217178      3.024    0     3083716     1023214      176936  134044  0     68949  268088  703075  843420   34
+T4    Forward+i4+d4  rv32im_zicsr  qrcode-bitwise-L  2029661  695003   2.920  -      -                  10547610    3598996      2.931    0     2029691     695019       92171   93366   0     42373  186732  503750  509612   34
+T4    Forward+i4+d4  rv32im_zicsr  qrcode-bitwise-M  2149562  746678   2.879  -      -                  10547610    3598996      2.931    0     2149592     746694       92545   100215  0     41703  200430  549110  519076   34
+T4    Forward+i4+d4  rv32im_zicsr  qrcode-bitwise-Q  2749922  946013   2.907  -      -                  10547610    3598996      2.931    0     2749952     946029       133821  126946  0     54592  253892  690612  670972   34
+T4    Forward+i4+d4  rv32im_zicsr  qrcode-bitwise-H  3276133  1114075  2.941  -      -                  10547610    3598996      2.931    0     3276163     1114091      176933  147078  0     67661  294156  793368  829920   34
+bench-run: wrote ../build/t4-q1.csv
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/4-pipeline'

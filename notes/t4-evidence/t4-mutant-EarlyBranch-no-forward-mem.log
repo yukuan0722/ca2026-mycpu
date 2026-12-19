@@ -1,0 +1,34 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/4-pipeline'
+cd /home/lin/ca2026/ca2026-mycpu && MUTANT=no-forward-mem sbt -batch -Dmycpu.build=/home/lin/ca2026/ca2026-mycpu/build "pipeline/testOnly mycpu.pipeline.RiscvTestsSpec"
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] RiscvTestsSpec:
+[info] The EarlyBranch pipeline
+[info] - should pass every rv32ui, rv32um and t3mi test (mutant no-forward-mem: must fail) *** FAILED ***
+[info]   chisel3.simulator.Exceptions$AssertionFailed: One or more assertions failed during Chiselsim simulation
+[info] ------------------------------------------------------------------------------
+[info] The following assertion failures were extracted from the log file:
+[info] 
+[info]   lineNo  line
+[info]   ----------------------------------------------------------------------------
+[info]        0  [12720] %Error: CPU_Verification_Assert.sv:38: Assertion failed in TOP.svsimTestbench.dut.cpu.verification_assert: Assertion failed: EX and ID decide a branch differently
+[info] 
+[info] For more information, see the complete log file:
+[info] 
+[info]   /home/lin/ca2026/ca2026-mycpu/4-pipeline/build/chiselsim/RiscvTestsSpec/The-EarlyBranch-pipeline/should-pass-every-rv32ui--rv32um-and-t3mi-test--mutant-no-forward-mem--must-fail-/workdir-verilator/simulation-log.txt
+[info] ------------------------------------------------------------------------------
+[info]   ...
+[info] Run completed in 10 seconds, 975 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.pipeline.RiscvTestsSpec
+[error] (pipeline / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 13 s, completed Dec 19, 2026, 1:43:50 PM
+make: *** [../sim/task.mk:252: test-riscv-tests] Error 1
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/4-pipeline'

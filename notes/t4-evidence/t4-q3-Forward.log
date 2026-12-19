@@ -1,0 +1,5 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/4-pipeline'
+/home/lin/ca2026/ca2026-mycpu/build/t4-forward/Vsim +elf=../build/t4-q3/sw/mycpu/rv32im_zicsr/csrloop.elf +max-cycles=500000000 +stamp='id=Q36141210 email=linmusic2017@gmail.com head=e3615f6869c7+ nonce=9a00ee0897a2' +retire-log=../build/t4-q3-Forward-retire.log +trace=../build/t4-q3-Forward.fst
+check: PASS
+cycles=740 instret=476
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/4-pipeline'

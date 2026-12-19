@@ -1,0 +1,7 @@
+cycles: 341587
+instret: 243041
+taken_transfers: 43509
+ram_loads: 58000
+ram_stores: 38503
+RAM accesses: 96503
+Predicted hpm7 with D_WAIT=4: 386012

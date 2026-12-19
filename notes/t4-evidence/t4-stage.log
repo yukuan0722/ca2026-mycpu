@@ -1,0 +1,36 @@
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] compiling 1 Scala source to /home/lin/ca2026/ca2026-mycpu/1-single-cycle/target/scala-2.13/classes ...
+[info] done compiling
+[info] T1MemoryAccessSpec:
+[info] MemoryAccess
+[info] - should send a store with the strobes and data lanes of its size and offset
+[info] - should send a load as a read, and extend the bytes it reads
+[info] - should refuse a misaligned access without sending a request
+[info] - should send nothing while disabled, wait for the answer, and report an error as a fault
+[info] WriteBack
+[info] - should select the value by source and write only when a register changes
+[info] Run completed in 35 seconds, 143 milliseconds.
+[info] Total number of tests run: 5
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 5, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] Total time: 42 s, completed Dec 18, 2026, 10:05:52 PM
+[info] compiling 3 Scala sources to /home/lin/ca2026/ca2026-mycpu/3-csr-trap/target/scala-2.13/classes ...
+[info] done compiling
+[info] compiling 8 Scala sources to /home/lin/ca2026/ca2026-mycpu/4-pipeline/target/scala-2.13/classes ...
+[info] done compiling
+[info] compiling 12 Scala sources to /home/lin/ca2026/ca2026-mycpu/4-pipeline/target/scala-2.13/test-classes ...
+[info] done compiling
+[info] StageSpec:
+[info] A stage register
+[info] - should start as a bubble of the pipeline's fill, take, hold and flush
+[info] Run completed in 7 seconds, 284 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 1, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] Total time: 23 s, completed Dec 18, 2026, 10:06:15 PM
