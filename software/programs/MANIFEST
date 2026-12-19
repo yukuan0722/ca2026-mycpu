@@ -47,3 +47,4 @@ quiz-enc   user     T1
 irqdiv privileged T3
 countdiv privileged T3
 countdivlate privileged T3
+hazardaddr user T4
