@@ -1,0 +1,36 @@
+{
+ "schema": 2,
+ "student": "Q36141210",
+ "email": "linmusic2017@gmail.com",
+ "head": "5a082f5e53f294081a6753deafe4e45dd55c8cea",
+ "base": "5ace63146bedb78b961ab7548d425a1b112cc75d",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/DataBus.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Fetch.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Stage.scala"
+ ],
+ "change_sha256": "f4bf9f539574c9d430deba9635fa470a5fde4718f284bf0426ff4bf3ab854bba",
+ "questions": [
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+   "line": 535,
+   "exercise": "4.3",
+   "quote": "  id_target := Mux(",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This selects the target address for a redirect from ID. For FENCE.I, the target is the instruction after it, head.bits.pc + 4; otherwise it is the branch or jump target, id_branch.bits.\n\nIts value matters in the cycle the ID instruction issues and requests a redirect, provided no older trap, MRET or EX redirect takes priority. The fetch unit uses that target at the clock edge to update its PC.\n\nfetch.io.redirect.bits reads id_target as the default input of its MuxCase."
+  },
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+   "line": 85,
+   "exercise": "4.2",
+   "quote": "      io.stall := io.id.valid && (depends_ex || depends_mem)",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "For the Stall variant, let ID contain add s0,a1,a1 and EX contain an older add a1,t1,t1. Set io.id.valid=true, depends_ex=true and depends_mem=false. This line produces io.stall=true.\n\nID must wait while the producer is in EX and MEM. It can issue when the producer reaches WB, whose value is available to ID through write-through.\n\nIf this line incorrectly produces false, the Stall ALU-to-ALU case in mycpu.pipeline.HazardSpec fails: it expects exactly two stall cycles, but the consumer issues too early and can use the old value of a1."
+  }
+ ],
+ "answered_at": "2026-12-19T15:20:44+0800"
+}
