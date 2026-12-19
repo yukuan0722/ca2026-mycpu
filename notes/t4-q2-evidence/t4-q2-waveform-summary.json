@@ -1,0 +1,62 @@
+[
+  {
+    "variant": "Stall",
+    "cycles": 742,
+    "instret": 391,
+    "first_loop_cycle0": 80,
+    "after_cycle0": 206,
+    "interval": 126,
+    "instructions_in_interval": 64,
+    "store_gap_histogram": {
+      "2": 16
+    },
+    "branch_gap_histogram": {
+      "2": 15
+    },
+    "first_timestamp": 3730,
+    "excluded_post_exit_samples": 34,
+    "source_file": "t4-q2-Stall.vcd",
+    "sha256": "b019b9fee77dd6c54a7dc2cd278c231680cfca22de2dedb2fab23e9286745c8a",
+    "checks": "PASS"
+  },
+  {
+    "variant": "Forward",
+    "cycles": 610,
+    "instret": 391,
+    "first_loop_cycle0": 62,
+    "after_cycle0": 156,
+    "interval": 94,
+    "instructions_in_interval": 64,
+    "store_gap_histogram": {
+      "0": 16
+    },
+    "branch_gap_histogram": {
+      "2": 15
+    },
+    "first_timestamp": 3730,
+    "excluded_post_exit_samples": 34,
+    "source_file": "t4-q2-Forward.vcd",
+    "sha256": "419cc09e8712c079633e9385f2ca90427c95f6056cb63e3c3f3711cc9e8f3cf8",
+    "checks": "PASS"
+  },
+  {
+    "variant": "EarlyBranch",
+    "cycles": 547,
+    "instret": 391,
+    "first_loop_cycle0": 55,
+    "after_cycle0": 134,
+    "interval": 79,
+    "instructions_in_interval": 64,
+    "store_gap_histogram": {
+      "0": 16
+    },
+    "branch_gap_histogram": {
+      "1": 15
+    },
+    "first_timestamp": 3730,
+    "excluded_post_exit_samples": 34,
+    "source_file": "t4-q2-EarlyBranch.vcd",
+    "sha256": "11a58ce29df0981500796ae2ee5367e1d88741180c416f28855de1850058f14e",
+    "checks": "PASS"
+  }
+]
