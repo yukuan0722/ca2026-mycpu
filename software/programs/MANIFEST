@@ -49,3 +49,4 @@ countdiv privileged T3
 countdivlate privileged T3
 hazardaddr user T4
 csrloop privileged T4
+palstore vga T5
