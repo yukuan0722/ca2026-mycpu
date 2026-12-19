@@ -1,0 +1,74 @@
+[
+  {
+    "variant": "Stall",
+    "cycles": 883,
+    "instret": 476,
+    "start": 77,
+    "finish": 235,
+    "interval": 158,
+    "instructions": 96,
+    "cpi": 1.6458333333333333,
+    "events": [
+      0,
+      15,
+      0,
+      0,
+      30,
+      0,
+      0,
+      32
+    ],
+    "excluded_drain": 34,
+    "source": "t4-q3-Stall.vcd",
+    "sha256": "88bb63772b927a59fe8589b45884b39095f19d97595312dcfc4b5480a7a2527c",
+    "checks": "PASS"
+  },
+  {
+    "variant": "Forward",
+    "cycles": 740,
+    "instret": 476,
+    "start": 65,
+    "finish": 223,
+    "interval": 158,
+    "instructions": 96,
+    "cpi": 1.6458333333333333,
+    "events": [
+      0,
+      15,
+      0,
+      0,
+      30,
+      0,
+      0,
+      32
+    ],
+    "excluded_drain": 34,
+    "source": "t4-q3-Forward.vcd",
+    "sha256": "9b2f2a07ba6b77980895b7c50693c985c1148d1d8c558d637cb37d713fc76319",
+    "checks": "PASS"
+  },
+  {
+    "variant": "EarlyBranch",
+    "cycles": 694,
+    "instret": 476,
+    "start": 61,
+    "finish": 219,
+    "interval": 158,
+    "instructions": 96,
+    "cpi": 1.6458333333333333,
+    "events": [
+      0,
+      15,
+      0,
+      0,
+      15,
+      0,
+      0,
+      47
+    ],
+    "excluded_drain": 34,
+    "source": "t4-q3-EarlyBranch.vcd",
+    "sha256": "fd4b0afeed5af12c1b092970273c04145cd5d1e0c7a93227bc5959a05970d47b",
+    "checks": "PASS"
+  }
+]
