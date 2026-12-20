@@ -1,0 +1,14 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/5-soc'
+  TOPGEN   soc/runMain mycpu.soc.Emit /home/lin/ca2026/ca2026-mycpu/build/t5-forward-vgashift/gen uartDivider=16 variant=Forward divLatency=34 tickDivisor=1 syncRead=1 ramWait=0 bootRom=/home/lin/ca2026/ca2026-mycpu/build/sw/boot/boot.bin vgaShift=1
+  VERILATE /home/lin/ca2026/ca2026-mycpu/build/t5-forward-vgashift/Vsim
+  RUN     vgatest.elf: 1 frame(s), cycles=1609895 instret=679701
+  RUN     nyancat.elf: 1 frame(s), cycles=1609362 instret=513512
+  PASS    vgatest-1: equals the golden frame
+  PASS    nyancat-1: equals the golden frame
+  MUTANT  VGA_SHIFT=1: the picture one pixel late
+  RUN     vgatest.elf: 1 frame(s), cycles=1609895 instret=679701
+  RUN     nyancat.elf: 1 frame(s), cycles=1609362 instret=513512
+  PASS    vgatest-1: differs from the golden frame, as it must
+  PASS    nyancat-1: differs from the golden frame, as it must
+  OK      check-vga
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/5-soc'

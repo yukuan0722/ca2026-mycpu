@@ -1,0 +1,5 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/5-soc'
+/home/lin/ca2026/ca2026-mycpu/build/t5-forward/Vsim +elf=../build/t5-q3/sw/mycpu/rv32im_zicsr/palstore.elf +max-cycles=500000000 +stamp='id=Q36141210 email=linmusic2017@gmail.com head=4f24d3045a8a+ nonce=9c53eaee6858' +retire-log=../build/t5-q3-retire.log +trace=../build/t5-q3.fst
+check: PASS
+cycles=1509 instret=683
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/5-soc'

@@ -1,0 +1,21 @@
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] compiling 1 Scala source to /home/lin/ca2026/ca2026-mycpu/5-soc/target/scala-2.13/classes ...
+[info] done compiling
+[info] AxiCheckerSpec:
+[info] Axi4LiteChecker
+[info] - should fire when a VALID falls before its READY, on each channel
+[info] - should fire when a payload changes while its VALID waits, on each channel
+[info] - should fire on an R without an earlier AR transfer
+[info] - should fire on a B before both the AW and the W transfer of its write
+[info] - should fire when more transactions are outstanding than the interface allows
+[info] - should stay silent on an idle interface and during a long legal run
+[info] Run completed in 5 minutes, 41 seconds.
+[info] Total number of tests run: 6
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 6, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] Total time: 349 s (0:05:49.0), completed Dec 19, 2026, 4:53:03 PM

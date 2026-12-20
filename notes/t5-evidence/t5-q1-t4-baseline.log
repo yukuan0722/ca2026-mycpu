@@ -1,0 +1,7 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/4-pipeline'
+  TOPGEN   pipeline/runMain mycpu.pipeline.Emit /home/lin/ca2026/ca2026-mycpu/build/t4-forward/gen uartDivider=16 variant=Forward divLatency=34 tickDivisor=1 iWait=0 dWait=0
+  VERILATE /home/lin/ca2026/ca2026-mycpu/build/t4-forward/Vsim
+  CXXWARN  main.cpp elf.cpp obs.cpp uart.cpp vga.cpp phone.cpp
+  RUN      qrcode (+retire-log)
+[info] PASS qrcode: 3216210 records in 4807481 cycles (1591271 without a record) agree with the golden model, exit 0
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/4-pipeline'

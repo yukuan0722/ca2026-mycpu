@@ -1,0 +1,17 @@
+$ git log -8 --format=%h %ad %s --date=iso-strict
+825986f 2026-12-19T22:17:57+08:00 Implement the T5 bus and display
+0999eed 2026-12-19T22:12:28+08:00 Document T5 device store measurements
+4f24d30 2026-12-19T21:59:22+08:00 Predict T5 device store timing
+a878a52 2026-12-19T21:48:44+08:00 Document T5 RAM wait measurements
+b7c8175 2026-12-19T21:25:47+08:00 Predict T5 timing with two RAM wait states
+fa64ab2 2026-12-19T21:17:23+08:00 Document T5 bus cost measurements
+2864809 2026-12-19T21:04:19+08:00 Predict T5 benchmark costs across the bus
+41c79e7 2026-12-19T15:30:59+08:00 Record T4 validation evidence
+
+$ git log --format=%h %ad %s --date=iso-strict -- notes/t5-q1.md notes/t5-q1-results.md notes/t5-q2.md notes/t5-q2-results.md notes/t5-q3.md notes/t5-q3-results.md
+0999eed 2026-12-19T22:12:28+08:00 Document T5 device store measurements
+4f24d30 2026-12-19T21:59:22+08:00 Predict T5 device store timing
+a878a52 2026-12-19T21:48:44+08:00 Document T5 RAM wait measurements
+b7c8175 2026-12-19T21:25:47+08:00 Predict T5 timing with two RAM wait states
+fa64ab2 2026-12-19T21:17:23+08:00 Document T5 bus cost measurements
+2864809 2026-12-19T21:04:19+08:00 Predict T5 benchmark costs across the bus

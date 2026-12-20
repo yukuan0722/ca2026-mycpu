@@ -1,0 +1,5 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/5-soc'
+PASS uart (console on the UART): 62 bytes echoed in order, cycles=16892 instret=8624
+PASS uart (console on PUTC): 62 bytes echoed in order, cycles=12532 instret=6551
+check-model (uart): PASS
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/5-soc'

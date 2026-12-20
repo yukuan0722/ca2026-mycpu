@@ -1,0 +1,55 @@
+$ git rev-parse HEAD
+825986ff658c4d7bcf8994ada0483ff0872fca45
+
+$ git status --short
+M  .gitattributes
+A  notes/t5-evidence/README.md
+A  notes/t5-evidence/bootcamp.patch
+A  notes/t5-evidence/checksums.txt
+A  notes/t5-evidence/save-evidence.py
+A  notes/t5-evidence/t5-act4-forward-summary.log
+A  notes/t5-evidence/t5-act4.log
+A  notes/t5-evidence/t5-bench.log
+A  notes/t5-evidence/t5-bus-memory.log
+A  notes/t5-evidence/t5-check-qr-before-uv.log
+A  notes/t5-evidence/t5-check-qr.log
+A  notes/t5-evidence/t5-check-rv32emu-Forward-rv32i_zicsr.log
+A  notes/t5-evidence/t5-check-rv32emu-Forward-rv32im_zicsr.log
+A  notes/t5-evidence/t5-check-shell.log
+A  notes/t5-evidence/t5-check-uart-Forward-rv32i_zicsr.log
+A  notes/t5-evidence/t5-check-uart-Forward-rv32im_zicsr.log
+A  notes/t5-evidence/t5-check-vga.log
+A  notes/t5-evidence/t5-checker-after-fix.log
+A  notes/t5-evidence/t5-checker-before-fix.log
+A  notes/t5-evidence/t5-cosim-programs-Forward-rv32i_zicsr.log
+A  notes/t5-evidence/t5-cosim-programs-Forward-rv32im_zicsr.log
+A  notes/t5-evidence/t5-demo.log
+A  notes/t5-evidence/t5-history.log
+A  notes/t5-evidence/t5-lint-fix.log
+A  notes/t5-evidence/t5-lint.log
+A  notes/t5-evidence/t5-master-xbar.log
+A  notes/t5-evidence/t5-mutant-no-decerr.log
+A  notes/t5-evidence/t5-mutant-ram-wstrb-reversed.log
+A  notes/t5-evidence/t5-mutant-sra.log
+A  notes/t5-evidence/t5-mutant-uart-no-hold.log
+A  notes/t5-evidence/t5-mutant-vga-no-id.log
+A  notes/t5-evidence/t5-mutants-summary.log
+A  notes/t5-evidence/t5-q1-baseline-counts.log
+A  notes/t5-evidence/t5-q1-t4-baseline.log
+A  notes/t5-evidence/t5-q2-baseline-counts.log
+A  notes/t5-evidence/t5-q2-run.log
+A  notes/t5-evidence/t5-q2-wave-run.log
+A  notes/t5-evidence/t5-q2.csv
+A  notes/t5-evidence/t5-q3-analysis.log
+A  notes/t5-evidence/t5-q3-build.log
+A  notes/t5-evidence/t5-q3-cosim.log
+A  notes/t5-evidence/t5-q3-disassembly.log
+A  notes/t5-evidence/t5-q3-retire.log
+A  notes/t5-evidence/t5-q3-run.log
+A  notes/t5-evidence/t5-source-state.log
+A  notes/t5-evidence/t5-test-programs-Forward-rv32i_zicsr.log
+A  notes/t5-evidence/t5-test-programs-Forward-rv32im_zicsr.log
+A  notes/t5-evidence/t5-test-riscv-tests.log
+A  notes/t5-evidence/t5-test.log
+A  notes/t5-evidence/t5-tool-versions.log
+A  notes/t5-evidence/t5.csv

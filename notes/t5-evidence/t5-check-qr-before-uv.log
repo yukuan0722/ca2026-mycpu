@@ -1,0 +1,6 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/5-soc'
+  RUN     qrcode-vga.elf: 6 frame(s), cycles=13368058 instret=5300209
+  FAIL    the QR decoder failed (exit 127):
+          /home/lin/ca2026/ca2026-mycpu/sim/tests/vga-frames.sh: line 111: uv: command not found
+make: *** [../sim/vga.mk:152: check-qr] Error 1
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/5-soc'

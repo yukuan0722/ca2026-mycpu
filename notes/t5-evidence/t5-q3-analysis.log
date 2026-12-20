@@ -1,0 +1,17 @@
+Whole program: 1509 cycles, 683 retire records
+
+ram: address=0x80001e58, stores=128
+Within-batch store-spacing histogram: {2: 124}
+Batch first-to-last spans: [62, 62, 62, 62]
+Spacing sum=248, intervals=124, cycles/store=2.000000
+Last-store to next-batch first-store gaps: [7, 7, 7]
+Full interval (first store, after]: 272 cycles, 136 instructions
+Prediction comparison: PASS
+
+vga: address=0x20000040, stores=128
+Within-batch store-spacing histogram: {3: 124}
+Batch first-to-last spans: [93, 93, 93, 93]
+Spacing sum=372, intervals=124, cycles/store=3.000000
+Last-store to next-batch first-store gaps: [8, 8, 8]
+Full interval (first store, after]: 399 cycles, 136 instructions
+Prediction comparison: PASS

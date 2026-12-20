@@ -1,0 +1,27 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/5-soc'
+cd /home/lin/ca2026/ca2026-mycpu && MUTANT=uart-no-hold sbt -batch -Dmycpu.build=/home/lin/ca2026/ca2026-mycpu/build "soc/testOnly mycpu.soc.RiscvTestsSpec"
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] RiscvTestsSpec:
+[info] The SoC with the Forward pipeline
+[info] - should pass every rv32ui, rv32um, t3mi and t5bus test (mutant uart-no-hold: must fail) *** FAILED ***
+[info]   List("t5bus-uart: exit 3: case 1 failed") was not empty
+[info]   t5bus-uart: exit 3: case 1 failed (RiscvTestsSpec.scala:42)
+[info]   + rv32ui: 40 of 40 passed 
+[info]   + rv32um: 8 of 8 passed 
+[info]   + t3mi: 9 of 9 passed 
+[info]   + t5bus: 3 of 4 passed 
+[info] Run completed in 54 seconds, 751 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.soc.RiscvTestsSpec
+[error] (soc / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 57 s, completed Dec 20, 2026, 9:45:45 AM
+make: *** [../sim/task.mk:252: test-riscv-tests] Error 1
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/5-soc'

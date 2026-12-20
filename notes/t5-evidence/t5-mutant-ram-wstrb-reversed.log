@@ -1,0 +1,118 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/5-soc'
+cd /home/lin/ca2026/ca2026-mycpu && MUTANT=ram-wstrb-reversed sbt -batch -Dmycpu.build=/home/lin/ca2026/ca2026-mycpu/build "soc/testOnly mycpu.soc.RiscvTestsSpec"
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] RiscvTestsSpec:
+[info] The SoC with the Forward pipeline
+[info] - should pass every rv32ui, rv32um, t3mi and t5bus test (mutant ram-wstrb-reversed: must fail) *** FAILED ***
+[info]   List("rv32ui-ld_st: instruction 16 (cycle 39):
+[info]     core:  80000040  00010703  lb a4, 0(sp)             a4 <- 0xffffffef, mem[0x80000ec0] -> 0xef (1 bytes)
+[info]     model: 80000040  00010703  lb a4, 0(sp)             a4 <- 0xffffffdd, mem[0x80000ec0] -> 0xdd (1 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0xffffffef, model 0xffffffdd
+[info]       mem.data: core 0x000000ef, model 0x000000dd
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000030  00001117  auipc sp, 0x1            sp <- 0x80001030
+[info]       80000034  e9010113  addi sp, sp, -368        sp <- 0x80000ec0
+[info]       80000038  fdd00093  addi ra, zero, -35       ra <- 0xffffffdd
+[info]       8000003c  00110023  sb ra, 0(sp)             mem[0x80000ec0] <- 0xdd (1 bytes)", "rv32ui-sb: instruction 18 (cycle 41):
+[info]     core:  80000048  00010703  lb a4, 0(sp)             a4 <- 0xffffffef, mem[0x800004d0] -> 0xef (1 bytes)
+[info]     model: 80000048  00010703  lb a4, 0(sp)             a4 <- 0xffffffaa, mem[0x800004d0] -> 0xaa (1 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0xffffffef, model 0xffffffaa
+[info]       mem.data: core 0x000000ef, model 0x000000aa
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000038  faa00093  addi ra, zero, -86       ra <- 0xffffffaa
+[info]       8000003c  00000797  auipc a5, 0x0            a5 <- 0x8000003c
+[info]       80000040  01478793  addi a5, a5, 20          a5 <- 0x80000050
+[info]       80000044  00110023  sb ra, 0(sp)             mem[0x800004d0] <- 0xaa (1 bytes)", "rv32ui-sh: instruction 18 (cycle 41):
+[info]     core:  80000048  00011703  lh a4, 0(sp)             a4 <- 0xffffbeef, mem[0x80000550] -> 0xbeef (2 bytes)
+[info]     model: 80000048  00011703  lh a4, 0(sp)             a4 <- 0x000000aa, mem[0x80000550] -> 0xaa (2 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0xffffbeef, model 0x000000aa
+[info]       mem.data: core 0x0000beef, model 0x000000aa
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000038  0aa00093  addi ra, zero, 170       ra <- 0x000000aa
+[info]       8000003c  00000797  auipc a5, 0x0            a5 <- 0x8000003c
+[info]       80000040  01478793  addi a5, a5, 20          a5 <- 0x80000050
+[info]       80000044  00111023  sh ra, 0(sp)             mem[0x80000550] <- 0xaa (2 bytes)", "rv32ui-st_ld: instruction 16 (cycle 39):
+[info]     core:  80000040  00010703  lb a4, 0(sp)             a4 <- 0xffffffef, mem[0x80000740] -> 0xef (1 bytes)
+[info]     model: 80000040  00010703  lb a4, 0(sp)             a4 <- 0xffffffdd, mem[0x80000740] -> 0xdd (1 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0xffffffef, model 0xffffffdd
+[info]       mem.data: core 0x000000ef, model 0x000000dd
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000030  00000117  auipc sp, 0x0            sp <- 0x80000030
+[info]       80000034  71010113  addi sp, sp, 1808        sp <- 0x80000740
+[info]       80000038  fdd00093  addi ra, zero, -35       ra <- 0xffffffdd
+[info]       8000003c  00110023  sb ra, 0(sp)             mem[0x80000740] <- 0xdd (1 bytes)") was not empty
+[info]   rv32ui-ld_st: instruction 16 (cycle 39):
+[info]     core:  80000040  00010703  lb a4, 0(sp)             a4 <- 0xffffffef, mem[0x80000ec0] -> 0xef (1 bytes)
+[info]     model: 80000040  00010703  lb a4, 0(sp)             a4 <- 0xffffffdd, mem[0x80000ec0] -> 0xdd (1 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0xffffffef, model 0xffffffdd
+[info]       mem.data: core 0x000000ef, model 0x000000dd
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000030  00001117  auipc sp, 0x1            sp <- 0x80001030
+[info]       80000034  e9010113  addi sp, sp, -368        sp <- 0x80000ec0
+[info]       80000038  fdd00093  addi ra, zero, -35       ra <- 0xffffffdd
+[info]       8000003c  00110023  sb ra, 0(sp)             mem[0x80000ec0] <- 0xdd (1 bytes)
+[info]   rv32ui-sb: instruction 18 (cycle 41):
+[info]     core:  80000048  00010703  lb a4, 0(sp)             a4 <- 0xffffffef, mem[0x800004d0] -> 0xef (1 bytes)
+[info]     model: 80000048  00010703  lb a4, 0(sp)             a4 <- 0xffffffaa, mem[0x800004d0] -> 0xaa (1 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0xffffffef, model 0xffffffaa
+[info]       mem.data: core 0x000000ef, model 0x000000aa
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000038  faa00093  addi ra, zero, -86       ra <- 0xffffffaa
+[info]       8000003c  00000797  auipc a5, 0x0            a5 <- 0x8000003c
+[info]       80000040  01478793  addi a5, a5, 20          a5 <- 0x80000050
+[info]       80000044  00110023  sb ra, 0(sp)             mem[0x800004d0] <- 0xaa (1 bytes)
+[info]   rv32ui-sh: instruction 18 (cycle 41):
+[info]     core:  80000048  00011703  lh a4, 0(sp)             a4 <- 0xffffbeef, mem[0x80000550] -> 0xbeef (2 bytes)
+[info]     model: 80000048  00011703  lh a4, 0(sp)             a4 <- 0x000000aa, mem[0x80000550] -> 0xaa (2 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0xffffbeef, model 0x000000aa
+[info]       mem.data: core 0x0000beef, model 0x000000aa
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000038  0aa00093  addi ra, zero, 170       ra <- 0x000000aa
+[info]       8000003c  00000797  auipc a5, 0x0            a5 <- 0x8000003c
+[info]       80000040  01478793  addi a5, a5, 20          a5 <- 0x80000050
+[info]       80000044  00111023  sh ra, 0(sp)             mem[0x80000550] <- 0xaa (2 bytes)
+[info]   rv32ui-st_ld: instruction 16 (cycle 39):
+[info]     core:  80000040  00010703  lb a4, 0(sp)             a4 <- 0xffffffef, mem[0x80000740] -> 0xef (1 bytes)
+[info]     model: 80000040  00010703  lb a4, 0(sp)             a4 <- 0xffffffdd, mem[0x80000740] -> 0xdd (1 bytes)
+[info]     fields that differ:
+[info]       rdValue: core 0xffffffef, model 0xffffffdd
+[info]       mem.data: core 0x000000ef, model 0x000000dd
+[info]     the model had mstatus 0x1800, mie 0x000 and (sampled) mip 0x000
+[info]     before it:
+[info]       80000030  00000117  auipc sp, 0x0            sp <- 0x80000030
+[info]       80000034  71010113  addi sp, sp, 1808        sp <- 0x80000740
+[info]       80000038  fdd00093  addi ra, zero, -35       ra <- 0xffffffdd
+[info]       8000003c  00110023  sb ra, 0(sp)             mem[0x80000740] <- 0xdd (1 bytes) (RiscvTestsSpec.scala:42)
+[info]   + rv32ui: 36 of 40 passed 
+[info]   + rv32um: 8 of 8 passed 
+[info]   + t3mi: 9 of 9 passed 
+[info]   + t5bus: 4 of 4 passed 
+[info] Run completed in 48 seconds, 554 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.soc.RiscvTestsSpec
+[error] (soc / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 51 s, completed Dec 20, 2026, 9:43:39 AM
+make: *** [../sim/task.mk:252: test-riscv-tests] Error 1
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/5-soc'

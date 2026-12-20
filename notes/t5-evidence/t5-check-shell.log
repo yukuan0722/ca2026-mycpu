@@ -1,0 +1,11 @@
+make: Entering directory '/home/lin/ca2026/ca2026-mycpu/5-soc'
+  RUN     console on PUTC: exit 5, cycles=16477787 instret=7531539
+  PASS    console on PUTC: the session printed the expected text (239 lines)
+  RUN     console on the UART: exit 5, cycles=17164906 instret=7915387
+  PASS    console on the UART: the session printed the expected text (239 lines)
+  PASS    qr-classic: decodes to https://github.com/sysprog21/ca2026-mycpu
+  PASS    qr-logo-text: decodes to sysprog21
+  PASS    qr-classic: equals the golden frame
+  PASS    nyancat-1: equals the golden frame
+  OK      check-shell
+make: Leaving directory '/home/lin/ca2026/ca2026-mycpu/5-soc'

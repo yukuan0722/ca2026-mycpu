@@ -1,0 +1,113 @@
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] SocBusSpec:
+[info] MemPortSlaveSpec:
+[info] The SoC bus
+[info] MemPortSlave with SimCtrl
+[info] - should pulse PUTC and EXIT exactly once per write, whatever the AXI timing
+[info] - should read and write the device's registers, two cycles after the request
+[info] - should fetch from the RAM at one word per cycle while the data master is busy elsewhere
+[info]   + syncRead = false: 64 sequential fetches through the crossbar in 65 cycles 
+[info]   + syncRead = true: 64 sequential fetches through the crossbar in 65 cycles 
+[info] - should answer a write without strobes itself, pass on partial strobes, and put a write before a read
+[info] - should fetch from the boot ROM at one word per cycle, and let the data master in when it asks
+[info] - should show the device nothing while reset is asserted, not even a request it had buffered
+[info] MemPortSlave with the UART
+[info] - should report an access fault for an unmapped address, a write to the ROM and a write to the RAM by I
+[info] - should delay a TXDATA write while the FIFO is full and send every byte once
+[info] - should agree with a model of its devices on random traffic (syncRead = false, Fixed(0), seeds 1 and 2)
+[info]   + seed 1: 919 cycles, 15 UART bytes, 11 PUTC bytes 
+[info]   + seed 2: 904 cycles, 10 UART bytes, 22 PUTC bytes 
+[info] - should show the held write to the device in every cycle until it is taken, and nothing after
+[info] MemPortSlave with a slow device
+[info] - should agree with a model of its devices on random traffic (syncRead = true, Fixed(0), seeds 1 and 2)
+[info]   + seed 1: 896 cycles, 14 UART bytes, 16 PUTC bytes 
+[info]   + seed 2: 906 cycles, 14 UART bytes, 17 PUTC bytes 
+[info] - should agree with a model of its devices on random traffic (syncRead = false, Fixed(2), seeds 1 and 2)
+[info]   + seed 1: 1269 cycles, 15 UART bytes, 11 PUTC bytes 
+[info]   + seed 2: 1275 cycles, 10 UART bytes, 22 PUTC bytes 
+[info] - should agree with a model of its devices on random traffic (syncRead = true, Random(3), seeds 1 and 2)
+[info]   + seed 1: 1181 cycles, 14 UART bytes, 16 PUTC bytes 
+[info]   + seed 2: 1146 cycles, 14 UART bytes, 17 PUTC bytes 
+[info] SocLintSpec:
+[info] Axi4LiteMaster
+[info] - should pass verilator --lint-only -Wall without a waiver, for both kinds of core *** FAILED ***
+[info]   1 did not equal 0 %Warning-UNUSEDSIGNAL: /home/lin/ca2026/ca2026-mycpu/5-soc/target/spec-scratch/lint/strict-once/Axi4LiteMaster.sv:22:17: Bits of signal are not used: 'io_axi_b_bits_resp'[0]
+[info]                                                                                                                          : ... note: In instance 'Axi4LiteMaster'
+[info]      22 |   input  [1:0]  io_axi_b_bits_resp,
+[info]         |                 ^~~~~~~~~~~~~~~~~~
+[info]                          ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.054
+[info]                          ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+[info]   %Warning-UNUSEDSIGNAL: /home/lin/ca2026/ca2026-mycpu/5-soc/target/spec-scratch/lint/strict-once/Axi4LiteMaster.sv:29:17: Bits of signal are not used: 'io_axi_r_bits_resp'[0]
+[info]                                                                                                                          : ... note: In instance 'Axi4LiteMaster'
+[info]      29 |   input  [1:0]  io_axi_r_bits_resp
+[info]         |                 ^~~~~~~~~~~~~~~~~~
+[info]   %Error: Exiting due to 2 warning(s) (SocLintSpec.scala:69)
+[info] Axi4LiteChecker
+[info] - should pass as in a system, and without a waiver when its bound uses every bit
+[info] Axi4LiteDecoder and Axi4LiteArbiter
+[info] - should pass without a waiver
+[info] Axi4LiteXbar
+[info] - should pass as in a system, with the D12 region table
+[info] The halves of a slave
+[info] - should pass without a waiver
+[info] Axi4LiteRam
+[info] - should pass as in a system, in both read modes and with either kind of wait states
+[info] Axi4LiteRom
+[info] - should pass as in a system
+[info] MemPortSlave
+[info] - should pass as in a system
+[info] The whole bus
+[info] - should wait for the device to take a request and to answer it
+[info] - should pass as a system without any warning: masters, checkers, crossbar and every slave
+[info] The lint
+[info] - should be able to fail: a module with an unused input is reported, also as in a system
+[info] Axi4LiteRamSpec:
+[info] Axi4LiteRam(syncRead = false)
+[info] - should answer a write without strobes after the write before it, which the device has not answered yet
+[info] - should return loaded words on both ports and write bytes by strobe, one cycle after the request
+[info] - should keep a read it has shown the device when a write arrives before the device takes it
+[info] Axi4LiteRomSpec:
+[info] Axi4LiteRom
+[info] - should take AW and W in either order and write when the later one arrives
+[info] - should return its contents, and 0 in the rest of its window, one cycle after the request
+[info] - should hold R and B, unchanged, until READY
+[info] - should answer a write with SLVERR and keep its contents
+[info] - should refuse a write on the instruction port with SLVERR and change nothing
+[info] - should deliver one word per cycle
+[info] - should give a read in the cycle of a write to its word the old word
+[info] - should fit a window of another size, and reject contents that do not fit
+[info] - should deliver one word per cycle to a master that keeps RREADY high
+[info] - should add its fixed wait states to every response
+[info] - should draw random wait states from its seed
+[info] - should serve a core at one word per cycle on each port, stores included, with no wait states
+[info]   + syncRead = false, 0 wait states: 32 fetches in 33 cycles 
+[info]   + syncRead = false, 1 wait states: 32 fetches in 65 cycles 
+[info]   + syncRead = false, 2 wait states: 32 fetches in 97 cycles 
+[info] - should agree with a memory model on random accesses from both ports
+[info] Axi4LiteRam(syncRead = true)
+[info] - should return loaded words on both ports and write bytes by strobe, one cycle after the request
+[info] - should take AW and W in either order and write when the later one arrives
+[info] - should hold R and B, unchanged, until READY
+[info] - should refuse a write on the instruction port with SLVERR and change nothing
+[info] - should give a read in the cycle of a write to its word the new word
+[info] - should deliver one word per cycle to a master that keeps RREADY high
+[info] - should add its fixed wait states to every response
+[info] - should draw random wait states from its seed
+[info] - should serve a core at one word per cycle on each port, stores included, with no wait states
+[info]   + syncRead = true, 0 wait states: 32 fetches in 33 cycles 
+[info]   + syncRead = true, 1 wait states: 32 fetches in 65 cycles 
+[info]   + syncRead = true, 2 wait states: 32 fetches in 97 cycles 
+[info] - should agree with a memory model on random accesses from both ports
+[info] Run completed in 5 minutes, 28 seconds.
+[info] Total number of tests run: 50
+[info] Suites: completed 5, aborted 0
+[info] Tests: succeeded 49, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.soc.SocLintSpec
+[error] (soc / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 331 s (0:05:31.0), completed Dec 19, 2026, 5:05:51 PM

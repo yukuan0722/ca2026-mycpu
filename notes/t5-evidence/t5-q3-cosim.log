@@ -1,0 +1,8 @@
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] running (fork) mycpu.soc.RetireLogCheck --tick=1 --stalls --boot=/home/lin/ca2026/ca2026-mycpu/build/sw/boot/boot.bin /home/lin/ca2026/ca2026-mycpu/build/t5-q3/sw/mycpu/rv32im_zicsr/palstore.elf /home/lin/ca2026/ca2026-mycpu/build/t5-q3-retire.log
+[info] PASS palstore: 683 records in 1509 cycles (826 without a record) agree with the golden model, exit 0
+[success] Total time: 3 s, completed Dec 19, 2026, 10:01:14 PM

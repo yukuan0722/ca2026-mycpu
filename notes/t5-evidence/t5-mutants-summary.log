@@ -1,0 +1,50 @@
+
+Testing Forward / no-decerr
+make_exit=2
+EXPECTED FAILURE: mutant 被測試抓到
+[info] - should pass every rv32ui, rv32um, t3mi and t5bus test (mutant no-decerr: must fail) *** FAILED ***
+[info]   + rv32ui: 40 of 40 passed 
+[info]   + rv32um: 8 of 8 passed 
+[info]   + t3mi: 8 of 9 passed 
+[info]   + t5bus: 3 of 4 passed 
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+
+Testing Forward / ram-wstrb-reversed
+make_exit=2
+EXPECTED FAILURE: mutant 被測試抓到
+[info] - should pass every rv32ui, rv32um, t3mi and t5bus test (mutant ram-wstrb-reversed: must fail) *** FAILED ***
+[info]   + rv32ui: 36 of 40 passed 
+[info]   + rv32um: 8 of 8 passed 
+[info]   + t3mi: 9 of 9 passed 
+[info]   + t5bus: 4 of 4 passed 
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+
+Testing Forward / vga-no-id
+make_exit=2
+EXPECTED FAILURE: mutant 被測試抓到
+[info] - should pass every rv32ui, rv32um, t3mi and t5bus test (mutant vga-no-id: must fail) *** FAILED ***
+[info]   + rv32ui: 40 of 40 passed 
+[info]   + rv32um: 8 of 8 passed 
+[info]   + t3mi: 9 of 9 passed 
+[info]   + t5bus: 3 of 4 passed 
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+
+Testing Forward / uart-no-hold
+make_exit=2
+EXPECTED FAILURE: mutant 被測試抓到
+[info] - should pass every rv32ui, rv32um, t3mi and t5bus test (mutant uart-no-hold: must fail) *** FAILED ***
+[info]   + rv32ui: 40 of 40 passed 
+[info]   + rv32um: 8 of 8 passed 
+[info]   + t3mi: 9 of 9 passed 
+[info]   + t5bus: 3 of 4 passed 
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+
+Testing Forward / sra
+make_exit=2
+EXPECTED FAILURE: mutant 被測試抓到
+[info] - should pass every rv32ui, rv32um, t3mi and t5bus test (mutant sra: must fail) *** FAILED ***
+[info]   + rv32ui: 37 of 40 passed 
+[info]   + rv32um: 8 of 8 passed 
+[info]   + t3mi: 9 of 9 passed 
+[info]   + t5bus: 4 of 4 passed 
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0

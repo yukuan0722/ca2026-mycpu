@@ -1,0 +1,43 @@
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/lin/ca2026/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/lin/ca2026/ca2026-mycpu/)
+[info] InterconnectSpec:
+[info] Axi4LiteMasterSpec:
+[info] Axi4LiteXbar
+[info] Axi4LiteMaster
+[info] - should turn reads into AR/R and writes into AW/W/B, with the strobes as WSTRB
+[info] - should let I and D proceed in parallel on different slaves
+[info] - should give a shared slave to D when both ask, and to I when D does not
+[info] - should give D a shared slave for writes too, and finish what the slave has seen of I first
+[info] - should decode reads and writes independently: a read of I and a write of D on one slave together
+[info] - should never make the masters wait for each other on a slave with a port per master
+[info] - should answer an address in no region with DECERR, without touching a slave
+[info] The no-decerr mutant
+[info] - should complete a write for every order of AWREADY and WREADY
+[info] - should be caught: its unmapped accesses report no error
+[info] Axi4LiteXbar
+[info] - should wait for a delayed ARREADY, R and B, and answer the core in the cycle the response comes
+[info] - should start a load only after the B response of the store before it
+[info] - should route a write whose W comes before its AW, or whose slave takes W first
+[info] - should keep a second request waiting until the response, and take it in that very cycle
+[info] - should run sequential reads at one word per cycle with a slave that answers after one cycle
+[info] - should report SLVERR and DECERR as an error, from the channel of the transaction
+[info] - should agree with a memory model on random traffic from both masters, with random slave timing
+[info] - should drive no VALID during reset and forget the transaction that a reset interrupts
+[info] - should give the core no response while reset is asserted, even one that arrives in its first cycle
+[info] - should drop a response that no transaction waits for, as after a reset of the master alone
+[info] Axi4LiteMaster(holdsRequest = true)
+[info] - should serve a core that holds its request until the response
+[info] - should assert that the core does hold it
+[info] Axi4LiteMaster
+[info] - should agree with a memory model on random accesses and random slave timing
+[info] The drop-awvalid mutant
+[info] - should be caught by the checker, by the slave model, and by a write that never ends
+[info] Run completed in 3 minutes, 44 seconds.
+[info] Total number of tests run: 23
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 23, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] Total time: 227 s (0:03:47.0), completed Dec 19, 2026, 4:58:19 PM

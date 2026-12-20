@@ -1,0 +1,6 @@
+cycles: 1232990
+instret: 825502
+taken_transfers: 108706
+ram_loads: 127552
+ram_stores: 44420
+ram_accesses: 171972
