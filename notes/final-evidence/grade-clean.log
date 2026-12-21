@@ -1,0 +1,84 @@
+== history of the submission
+Commit history: 93 commit(s) continue the hash chain.
+44 of them were restamped by 'scripts/chain.sh rechain'.
+== harness from /home/lin/ca2026/mycpu-harness.eiQoS9
+== exercises from /home/lin/ca2026/ca2026-mycpu
+Student: none (/tmp/grade.TEzSM6/STUDENT_ID does not exist: create it with your student ID (or NONE if you audit the course)): the score is not recorded
+== deps
+   pass
+== history
+   pass
+== hygiene
+   pass
+== task1
+   pass
+== task2
+   pass
+== task3
+   pass
+== task4
+   pass
+== task5
+   pass
+== quiz
+   FAIL
+   make: Entering directory '/tmp/grade.TEzSM6/1-single-cycle'
+     TOPGEN   singleCycle/runMain mycpu.singlecycle.Emit /tmp/grade.TEzSM6/build/t1/gen uartDivider=16
+     VERILATE /tmp/grade.TEzSM6/build/t1/Vsim
+     CXXWARN  main.cpp elf.cpp obs.cpp uart.cpp vga.cpp phone.cpp
+   quiz on task 1 (model t1)
+   
+   quiz-arith: quiz-check: quiz-arith: RV32I only, 6 routines defined
+     routine        result        insn    cycles    CPI  target (base/best/compiled)  points
+     mulu           correct      33543     33543   1.00  17497/12649/34119 cycles       2.3
+     qmul15         base         17338     17338   1.00  19045/12946/98786 cycles       3.4
+     udivmod        correct      54482     54482   1.00  32964/18993/51132 cycles       2.3
+     isqrt          correct      34306     34306   1.00  17446/12040/28798 cycles       2.3
+     smin           correct        858       858   1.00  1150/474/474 cycles            2.3 *
+     clz5           correct      16663     16663   1.00  3395/2295/32254 cycles         2.3
+     * the compiled C already reaches the reference here: correctness alone, half a share
+   
+   quiz-enc: quiz-check: quiz-enc: RV32I only, 5 routines defined
+     routine        result        insn    cycles    CPI  target (base/best/compiled)  points
+     mk_i           correct       1917      1917   1.00  2109/1917/1917 cycles          3.6 *
+     mk_s           correct       2685      2685   1.00  3069/2493/2493 cycles          3.6 *
+     mk_b           correct       3837      3837   1.00  4413/3645/3837 cycles          3.6
+     mk_j           correct       3453      3453   1.00  3837/2685/3261 cycles          3.6
+     mk_u           correct       1149      1149   1.00  1341/1149/1149 cycles          3.6 *
+     * the compiled C already reaches the reference here: correctness alone, half a share
+   
+   quiz-nn: quiz-check: quiz-nn: RV32I only, 6 routines defined
+     routine        result        insn    cycles    CPI  target (base/best/compiled)  points
+     rank           best          1534      1534   1.00  3262/1534/14398 cycles         4.2
+     slot           best          1342      1342   1.00  1726/1342/10558 cycles         4.2
+     state_copy     base         33982     33982   1.00  38398/15358/53566 cycles       3.1
+     mul16          base          7344      7344   1.00  21694/6521/34134 cycles        3.1
+     net            base        345867    345867   1.00  572352/253997/450075 cycles    3.1
+     dfs            best         52762     52762   1.00  80776/52762/57111 cycles       4.2
+   
+   quiz-sine: quiz-check: quiz-sine: RV32I only, 4 routines defined
+     routine        result        insn    cycles    CPI  target (base/best/compiled)  points
+     f32_to_bf16    best          1532      1532   1.00  1532/1532/2888 cycles          7.1
+     fold           correct       2012      2012   1.00  2301/2111/2204 cycles          3.6 *
+     mulq15         base          8976      8976   1.00  12788/6391/23458 cycles        5.4
+     sinq           base         63322     63322   1.00  79538/28492/147543 cycles      5.4
+     * the compiled C already reaches the reference here: correctness alone, half a share
+   
+   quiz score on task 1: 75.9 / 100
+   make: Leaving directory '/tmp/grade.TEzSM6/1-single-cycle'
+
+Student: none (/tmp/grade.TEzSM6/STUDENT_ID does not exist: create it with your student ID (or NONE if you audit the course)): the score is not recorded
+
+| Check | Points | Result | Seconds |
+|---|---|---|---|
+| deps | 5/5 | pass | 8 |
+| history | 5/5 | pass | 60 |
+| hygiene | 5/5 | pass | 0 |
+| task1 | 12/12 | pass | 883 |
+| task2 | 12/12 | pass | 897 |
+| task3 | 12/12 | pass | 1232 |
+| task4 | 12/12 | pass | 2158 |
+| task5 | 12/12 | pass | 1791 |
+| quiz | 19/25 | partial | 32 |
+
+Score: 94/100

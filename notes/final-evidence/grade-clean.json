@@ -1,0 +1,71 @@
+{
+  "student": null,
+  "scored": false,
+  "score": 94.0,
+  "possible": 100,
+  "checks": [
+    {
+      "name": "deps",
+      "ok": true,
+      "points": 5,
+      "seconds": 7.9,
+      "detail": "  sbt        launcher 1.13.1 (the build pins its own sbt version)\n  verilator  5.054 (built and ran a model; --assert works)\n  riscv-gcc  riscv-none-elf-gcc (xPack GNU RISC-V Embedded GCC x86_64) 15.2.0\n  mise       2026.10.25 linux-x64 (2026-10-31)\n  act4-env   ruby 3.4.11, 4.0.23, uv 0.13.4 (through mise, from externals/riscv-arch-test/.mise.toml)\n  clang-fmt  clang-format version 20.1.8\n  sdl2       2.30.0 (T5 VGA window; SDL=0 works without it)\n  qrencode   qrencode version 4.1.1 (T5-10 matrix check)"
+    },
+    {
+      "name": "history",
+      "ok": true,
+      "points": 5,
+      "seconds": 60.3,
+      "detail": "hash chain and commit rules hold"
+    },
+    {
+      "name": "hygiene",
+      "ok": true,
+      "points": 5,
+      "seconds": 0.0,
+      "detail": "no skipped spec, no -Wno- flag"
+    },
+    {
+      "name": "task1",
+      "ok": true,
+      "points": 12,
+      "seconds": 883.0,
+      "detail": "[info] - should halt with BadAddress on a load or store between the regions, changing nothing\n[info] Run completed in 8 minutes, 29 seconds.\n[info] Total number of tests run: 60\n[info] Suites: completed 14, aborted 0\n[info] Tests: succeeded 60, failed 0, canceled 0, ignored 0, pending 0\n[info] All tests passed.\n[success] Total time: 542 s (0:09:02.0), completed Dec 21, 2026, 7:03:16 PM\nmake: Leaving directory '/tmp/grade.TEzSM6/1-single-cycle'"
+    },
+    {
+      "name": "task2",
+      "ok": true,
+      "points": 12,
+      "seconds": 896.9,
+      "detail": "[info]   + seeds 0 to 499: 140737 instructions, 207769 cycles for the divider \n[info] Run completed in 14 minutes, 20 seconds.\n[info] Total number of tests run: 70\n[info] Suites: completed 14, aborted 0\n[info] Tests: succeeded 70, failed 0, canceled 0, ignored 0, pending 0\n[info] All tests passed.\n[success] Total time: 880 s (0:14:40.0), completed Dec 21, 2026, 7:18:13 PM\nmake: Leaving directory '/tmp/grade.TEzSM6/2-rv32im'"
+    },
+    {
+      "name": "task3",
+      "ok": true,
+      "points": 12,
+      "seconds": 1232.4,
+      "detail": "[info]   + seeds 0 to 499: 160292 records, 198443 cycles for the divider, 10907 CSR writes \n[info] Run completed in 19 minutes, 38 seconds.\n[info] Total number of tests run: 141\n[info] Suites: completed 20, aborted 0\n[info] Tests: succeeded 141, failed 0, canceled 0, ignored 0, pending 0\n[info] All tests passed.\n[success] Total time: 1204 s (0:20:04.0), completed Dec 21, 2026, 7:38:45 PM\nmake: Leaving directory '/tmp/grade.TEzSM6/3-csr-trap'"
+    },
+    {
+      "name": "task4",
+      "ok": true,
+      "points": 12,
+      "seconds": 2158.0,
+      "detail": "[info]   + seeds 0 to 499: 160307 records in 448620 cycles, 10908 CSR writes, 8199 divisions \n[info] Run completed in 35 minutes, 29 seconds.\n[info] Total number of tests run: 44\n[info] Suites: completed 10, aborted 0\n[info] Tests: succeeded 44, failed 0, canceled 0, ignored 0, pending 0\n[info] All tests passed.\n[success] Total time: 2150 s (0:35:50.0), completed Dec 21, 2026, 8:14:43 PM\nmake: Leaving directory '/tmp/grade.TEzSM6/4-pipeline'"
+    },
+    {
+      "name": "task5",
+      "ok": true,
+      "points": 12,
+      "seconds": 1791.5,
+      "detail": "[info] - should not, with the no-decerr mutant of the crossbar, which the comparison catches\n[info] Run completed in 29 minutes, 15 seconds.\n[info] Total number of tests run: 116\n[info] Suites: completed 14, aborted 0\n[info] Tests: succeeded 116, failed 0, canceled 0, ignored 0, pending 0\n[info] All tests passed.\n[success] Total time: 1784 s (0:29:44.0), completed Dec 21, 2026, 8:44:35 PM\nmake: Leaving directory '/tmp/grade.TEzSM6/5-soc'"
+    },
+    {
+      "name": "quiz",
+      "ok": false,
+      "points": 19.0,
+      "seconds": 31.8,
+      "detail": "make: Entering directory '/tmp/grade.TEzSM6/1-single-cycle'\n  TOPGEN   singleCycle/runMain mycpu.singlecycle.Emit /tmp/grade.TEzSM6/build/t1/gen uartDivider=16\n  VERILATE /tmp/grade.TEzSM6/build/t1/Vsim\n  CXXWARN  main.cpp elf.cpp obs.cpp uart.cpp vga.cpp phone.cpp\nquiz on task 1 (model t1)\n\nquiz-arith: quiz-check: quiz-arith: RV32I only, 6 routines defined\n  routine        result        insn    cycles    CPI  target (base/best/compiled)  points\n  mulu           correct      33543     33543   1.00  17497/12649/34119 cycles       2.3\n  qmul15         base         17338     17338   1.00  19045/12946/98786 cycles       3.4\n  udivmod        correct      54482     54482   1.00  32964/18993/51132 cycles       2.3\n  isqrt          correct      34306     34306   1.00  17446/12040/28798 cycles       2.3\n  smin           correct        858       858   1.00  1150/474/474 cycles            2.3 *\n  clz5           correct      16663     16663   1.00  3395/2295/32254 cycles         2.3\n  * the compiled C already reaches the reference here: correctness alone, half a share\n\nquiz-enc: quiz-check: quiz-enc: RV32I only, 5 routines defined\n  routine        result        insn    cycles    CPI  target (base/best/compiled)  points\n  mk_i           correct       1917      1917   1.00  2109/1917/1917 cycles          3.6 *\n  mk_s           correct       2685      2685   1.00  3069/2493/2493 cycles          3.6 *\n  mk_b           correct       3837      3837   1.00  4413/3645/3837 cycles          3.6\n  mk_j           correct       3453      3453   1.00  3837/2685/3261 cycles          3.6\n  mk_u           correct       1149      1149   1.00  1341/1149/1149 cycles          3.6 *\n  * the compiled C already reaches the reference here: correctness alone, half a share\n\nquiz-nn: quiz-check: quiz-nn: RV32I only, 6 routines defined\n  routine        result        insn    cycles    CPI  target (base/best/compiled)  points\n  rank           best          1534      1534   1.00  3262/1534/14398 cycles         4.2\n  slot           best          1342      1342   1.00  1726/1342/10558 cycles         4.2\n  state_copy     base         33982     33982   1.00  38398/15358/53566 cycles       3.1\n  mul16          base          7344      7344   1.00  21694/6521/34134 cycles        3.1\n  net            base        345867    345867   1.00  572352/253997/450075 cycles    3.1\n  dfs            best         52762     52762   1.00  80776/52762/57111 cycles       4.2\n\nquiz-sine: quiz-check: quiz-sine: RV32I only, 4 routines defined\n  routine        result        insn    cycles    CPI  target (base/best/compiled)  points\n  f32_to_bf16    best          1532      1532   1.00  1532/1532/2888 cycles          7.1\n  fold           correct       2012      2012   1.00  2301/2111/2204 cycles          3.6 *\n  mulq15         base          8976      8976   1.00  12788/6391/23458 cycles        5.4\n  sinq           base         63322     63322   1.00  79538/28492/147543 cycles      5.4\n  * the compiled C already reaches the reference here: correctness alone, half a share\n\nquiz score on task 1: 75.9 / 100\nmake: Leaving directory '/tmp/grade.TEzSM6/1-single-cycle'"
+    }
+  ]
+}
