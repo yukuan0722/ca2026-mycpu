@@ -32,3 +32,6 @@ expected.txt whitespace=-blank-at-eof,-trailing-space
 /notes/t5-evidence/*.log whitespace=-blank-at-eof,-trailing-space
 /notes/t5-evidence/bootcamp.patch whitespace=-blank-at-eof,-trailing-space
 /notes/t5-evidence/t5-demo.log.gz binary
+
+# Preserve final grading and quiz output.
+/notes/final-evidence/*.log whitespace=-blank-at-eof,-trailing-space

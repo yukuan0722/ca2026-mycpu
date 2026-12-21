@@ -1,0 +1,25 @@
+  TOPGEN   pipeline/runMain mycpu.pipeline.Emit /home/lin/ca2026/ca2026-mycpu/build/t4-stall/gen uartDivider=16 variant=Stall divLatency=34 tickDivisor=1 iWait=0 dWait=0
+  VERILATE /home/lin/ca2026/ca2026-mycpu/build/t4-stall/Vsim
+  CXXWARN  main.cpp elf.cpp obs.cpp uart.cpp vga.cpp phone.cpp
+  TOPGEN   pipeline/runMain mycpu.pipeline.Emit /home/lin/ca2026/ca2026-mycpu/build/t4-forward/gen uartDivider=16 variant=Forward divLatency=34 tickDivisor=1 iWait=0 dWait=0
+  VERILATE /home/lin/ca2026/ca2026-mycpu/build/t4-forward/Vsim
+  CXXWARN  main.cpp elf.cpp obs.cpp uart.cpp vga.cpp phone.cpp
+  TOPGEN   pipeline/runMain mycpu.pipeline.Emit /home/lin/ca2026/ca2026-mycpu/build/t4-earlybranch/gen uartDivider=16 variant=EarlyBranch divLatency=34 tickDivisor=1 iWait=0 dWait=0
+  VERILATE /home/lin/ca2026/ca2026-mycpu/build/t4-earlybranch/Vsim
+  CXXWARN  main.cpp elf.cpp obs.cpp uart.cpp vga.cpp phone.cpp
+  TOPGEN   soc/runMain mycpu.soc.Emit /home/lin/ca2026/ca2026-mycpu/build/t5-stall/gen uartDivider=16 variant=Stall divLatency=34 tickDivisor=1 syncRead=1 ramWait=0 bootRom=/home/lin/ca2026/ca2026-mycpu/build/sw/boot/boot.bin
+  VERILATE /home/lin/ca2026/ca2026-mycpu/build/t5-stall/Vsim
+  CXXWARN  main.cpp elf.cpp obs.cpp uart.cpp vga.cpp phone.cpp
+  TOPGEN   soc/runMain mycpu.soc.Emit /home/lin/ca2026/ca2026-mycpu/build/t5-forward/gen uartDivider=16 variant=Forward divLatency=34 tickDivisor=1 syncRead=1 ramWait=0 bootRom=/home/lin/ca2026/ca2026-mycpu/build/sw/boot/boot.bin
+  VERILATE /home/lin/ca2026/ca2026-mycpu/build/t5-forward/Vsim
+  CXXWARN  main.cpp elf.cpp obs.cpp uart.cpp vga.cpp phone.cpp
+  TOPGEN   soc/runMain mycpu.soc.Emit /home/lin/ca2026/ca2026-mycpu/build/t5-earlybranch/gen uartDivider=16 variant=EarlyBranch divLatency=34 tickDivisor=1 syncRead=1 ramWait=0 bootRom=/home/lin/ca2026/ca2026-mycpu/build/sw/boot/boot.bin
+  VERILATE /home/lin/ca2026/ca2026-mycpu/build/t5-earlybranch/Vsim
+  CXXWARN  main.cpp elf.cpp obs.cpp uart.cpp vga.cpp phone.cpp
+t4-stall           70.2   base 7, best 3, correct 11
+t4-forward         78.3   base 7, best 4, correct 10
+t4-earlybranch     75.2   base 7, best 3, correct 11
+t5-stall           69.1   base 8, best 2, correct 11
+t5-forward         75.7   base 7, best 3, correct 11
+t5-earlybranch     74.1   base 6, best 3, correct 12
+quiz on the reference pipelines: 69.1 / 100 (the lowest of 6 models)
